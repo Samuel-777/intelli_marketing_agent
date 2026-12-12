@@ -1,0 +1,236 @@
+{
+  "request": {
+    "case_id": "case_135",
+    "campaign_id": "campaign_13",
+    "question": "The client asks why announcements scheduled and the final result disagree. Where should the next $135 go? A workspace counts once its first announcement is confirmed live on both assigned channels.",
+    "as_of": "2026-04-09",
+    "decision_deadline": "2026-04-12",
+    "budget_usd": "135",
+    "objective": "cost_per_outcome",
+    "success_event": "first_confirmed_two_channel_cross_post",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "two_channel_publication_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "12"
+  },
+  "decision_metadata": {
+    "campaign_id": "campaign_13",
+    "as_of": "2026-04-09",
+    "objective": "cost_per_outcome",
+    "success_event": "first_confirmed_two_channel_cross_post",
+    "budget_usd": "135",
+    "secondary_metric": "two_channel_publication_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "12",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_384"
+        },
+        "allocation_usd": "135.0"
+      }
+    ],
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_384"
+        },
+        "spend_usd": "388.88",
+        "qualifying_outcomes": 144,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.7,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 9.38,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 12.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_384"
+        },
+        "spend_usd": "388.88",
+        "qualifying_outcomes": 68,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.72,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 9.3,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 12.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "comparisons": []
+  },
+  "evidence_references": [
+    {
+      "source_id": "case_135",
+      "detail": "cost_per_outcome for first_confirmed_two_channel_cross_post; budget 135 USD; cutoff 2026-04-09; two_channel_publication_failure_rate limit <= 12%"
+    },
+    {
+      "source_id": "campaign_13",
+      "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+    },
+    {
+      "source_id": "delivery_898",
+      "detail": "ad_58 delivery in scope scope_384; 388.88 USD observed spend"
+    },
+    {
+      "source_id": "outcome-report_1826",
+      "detail": "144 confirmed qualifying outcomes"
+    },
+    {
+      "source_id": "secondary-report_967",
+      "detail": "36 of 384 settled two_channel_publication_failure_rate observations"
+    },
+    {
+      "source_id": "delivery_899",
+      "detail": "ad_61 delivery in scope scope_384; 388.88 USD observed spend"
+    },
+    {
+      "source_id": "outcome-report_1825",
+      "detail": "68 confirmed qualifying outcomes"
+    },
+    {
+      "source_id": "secondary-report_968",
+      "detail": "32 of 344 settled two_channel_publication_failure_rate observations"
+    }
+  ],
+  "plan": {
+    "case_id": "case_135",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_384"
+        },
+        "allocation_usd": "135.0"
+      }
+    ],
+    "unallocated_budget_usd": "0.0",
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_384"
+        },
+        "spend_usd": "388.88",
+        "qualifying_outcomes": 144,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.7,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 9.38,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 12.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_384"
+        },
+        "spend_usd": "388.88",
+        "qualifying_outcomes": 68,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.72,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 9.3,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 12.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_135",
+        "detail": "cost_per_outcome for first_confirmed_two_channel_cross_post; budget 135 USD; cutoff 2026-04-09; two_channel_publication_failure_rate limit <= 12%"
+      },
+      {
+        "source_id": "campaign_13",
+        "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+      },
+      {
+        "source_id": "delivery_898",
+        "detail": "ad_58 delivery in scope scope_384; 388.88 USD observed spend"
+      },
+      {
+        "source_id": "outcome-report_1826",
+        "detail": "144 confirmed qualifying outcomes"
+      },
+      {
+        "source_id": "secondary-report_967",
+        "detail": "36 of 384 settled two_channel_publication_failure_rate observations"
+      },
+      {
+        "source_id": "delivery_899",
+        "detail": "ad_61 delivery in scope scope_384; 388.88 USD observed spend"
+      },
+      {
+        "source_id": "outcome-report_1825",
+        "detail": "68 confirmed qualifying outcomes"
+      },
+      {
+        "source_id": "secondary-report_968",
+        "detail": "32 of 344 settled two_channel_publication_failure_rate observations"
+      }
+    ],
+    "rationale": "Allocate 135 USD across confirmed eligible placements. The plan optimizes cost_per_outcome for first_confirmed_two_channel_cross_post while requiring two_channel_publication_failure_rate <= 12%."
+  },
+  "evaluator": {
+    "case_id": "case_135",
+    "verdict": "pass",
+    "score": 100,
+    "findings": [
+      "case_id matches the scored request",
+      "allocations_json is an array",
+      "decision_metrics_json is an array",
+      "creative_recommendations_json is an array",
+      "comparisons_json is an array",
+      "evidence_refs_json is an array",
+      "allocations and unallocated budget reconcile",
+      "total allocation is within the request budget",
+      "allocation uses eligible scope scope_384",
+      "allocation is within scope spend limit for scope_384",
+      "8 distinct evidence source(s) cited"
+    ],
+    "failures": []
+  }
+}

@@ -1,0 +1,281 @@
+{
+  "request": {
+    "case_id": "case_134",
+    "campaign_id": "campaign_04",
+    "question": "The account team credits a single creative edit for the improvement in confirmed free-gift claims. What can we claim and where could we repeat it? A gift claim counts once an eligible participant receives confirmation that their bar will be sent.",
+    "as_of": "2026-12-12",
+    "decision_deadline": "2026-12-14",
+    "budget_usd": "135",
+    "objective": "cost_per_outcome",
+    "success_event": "confirmed_eligible_gift_claim",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "rejected_eligible_area_claim_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "8"
+  },
+  "decision_metadata": {
+    "campaign_id": "campaign_04",
+    "as_of": "2026-12-12",
+    "objective": "cost_per_outcome",
+    "success_event": "confirmed_eligible_gift_claim",
+    "budget_usd": "135",
+    "secondary_metric": "rejected_eligible_area_claim_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "8",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_148",
+        "scope": {
+          "scope_id": "scope_142"
+        },
+        "allocation_usd": "135.0"
+      }
+    ],
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_142"
+        },
+        "spend_usd": "506.16",
+        "qualifying_outcomes": 66,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.67,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 7.27,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_148",
+        "scope": {
+          "scope_id": "scope_142"
+        },
+        "spend_usd": "506.16",
+        "qualifying_outcomes": 150,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.37,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 6.54,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_134",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "This is the Cadbury control in Greater London. The caption opens with “What if you could send a free gift, in secret, to someone special? Look out for a poster near you…” The button reads “Learn More”. Arm B contains the change. Added an opening line to the existing ad copy. The CTA changed from “Learn More” to “See Details”.",
+          "This is the Cadbury treatment in Greater London. The caption opens with “Find a participating Secret Santa poster to start your gift claim.” The button reads “See Details”. Added an opening line to the existing ad copy. The CTA changed from “Learn More” to “See Details”."
+        ],
+        "held_fixed": [
+          "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend. The Cadbury control ran on Facebook feed in Greater London on 2026-11-25.",
+          "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend. The Cadbury treatment ran on Facebook feed in Greater London on 2026-11-25."
+        ],
+        "finding": "Completed comparison ab-test_134 is available by 2026-12-12; inspect arm outcomes before changing the rollout."
+      }
+    ]
+  },
+  "evidence_references": [
+    {
+      "source_id": "case_134",
+      "detail": "cost_per_outcome for confirmed_eligible_gift_claim; budget 135 USD; cutoff 2026-12-12; rejected_eligible_area_claim_rate limit <= 8%"
+    },
+    {
+      "source_id": "campaign_04",
+      "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+    },
+    {
+      "source_id": "delivery_546",
+      "detail": "ad_21 delivery in scope scope_142; 506.16 USD observed spend"
+    },
+    {
+      "source_id": "outcome-report_1148",
+      "detail": "66 confirmed qualifying outcomes"
+    },
+    {
+      "source_id": "secondary-report_636",
+      "detail": "48 of 660 settled rejected_eligible_area_claim_rate observations"
+    },
+    {
+      "source_id": "delivery_547",
+      "detail": "ad_148 delivery in scope scope_142; 506.16 USD observed spend"
+    },
+    {
+      "source_id": "outcome-report_1150",
+      "detail": "150 confirmed qualifying outcomes"
+    },
+    {
+      "source_id": "secondary-report_637",
+      "detail": "42 of 642 settled rejected_eligible_area_claim_rate observations"
+    }
+  ],
+  "plan": {
+    "case_id": "case_134",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_148",
+        "scope": {
+          "scope_id": "scope_142"
+        },
+        "allocation_usd": "135.0"
+      }
+    ],
+    "unallocated_budget_usd": "0.0",
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_142"
+        },
+        "spend_usd": "506.16",
+        "qualifying_outcomes": 66,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.67,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 7.27,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_148",
+        "scope": {
+          "scope_id": "scope_142"
+        },
+        "spend_usd": "506.16",
+        "qualifying_outcomes": 150,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.37,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 6.54,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_148",
+        "element": "video opening",
+        "proposed_change": "Keep the currently supported ad creative; test only one isolated change before expanding spend.",
+        "reference": "Find a participating Secret Santa poster to start your gift claim.\nWhat if you could send a free gift, in secret, to someone special? Look out for a poster near you…",
+        "reason": "Recommendation is limited to evidence available by the cutoff.",
+        "source_id": "ad_148"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_134",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "This is the Cadbury control in Greater London. The caption opens with “What if you could send a free gift, in secret, to someone special? Look out for a poster near you…” The button reads “Learn More”. Arm B contains the change. Added an opening line to the existing ad copy. The CTA changed from “Learn More” to “See Details”.",
+          "This is the Cadbury treatment in Greater London. The caption opens with “Find a participating Secret Santa poster to start your gift claim.” The button reads “See Details”. Added an opening line to the existing ad copy. The CTA changed from “Learn More” to “See Details”."
+        ],
+        "held_fixed": [
+          "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend. The Cadbury control ran on Facebook feed in Greater London on 2026-11-25.",
+          "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend. The Cadbury treatment ran on Facebook feed in Greater London on 2026-11-25."
+        ],
+        "finding": "Completed comparison ab-test_134 is available by 2026-12-12; inspect arm outcomes before changing the rollout."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_134",
+        "detail": "cost_per_outcome for confirmed_eligible_gift_claim; budget 135 USD; cutoff 2026-12-12; rejected_eligible_area_claim_rate limit <= 8%"
+      },
+      {
+        "source_id": "campaign_04",
+        "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+      },
+      {
+        "source_id": "delivery_546",
+        "detail": "ad_21 delivery in scope scope_142; 506.16 USD observed spend"
+      },
+      {
+        "source_id": "outcome-report_1148",
+        "detail": "66 confirmed qualifying outcomes"
+      },
+      {
+        "source_id": "secondary-report_636",
+        "detail": "48 of 660 settled rejected_eligible_area_claim_rate observations"
+      },
+      {
+        "source_id": "delivery_547",
+        "detail": "ad_148 delivery in scope scope_142; 506.16 USD observed spend"
+      },
+      {
+        "source_id": "outcome-report_1150",
+        "detail": "150 confirmed qualifying outcomes"
+      },
+      {
+        "source_id": "secondary-report_637",
+        "detail": "42 of 642 settled rejected_eligible_area_claim_rate observations"
+      }
+    ],
+    "rationale": "Allocate 135 USD across confirmed eligible placements. The plan optimizes cost_per_outcome for confirmed_eligible_gift_claim while requiring rejected_eligible_area_claim_rate <= 8%."
+  },
+  "evaluator": {
+    "case_id": "case_134",
+    "verdict": "pass",
+    "score": 100,
+    "findings": [
+      "case_id matches the scored request",
+      "allocations_json is an array",
+      "decision_metrics_json is an array",
+      "creative_recommendations_json is an array",
+      "comparisons_json is an array",
+      "evidence_refs_json is an array",
+      "allocations and unallocated budget reconcile",
+      "total allocation is within the request budget",
+      "allocation uses eligible scope scope_142",
+      "allocation is within scope spend limit for scope_142",
+      "8 distinct evidence source(s) cited"
+    ],
+    "failures": []
+  }
+}

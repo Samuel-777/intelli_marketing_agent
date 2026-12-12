@@ -1,0 +1,251 @@
+{
+  "request": {
+    "case_id": "case_436",
+    "campaign_id": "campaign_15",
+    "question": "Which additional spend can we actually use for fulfilled featured multipack orders before the next operating cutoff? Count each paid order for the featured multipack once it is fulfilled.",
+    "as_of": "2026-12-17",
+    "decision_deadline": "2026-12-20",
+    "budget_usd": "145",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_featured_multipack_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "stock_related_cancellation_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "8"
+  },
+  "decision_metadata": {
+    "campaign_id": "campaign_15",
+    "as_of": "2026-12-17",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_featured_multipack_order",
+    "budget_usd": "145",
+    "secondary_metric": "stock_related_cancellation_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "8",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_919"
+        },
+        "allocation_usd": "15.0"
+      },
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_920"
+        },
+        "allocation_usd": "72.0"
+      }
+    ],
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_919"
+        },
+        "spend_usd": "1344.72",
+        "qualifying_outcomes": 234,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.75,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 5.56,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_920"
+        },
+        "spend_usd": "1344.72",
+        "qualifying_outcomes": 156,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.62,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 6.35,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "comparisons": []
+  },
+  "evidence_references": [
+    {
+      "source_id": "case_436",
+      "detail": "cost_per_outcome for fulfilled_featured_multipack_order; budget 145 USD; cutoff 2026-12-17; stock_related_cancellation_rate limit <= 8%"
+    },
+    {
+      "source_id": "campaign_15",
+      "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+    },
+    {
+      "source_id": "delivery_1720",
+      "detail": "ad_67 delivery in scope scope_919; 1344.72 USD observed spend"
+    },
+    {
+      "source_id": "outcome-report_3615",
+      "detail": "234 confirmed qualifying outcomes"
+    },
+    {
+      "source_id": "secondary-report_1789",
+      "detail": "41 of 738 settled stock_related_cancellation_rate observations"
+    },
+    {
+      "source_id": "delivery_1721",
+      "detail": "ad_68 delivery in scope scope_920; 1344.72 USD observed spend"
+    },
+    {
+      "source_id": "outcome-report_3617",
+      "detail": "156 confirmed qualifying outcomes"
+    },
+    {
+      "source_id": "secondary-report_1790",
+      "detail": "52 of 819 settled stock_related_cancellation_rate observations"
+    }
+  ],
+  "plan": {
+    "case_id": "case_436",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_919"
+        },
+        "allocation_usd": "15.0"
+      },
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_920"
+        },
+        "allocation_usd": "72.0"
+      }
+    ],
+    "unallocated_budget_usd": "58.0",
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_919"
+        },
+        "spend_usd": "1344.72",
+        "qualifying_outcomes": 234,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.75,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 5.56,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_920"
+        },
+        "spend_usd": "1344.72",
+        "qualifying_outcomes": 156,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.62,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 6.35,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_436",
+        "detail": "cost_per_outcome for fulfilled_featured_multipack_order; budget 145 USD; cutoff 2026-12-17; stock_related_cancellation_rate limit <= 8%"
+      },
+      {
+        "source_id": "campaign_15",
+        "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+      },
+      {
+        "source_id": "delivery_1720",
+        "detail": "ad_67 delivery in scope scope_919; 1344.72 USD observed spend"
+      },
+      {
+        "source_id": "outcome-report_3615",
+        "detail": "234 confirmed qualifying outcomes"
+      },
+      {
+        "source_id": "secondary-report_1789",
+        "detail": "41 of 738 settled stock_related_cancellation_rate observations"
+      },
+      {
+        "source_id": "delivery_1721",
+        "detail": "ad_68 delivery in scope scope_920; 1344.72 USD observed spend"
+      },
+      {
+        "source_id": "outcome-report_3617",
+        "detail": "156 confirmed qualifying outcomes"
+      },
+      {
+        "source_id": "secondary-report_1790",
+        "detail": "52 of 819 settled stock_related_cancellation_rate observations"
+      }
+    ],
+    "rationale": "Allocate 87 USD across confirmed eligible placements. The plan optimizes cost_per_outcome for fulfilled_featured_multipack_order while requiring stock_related_cancellation_rate <= 8%."
+  },
+  "evaluator": {
+    "case_id": "case_436",
+    "verdict": "pass",
+    "score": 100,
+    "findings": [
+      "case_id matches the scored request",
+      "allocations_json is an array",
+      "decision_metrics_json is an array",
+      "creative_recommendations_json is an array",
+      "comparisons_json is an array",
+      "evidence_refs_json is an array",
+      "allocations and unallocated budget reconcile",
+      "total allocation is within the request budget",
+      "allocation uses eligible scope scope_919",
+      "allocation is within scope spend limit for scope_919",
+      "allocation uses eligible scope scope_920",
+      "8 distinct evidence source(s) cited"
+    ],
+    "failures": []
+  }
+}

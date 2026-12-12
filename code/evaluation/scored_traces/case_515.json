@@ -1,0 +1,310 @@
+{
+  "request": {
+    "case_id": "case_515",
+    "campaign_id": "campaign_16",
+    "question": "The client has $150 left. How many dollars can go into next week’s budget to support receipt-verified eligible in-store purchases, and how would you test the second variant later? The shared cap covers ad_72 and ad_71 together. The shared cap published and effective on 2026-05-12 was $158. The shared cap published and effective on 2026-05-18 is $150. The draft creative question is ‘would showing the correct parlour name first reduce location errors?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+    "as_of": "2026-05-19",
+    "decision_deadline": "2026-05-21",
+    "budget_usd": "150",
+    "objective": "cost_per_outcome",
+    "success_event": "verified_eligible_in_store_purchase",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "invalid_campaign_code_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+  },
+  "decision_metadata": {
+    "campaign_id": "campaign_16",
+    "as_of": "2026-05-19",
+    "objective": "cost_per_outcome",
+    "success_event": "verified_eligible_in_store_purchase",
+    "budget_usd": "150",
+    "secondary_metric": "invalid_campaign_code_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_1437"
+        },
+        "allocation_usd": "85.0"
+      },
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_1438"
+        },
+        "allocation_usd": "65.0"
+      }
+    ],
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_1437"
+        },
+        "spend_usd": "531.88",
+        "qualifying_outcomes": 104,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.11,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_1438"
+        },
+        "spend_usd": "531.88",
+        "qualifying_outcomes": 80,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.65,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 9.09,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "current creative",
+          "single proposed edit"
+        ],
+        "varied": [
+          "one isolated creative element"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "offer",
+          "copy",
+          "CTA",
+          "spend"
+        ],
+        "decision_rule": "Switch only if the edit improves verified_eligible_in_store_purchase and invalid_campaign_code_rate meets <= 10%."
+      }
+    ]
+  },
+  "evidence_references": [
+    {
+      "source_id": "case_515",
+      "detail": "cost_per_outcome for verified_eligible_in_store_purchase; budget 150 USD; cutoff 2026-05-19; invalid_campaign_code_rate limit <= 10%"
+    },
+    {
+      "source_id": "campaign_16",
+      "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+    },
+    {
+      "source_id": "delivery_2445",
+      "detail": "ad_72 delivery in scope scope_1437; 531.88 USD observed spend"
+    },
+    {
+      "source_id": "outcome-report_5126",
+      "detail": "104 confirmed qualifying outcomes"
+    },
+    {
+      "source_id": "secondary-report_2456",
+      "detail": "24 of 300 settled invalid_campaign_code_rate observations"
+    },
+    {
+      "source_id": "delivery_2446",
+      "detail": "ad_71 delivery in scope scope_1438; 531.88 USD observed spend"
+    },
+    {
+      "source_id": "outcome-report_5128",
+      "detail": "80 confirmed qualifying outcomes"
+    },
+    {
+      "source_id": "secondary-report_2457",
+      "detail": "12 of 132 settled invalid_campaign_code_rate observations"
+    }
+  ],
+  "plan": {
+    "case_id": "case_515",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_1437"
+        },
+        "allocation_usd": "85.0"
+      },
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_1438"
+        },
+        "allocation_usd": "65.0"
+      }
+    ],
+    "unallocated_budget_usd": "0.0",
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_1437"
+        },
+        "spend_usd": "531.88",
+        "qualifying_outcomes": 104,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.11,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_1438"
+        },
+        "spend_usd": "531.88",
+        "qualifying_outcomes": 80,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.65,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 9.09,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_72",
+        "element": "headline or copy",
+        "proposed_change": "Keep the currently supported ad creative; test only one isolated change before expanding spend.",
+        "reference": "Near a participating Amul parlour in Parbhani? Drop in to see the scoops and treats available in store.",
+        "reason": "Recommendation is limited to evidence available by the cutoff.",
+        "source_id": "ad_72"
+      },
+      {
+        "ad_variant_id": "ad_71",
+        "element": "headline or copy",
+        "proposed_change": "Keep the currently supported ad creative; test only one isolated change before expanding spend.",
+        "reference": "In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.",
+        "reason": "Recommendation is limited to evidence available by the cutoff.",
+        "source_id": "ad_71"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "current creative",
+          "single proposed edit"
+        ],
+        "varied": [
+          "one isolated creative element"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "offer",
+          "copy",
+          "CTA",
+          "spend"
+        ],
+        "decision_rule": "Switch only if the edit improves verified_eligible_in_store_purchase and invalid_campaign_code_rate meets <= 10%."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_515",
+        "detail": "cost_per_outcome for verified_eligible_in_store_purchase; budget 150 USD; cutoff 2026-05-19; invalid_campaign_code_rate limit <= 10%"
+      },
+      {
+        "source_id": "campaign_16",
+        "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+      },
+      {
+        "source_id": "delivery_2445",
+        "detail": "ad_72 delivery in scope scope_1437; 531.88 USD observed spend"
+      },
+      {
+        "source_id": "outcome-report_5126",
+        "detail": "104 confirmed qualifying outcomes"
+      },
+      {
+        "source_id": "secondary-report_2456",
+        "detail": "24 of 300 settled invalid_campaign_code_rate observations"
+      },
+      {
+        "source_id": "delivery_2446",
+        "detail": "ad_71 delivery in scope scope_1438; 531.88 USD observed spend"
+      },
+      {
+        "source_id": "outcome-report_5128",
+        "detail": "80 confirmed qualifying outcomes"
+      },
+      {
+        "source_id": "secondary-report_2457",
+        "detail": "12 of 132 settled invalid_campaign_code_rate observations"
+      }
+    ],
+    "rationale": "Allocate 150 USD across confirmed eligible placements. The plan optimizes cost_per_outcome for verified_eligible_in_store_purchase while requiring invalid_campaign_code_rate <= 10%."
+  },
+  "evaluator": {
+    "case_id": "case_515",
+    "verdict": "pass",
+    "score": 100,
+    "findings": [
+      "case_id matches the scored request",
+      "allocations_json is an array",
+      "decision_metrics_json is an array",
+      "creative_recommendations_json is an array",
+      "comparisons_json is an array",
+      "evidence_refs_json is an array",
+      "allocations and unallocated budget reconcile",
+      "total allocation is within the request budget",
+      "allocation uses eligible scope scope_1437",
+      "allocation uses eligible scope scope_1438",
+      "allocation is within scope spend limit for scope_1438",
+      "8 distinct evidence source(s) cited"
+    ],
+    "failures": []
+  }
+}

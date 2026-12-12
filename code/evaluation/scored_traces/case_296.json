@@ -1,0 +1,245 @@
+{
+  "request": {
+    "case_id": "case_296",
+    "campaign_id": "campaign_26",
+    "question": "We can run one more $155 block for Bose. This request is to maximize the contribution from retained eligible units while preserving our service limit. Which product should lead? Calculate value using the signed contribution per qualifying unit for each product. The signed contribution terms published and effective on 2026-06-16 are $18 per qualifying unit for ad_123 and $25 for ad_124. These amounts already reflect returns and offer credits. Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.",
+    "as_of": "2026-06-17",
+    "decision_deadline": "2026-06-20",
+    "budget_usd": "155",
+    "objective": "net_value",
+    "success_event": "retained_eligible_coastal_collection_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "coastal_collection_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "8"
+  },
+  "decision_metadata": {
+    "campaign_id": "campaign_26",
+    "as_of": "2026-06-17",
+    "objective": "net_value",
+    "success_event": "retained_eligible_coastal_collection_order",
+    "budget_usd": "155",
+    "secondary_metric": "coastal_collection_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "8",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_1402"
+        },
+        "allocation_usd": "155.0"
+      }
+    ],
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_1402"
+        },
+        "spend_usd": "1090.08",
+        "qualifying_outcomes": 240,
+        "primary": {
+          "name": "net_value_per_historical_ad_dollar",
+          "value": 4.5,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 5.13,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_1402"
+        },
+        "spend_usd": "1090.08",
+        "qualifying_outcomes": 192,
+        "primary": {
+          "name": "net_value_per_historical_ad_dollar",
+          "value": 2.17,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 4.17,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "comparisons": []
+  },
+  "evidence_references": [
+    {
+      "source_id": "case_296",
+      "detail": "net_value for retained_eligible_coastal_collection_order; budget 155 USD; cutoff 2026-06-17; coastal_collection_return_rate limit <= 8%"
+    },
+    {
+      "source_id": "campaign_26",
+      "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+    },
+    {
+      "source_id": "delivery_2402",
+      "detail": "ad_123 delivery in scope scope_1402; 1090.08 USD observed spend"
+    },
+    {
+      "source_id": "outcome-report_5040",
+      "detail": "240 confirmed qualifying outcomes"
+    },
+    {
+      "source_id": "secondary-report_2413",
+      "detail": "48 of 936 settled coastal_collection_return_rate observations"
+    },
+    {
+      "source_id": "delivery_2403",
+      "detail": "ad_124 delivery in scope scope_1402; 1090.08 USD observed spend"
+    },
+    {
+      "source_id": "outcome-report_5042",
+      "detail": "192 confirmed qualifying outcomes"
+    },
+    {
+      "source_id": "secondary-report_2414",
+      "detail": "28 of 672 settled coastal_collection_return_rate observations"
+    }
+  ],
+  "plan": {
+    "case_id": "case_296",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_1402"
+        },
+        "allocation_usd": "155.0"
+      }
+    ],
+    "unallocated_budget_usd": "0.0",
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_1402"
+        },
+        "spend_usd": "1090.08",
+        "qualifying_outcomes": 240,
+        "primary": {
+          "name": "net_value_per_historical_ad_dollar",
+          "value": 4.5,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 5.13,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_1402"
+        },
+        "spend_usd": "1090.08",
+        "qualifying_outcomes": 192,
+        "primary": {
+          "name": "net_value_per_historical_ad_dollar",
+          "value": 2.17,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 4.17,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_123",
+        "element": "headline or copy",
+        "proposed_change": "Keep the currently supported ad creative; test only one isolated change before expanding spend.",
+        "reference": "Looking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal Collection.",
+        "reason": "Recommendation is limited to evidence available by the cutoff.",
+        "source_id": "ad_123"
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_296",
+        "detail": "net_value for retained_eligible_coastal_collection_order; budget 155 USD; cutoff 2026-06-17; coastal_collection_return_rate limit <= 8%"
+      },
+      {
+        "source_id": "campaign_26",
+        "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+      },
+      {
+        "source_id": "delivery_2402",
+        "detail": "ad_123 delivery in scope scope_1402; 1090.08 USD observed spend"
+      },
+      {
+        "source_id": "outcome-report_5040",
+        "detail": "240 confirmed qualifying outcomes"
+      },
+      {
+        "source_id": "secondary-report_2413",
+        "detail": "48 of 936 settled coastal_collection_return_rate observations"
+      },
+      {
+        "source_id": "delivery_2403",
+        "detail": "ad_124 delivery in scope scope_1402; 1090.08 USD observed spend"
+      },
+      {
+        "source_id": "outcome-report_5042",
+        "detail": "192 confirmed qualifying outcomes"
+      },
+      {
+        "source_id": "secondary-report_2414",
+        "detail": "28 of 672 settled coastal_collection_return_rate observations"
+      }
+    ],
+    "rationale": "Allocate 155 USD across confirmed eligible placements. The plan optimizes net_value for retained_eligible_coastal_collection_order while requiring coastal_collection_return_rate <= 8%."
+  },
+  "evaluator": {
+    "case_id": "case_296",
+    "verdict": "pass",
+    "score": 100,
+    "findings": [
+      "case_id matches the scored request",
+      "allocations_json is an array",
+      "decision_metrics_json is an array",
+      "creative_recommendations_json is an array",
+      "comparisons_json is an array",
+      "evidence_refs_json is an array",
+      "allocations and unallocated budget reconcile",
+      "total allocation is within the request budget",
+      "allocation uses eligible scope scope_1402",
+      "allocation is within scope spend limit for scope_1402",
+      "8 distinct evidence source(s) cited"
+    ],
+    "failures": []
+  }
+}

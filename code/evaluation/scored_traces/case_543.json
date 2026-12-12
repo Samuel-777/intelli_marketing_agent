@@ -1,0 +1,236 @@
+{
+  "request": {
+    "case_id": "case_543",
+    "campaign_id": "campaign_19",
+    "question": "Where would the next spend be backed by the most efficient qualified delivery for first paid delivered eligible app orders? Explain which breakdown matters. A first app order counts after an attributed ad click if the order is paid, delivered, and eligible.",
+    "as_of": "2026-11-20",
+    "decision_deadline": "2026-11-23",
+    "budget_usd": "120",
+    "objective": "cost_per_outcome",
+    "success_event": "first_paid_delivered_eligible_app_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "first_order_delivery_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+  },
+  "decision_metadata": {
+    "campaign_id": "campaign_19",
+    "as_of": "2026-11-20",
+    "objective": "cost_per_outcome",
+    "success_event": "first_paid_delivered_eligible_app_order",
+    "budget_usd": "120",
+    "secondary_metric": "first_order_delivery_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_1003"
+        },
+        "allocation_usd": "120.0"
+      }
+    ],
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_1003"
+        },
+        "spend_usd": "761.2",
+        "qualifying_outcomes": 152,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.01,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 7.38,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_1003"
+        },
+        "spend_usd": "761.2",
+        "qualifying_outcomes": 88,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.65,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 7.32,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "comparisons": []
+  },
+  "evidence_references": [
+    {
+      "source_id": "case_543",
+      "detail": "cost_per_outcome for first_paid_delivered_eligible_app_order; budget 120 USD; cutoff 2026-11-20; first_order_delivery_failure_rate limit <= 10%"
+    },
+    {
+      "source_id": "campaign_19",
+      "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+    },
+    {
+      "source_id": "delivery_1841",
+      "detail": "ad_85 delivery in scope scope_1003; 761.2 USD observed spend"
+    },
+    {
+      "source_id": "outcome-report_3870",
+      "detail": "152 confirmed qualifying outcomes"
+    },
+    {
+      "source_id": "secondary-report_1910",
+      "detail": "72 of 976 settled first_order_delivery_failure_rate observations"
+    },
+    {
+      "source_id": "delivery_1842",
+      "detail": "ad_86 delivery in scope scope_1003; 761.2 USD observed spend"
+    },
+    {
+      "source_id": "outcome-report_3872",
+      "detail": "88 confirmed qualifying outcomes"
+    },
+    {
+      "source_id": "secondary-report_1911",
+      "detail": "39 of 533 settled first_order_delivery_failure_rate observations"
+    }
+  ],
+  "plan": {
+    "case_id": "case_543",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_1003"
+        },
+        "allocation_usd": "120.0"
+      }
+    ],
+    "unallocated_budget_usd": "0.0",
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_1003"
+        },
+        "spend_usd": "761.2",
+        "qualifying_outcomes": 152,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.01,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 7.38,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_1003"
+        },
+        "spend_usd": "761.2",
+        "qualifying_outcomes": 88,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.65,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 7.32,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_543",
+        "detail": "cost_per_outcome for first_paid_delivered_eligible_app_order; budget 120 USD; cutoff 2026-11-20; first_order_delivery_failure_rate limit <= 10%"
+      },
+      {
+        "source_id": "campaign_19",
+        "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+      },
+      {
+        "source_id": "delivery_1841",
+        "detail": "ad_85 delivery in scope scope_1003; 761.2 USD observed spend"
+      },
+      {
+        "source_id": "outcome-report_3870",
+        "detail": "152 confirmed qualifying outcomes"
+      },
+      {
+        "source_id": "secondary-report_1910",
+        "detail": "72 of 976 settled first_order_delivery_failure_rate observations"
+      },
+      {
+        "source_id": "delivery_1842",
+        "detail": "ad_86 delivery in scope scope_1003; 761.2 USD observed spend"
+      },
+      {
+        "source_id": "outcome-report_3872",
+        "detail": "88 confirmed qualifying outcomes"
+      },
+      {
+        "source_id": "secondary-report_1911",
+        "detail": "39 of 533 settled first_order_delivery_failure_rate observations"
+      }
+    ],
+    "rationale": "Allocate 120 USD across confirmed eligible placements. The plan optimizes cost_per_outcome for first_paid_delivered_eligible_app_order while requiring first_order_delivery_failure_rate <= 10%."
+  },
+  "evaluator": {
+    "case_id": "case_543",
+    "verdict": "pass",
+    "score": 100,
+    "findings": [
+      "case_id matches the scored request",
+      "allocations_json is an array",
+      "decision_metrics_json is an array",
+      "creative_recommendations_json is an array",
+      "comparisons_json is an array",
+      "evidence_refs_json is an array",
+      "allocations and unallocated budget reconcile",
+      "total allocation is within the request budget",
+      "allocation uses eligible scope scope_1003",
+      "allocation is within scope spend limit for scope_1003",
+      "8 distinct evidence source(s) cited"
+    ],
+    "failures": []
+  }
+}

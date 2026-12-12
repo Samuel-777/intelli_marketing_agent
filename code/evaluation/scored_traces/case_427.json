@@ -1,0 +1,281 @@
+{
+  "request": {
+    "case_id": "case_427",
+    "campaign_id": "campaign_29",
+    "question": "The account team credits a single creative edit for the improvement in first submitted reviews of passing agent changes. What can we claim and where could we repeat it? Credit one review per eligible developer once the assigned change passes the tests and they submit the review.",
+    "as_of": "2026-10-09",
+    "decision_deadline": "2026-10-12",
+    "budget_usd": "125",
+    "objective": "cost_per_outcome",
+    "success_event": "first_submitted_review_of_passing_agent_change",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "first_exercise_test_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "12"
+  },
+  "decision_metadata": {
+    "campaign_id": "campaign_29",
+    "as_of": "2026-10-09",
+    "objective": "cost_per_outcome",
+    "success_event": "first_submitted_review_of_passing_agent_change",
+    "budget_usd": "125",
+    "secondary_metric": "first_exercise_test_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "12",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_185",
+        "scope": {
+          "scope_id": "scope_244"
+        },
+        "allocation_usd": "125.0"
+      }
+    ],
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_135",
+        "scope": {
+          "scope_id": "scope_244"
+        },
+        "spend_usd": "212.49",
+        "qualifying_outcomes": 36,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.9,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 10.68,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 12.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_185",
+        "scope": {
+          "scope_id": "scope_244"
+        },
+        "spend_usd": "212.49",
+        "qualifying_outcomes": 78,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.72,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 10.87,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 12.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_427",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "This is the Cursor control in Northeast. The caption opens with “Run one prompt across multiple models. Pick the best output, then ship. Review your agent’s work…” The button reads “Open the starter exercise”. Arm B contains the change. Added an opening line to the existing ad copy.",
+          "This is the Cursor treatment in Northeast. The caption opens with “Run the starter tests before submitting your first agent-change review.” The button reads “Open the starter exercise”. Added an opening line to the existing ad copy."
+        ],
+        "held_fixed": [
+          "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Cursor control ran on LinkedIn feed in Northeast on 2026-07-30.",
+          "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Cursor treatment ran on LinkedIn feed in Northeast on 2026-07-30."
+        ],
+        "finding": "Completed comparison ab-test_427 is available by 2026-10-09; inspect arm outcomes before changing the rollout."
+      }
+    ]
+  },
+  "evidence_references": [
+    {
+      "source_id": "case_427",
+      "detail": "cost_per_outcome for first_submitted_review_of_passing_agent_change; budget 125 USD; cutoff 2026-10-09; first_exercise_test_failure_rate limit <= 12%"
+    },
+    {
+      "source_id": "campaign_29",
+      "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+    },
+    {
+      "source_id": "delivery_701",
+      "detail": "ad_135 delivery in scope scope_244; 212.49 USD observed spend"
+    },
+    {
+      "source_id": "outcome-report_1458",
+      "detail": "36 confirmed qualifying outcomes"
+    },
+    {
+      "source_id": "secondary-report_799",
+      "detail": "33 of 309 settled first_exercise_test_failure_rate observations"
+    },
+    {
+      "source_id": "delivery_702",
+      "detail": "ad_185 delivery in scope scope_244; 212.49 USD observed spend"
+    },
+    {
+      "source_id": "outcome-report_1460",
+      "detail": "78 confirmed qualifying outcomes"
+    },
+    {
+      "source_id": "secondary-report_800",
+      "detail": "30 of 276 settled first_exercise_test_failure_rate observations"
+    }
+  ],
+  "plan": {
+    "case_id": "case_427",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_185",
+        "scope": {
+          "scope_id": "scope_244"
+        },
+        "allocation_usd": "125.0"
+      }
+    ],
+    "unallocated_budget_usd": "0.0",
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_135",
+        "scope": {
+          "scope_id": "scope_244"
+        },
+        "spend_usd": "212.49",
+        "qualifying_outcomes": 36,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.9,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 10.68,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 12.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_185",
+        "scope": {
+          "scope_id": "scope_244"
+        },
+        "spend_usd": "212.49",
+        "qualifying_outcomes": 78,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.72,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 10.87,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 12.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_185",
+        "element": "video opening",
+        "proposed_change": "Keep the currently supported ad creative; test only one isolated change before expanding spend.",
+        "reference": "Run the starter tests before submitting your first agent-change review.\nRun one prompt across multiple models. Pick the best output, then ship. Review your agent’s work, faster. Review demos, not diffs.",
+        "reason": "Recommendation is limited to evidence available by the cutoff.",
+        "source_id": "ad_185"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_427",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "This is the Cursor control in Northeast. The caption opens with “Run one prompt across multiple models. Pick the best output, then ship. Review your agent’s work…” The button reads “Open the starter exercise”. Arm B contains the change. Added an opening line to the existing ad copy.",
+          "This is the Cursor treatment in Northeast. The caption opens with “Run the starter tests before submitting your first agent-change review.” The button reads “Open the starter exercise”. Added an opening line to the existing ad copy."
+        ],
+        "held_fixed": [
+          "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Cursor control ran on LinkedIn feed in Northeast on 2026-07-30.",
+          "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Cursor treatment ran on LinkedIn feed in Northeast on 2026-07-30."
+        ],
+        "finding": "Completed comparison ab-test_427 is available by 2026-10-09; inspect arm outcomes before changing the rollout."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_427",
+        "detail": "cost_per_outcome for first_submitted_review_of_passing_agent_change; budget 125 USD; cutoff 2026-10-09; first_exercise_test_failure_rate limit <= 12%"
+      },
+      {
+        "source_id": "campaign_29",
+        "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+      },
+      {
+        "source_id": "delivery_701",
+        "detail": "ad_135 delivery in scope scope_244; 212.49 USD observed spend"
+      },
+      {
+        "source_id": "outcome-report_1458",
+        "detail": "36 confirmed qualifying outcomes"
+      },
+      {
+        "source_id": "secondary-report_799",
+        "detail": "33 of 309 settled first_exercise_test_failure_rate observations"
+      },
+      {
+        "source_id": "delivery_702",
+        "detail": "ad_185 delivery in scope scope_244; 212.49 USD observed spend"
+      },
+      {
+        "source_id": "outcome-report_1460",
+        "detail": "78 confirmed qualifying outcomes"
+      },
+      {
+        "source_id": "secondary-report_800",
+        "detail": "30 of 276 settled first_exercise_test_failure_rate observations"
+      }
+    ],
+    "rationale": "Allocate 125 USD across confirmed eligible placements. The plan optimizes cost_per_outcome for first_submitted_review_of_passing_agent_change while requiring first_exercise_test_failure_rate <= 12%."
+  },
+  "evaluator": {
+    "case_id": "case_427",
+    "verdict": "pass",
+    "score": 100,
+    "findings": [
+      "case_id matches the scored request",
+      "allocations_json is an array",
+      "decision_metrics_json is an array",
+      "creative_recommendations_json is an array",
+      "comparisons_json is an array",
+      "evidence_refs_json is an array",
+      "allocations and unallocated budget reconcile",
+      "total allocation is within the request budget",
+      "allocation uses eligible scope scope_244",
+      "allocation is within scope spend limit for scope_244",
+      "8 distinct evidence source(s) cited"
+    ],
+    "failures": []
+  }
+}

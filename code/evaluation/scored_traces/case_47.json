@@ -1,0 +1,281 @@
+{
+  "request": {
+    "case_id": "case_47",
+    "campaign_id": "campaign_13",
+    "question": "The account team credits a single creative edit for the improvement in first verified two-channel cross-posts. What can we claim and where could we repeat it? A workspace counts once its first announcement is confirmed live on both assigned channels.",
+    "as_of": "2026-04-10",
+    "decision_deadline": "2026-04-13",
+    "budget_usd": "135",
+    "objective": "cost_per_outcome",
+    "success_event": "first_confirmed_two_channel_cross_post",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "two_channel_publication_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "12"
+  },
+  "decision_metadata": {
+    "campaign_id": "campaign_13",
+    "as_of": "2026-04-10",
+    "objective": "cost_per_outcome",
+    "success_event": "first_confirmed_two_channel_cross_post",
+    "budget_usd": "135",
+    "secondary_metric": "two_channel_publication_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "12",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_162",
+        "scope": {
+          "scope_id": "scope_177"
+        },
+        "allocation_usd": "135.0"
+      }
+    ],
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_177"
+        },
+        "spend_usd": "453.12",
+        "qualifying_outcomes": 48,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.44,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 11.24,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 12.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_162",
+        "scope": {
+          "scope_id": "scope_177"
+        },
+        "spend_usd": "453.12",
+        "qualifying_outcomes": 104,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.36,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 10.75,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 12.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_47",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "This is the Fanout control in US Eastern. The caption opens with “Schedule a test post”. The button reads “Schedule a test post”. Arm B contains the change. Added an opening line to the existing ad copy.",
+          "This is the Fanout treatment in US Eastern. The caption opens with “Open the preview and check both publishing destinations.” The button reads “Schedule a test post”. Added an opening line to the existing ad copy."
+        ],
+        "held_fixed": [
+          "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Fanout control ran on workspace home prompt in US Eastern on 2025-10-11.",
+          "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Fanout treatment ran on workspace home prompt in US Eastern on 2025-10-11."
+        ],
+        "finding": "Completed comparison ab-test_47 is available by 2026-04-10; inspect arm outcomes before changing the rollout."
+      }
+    ]
+  },
+  "evidence_references": [
+    {
+      "source_id": "case_47",
+      "detail": "cost_per_outcome for first_confirmed_two_channel_cross_post; budget 135 USD; cutoff 2026-04-10; two_channel_publication_failure_rate limit <= 12%"
+    },
+    {
+      "source_id": "campaign_13",
+      "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+    },
+    {
+      "source_id": "delivery_599",
+      "detail": "ad_58 delivery in scope scope_177; 453.12 USD observed spend"
+    },
+    {
+      "source_id": "outcome-report_1254",
+      "detail": "48 confirmed qualifying outcomes"
+    },
+    {
+      "source_id": "secondary-report_691",
+      "detail": "40 of 356 settled two_channel_publication_failure_rate observations"
+    },
+    {
+      "source_id": "delivery_600",
+      "detail": "ad_162 delivery in scope scope_177; 453.12 USD observed spend"
+    },
+    {
+      "source_id": "outcome-report_1256",
+      "detail": "104 confirmed qualifying outcomes"
+    },
+    {
+      "source_id": "secondary-report_692",
+      "detail": "40 of 372 settled two_channel_publication_failure_rate observations"
+    }
+  ],
+  "plan": {
+    "case_id": "case_47",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_162",
+        "scope": {
+          "scope_id": "scope_177"
+        },
+        "allocation_usd": "135.0"
+      }
+    ],
+    "unallocated_budget_usd": "0.0",
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_177"
+        },
+        "spend_usd": "453.12",
+        "qualifying_outcomes": 48,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.44,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 11.24,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 12.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_162",
+        "scope": {
+          "scope_id": "scope_177"
+        },
+        "spend_usd": "453.12",
+        "qualifying_outcomes": 104,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.36,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 10.75,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 12.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_162",
+        "element": "headline or copy",
+        "proposed_change": "Keep the currently supported ad creative; test only one isolated change before expanding spend.",
+        "reference": "Open the preview and check both publishing destinations.\nSchedule a test post\nOpen on the calendar",
+        "reason": "Recommendation is limited to evidence available by the cutoff.",
+        "source_id": "ad_162"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_47",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "This is the Fanout control in US Eastern. The caption opens with “Schedule a test post”. The button reads “Schedule a test post”. Arm B contains the change. Added an opening line to the existing ad copy.",
+          "This is the Fanout treatment in US Eastern. The caption opens with “Open the preview and check both publishing destinations.” The button reads “Schedule a test post”. Added an opening line to the existing ad copy."
+        ],
+        "held_fixed": [
+          "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Fanout control ran on workspace home prompt in US Eastern on 2025-10-11.",
+          "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Fanout treatment ran on workspace home prompt in US Eastern on 2025-10-11."
+        ],
+        "finding": "Completed comparison ab-test_47 is available by 2026-04-10; inspect arm outcomes before changing the rollout."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_47",
+        "detail": "cost_per_outcome for first_confirmed_two_channel_cross_post; budget 135 USD; cutoff 2026-04-10; two_channel_publication_failure_rate limit <= 12%"
+      },
+      {
+        "source_id": "campaign_13",
+        "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+      },
+      {
+        "source_id": "delivery_599",
+        "detail": "ad_58 delivery in scope scope_177; 453.12 USD observed spend"
+      },
+      {
+        "source_id": "outcome-report_1254",
+        "detail": "48 confirmed qualifying outcomes"
+      },
+      {
+        "source_id": "secondary-report_691",
+        "detail": "40 of 356 settled two_channel_publication_failure_rate observations"
+      },
+      {
+        "source_id": "delivery_600",
+        "detail": "ad_162 delivery in scope scope_177; 453.12 USD observed spend"
+      },
+      {
+        "source_id": "outcome-report_1256",
+        "detail": "104 confirmed qualifying outcomes"
+      },
+      {
+        "source_id": "secondary-report_692",
+        "detail": "40 of 372 settled two_channel_publication_failure_rate observations"
+      }
+    ],
+    "rationale": "Allocate 135 USD across confirmed eligible placements. The plan optimizes cost_per_outcome for first_confirmed_two_channel_cross_post while requiring two_channel_publication_failure_rate <= 12%."
+  },
+  "evaluator": {
+    "case_id": "case_47",
+    "verdict": "pass",
+    "score": 100,
+    "findings": [
+      "case_id matches the scored request",
+      "allocations_json is an array",
+      "decision_metrics_json is an array",
+      "creative_recommendations_json is an array",
+      "comparisons_json is an array",
+      "evidence_refs_json is an array",
+      "allocations and unallocated budget reconcile",
+      "total allocation is within the request budget",
+      "allocation uses eligible scope scope_177",
+      "allocation is within scope spend limit for scope_177",
+      "8 distinct evidence source(s) cited"
+    ],
+    "failures": []
+  }
+}

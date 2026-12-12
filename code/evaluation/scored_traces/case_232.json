@@ -1,0 +1,287 @@
+{
+  "request": {
+    "case_id": "case_232",
+    "campaign_id": "campaign_22",
+    "question": "The client asks whether to revise the next creative after a disappointing launch for fulfilled paid featured-drink orders. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_102 only if the current cohort has a settled count of zero. Count a paid order for a featured tiramisu drink once it is fulfilled and count each order ID once.",
+    "as_of": "2026-07-22",
+    "decision_deadline": "2026-07-24",
+    "budget_usd": "135",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "paid_pickup_cancellation_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "8"
+  },
+  "decision_metadata": {
+    "campaign_id": "campaign_22",
+    "as_of": "2026-07-22",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+    "budget_usd": "135",
+    "secondary_metric": "paid_pickup_cancellation_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "8",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_440"
+        },
+        "allocation_usd": "67.0"
+      }
+    ],
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_440"
+        },
+        "spend_usd": "404.64",
+        "qualifying_outcomes": 0,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 5.56,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_440"
+        },
+        "spend_usd": "480.52",
+        "qualifying_outcomes": 48,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.01,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 5.94,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "current creative",
+          "single proposed edit"
+        ],
+        "varied": [
+          "one isolated creative element"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "offer",
+          "copy",
+          "CTA",
+          "spend"
+        ],
+        "decision_rule": "Switch only if the edit improves fulfilled_paid_featured_tiramisu_drink_order and paid_pickup_cancellation_rate meets <= 8%."
+      }
+    ]
+  },
+  "evidence_references": [
+    {
+      "source_id": "case_232",
+      "detail": "cost_per_outcome for fulfilled_paid_featured_tiramisu_drink_order; budget 135 USD; cutoff 2026-07-22; paid_pickup_cancellation_rate limit <= 8%"
+    },
+    {
+      "source_id": "campaign_22",
+      "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+    },
+    {
+      "source_id": "delivery_983",
+      "detail": "ad_102 delivery in scope scope_440; 404.64 USD observed spend"
+    },
+    {
+      "source_id": "outcome-report_2018",
+      "detail": "Qualifying outcome evidence is pending"
+    },
+    {
+      "source_id": "secondary-report_1052",
+      "detail": "11 of 198 settled paid_pickup_cancellation_rate observations"
+    },
+    {
+      "source_id": "delivery_984",
+      "detail": "ad_101 delivery in scope scope_440; 480.52 USD observed spend"
+    },
+    {
+      "source_id": "outcome-report_2017",
+      "detail": "48 confirmed qualifying outcomes"
+    },
+    {
+      "source_id": "secondary-report_1053",
+      "detail": "12 of 202 settled paid_pickup_cancellation_rate observations"
+    }
+  ],
+  "plan": {
+    "case_id": "case_232",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_440"
+        },
+        "allocation_usd": "67.0"
+      }
+    ],
+    "unallocated_budget_usd": "68.0",
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_440"
+        },
+        "spend_usd": "404.64",
+        "qualifying_outcomes": 0,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 5.56,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_440"
+        },
+        "spend_usd": "480.52",
+        "qualifying_outcomes": 48,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.01,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 5.94,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_101",
+        "element": "headline or copy",
+        "proposed_change": "Keep the currently supported ad creative; test only one isolated change before expanding spend.",
+        "reference": "Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.",
+        "reason": "Recommendation is limited to evidence available by the cutoff.",
+        "source_id": "ad_101"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "current creative",
+          "single proposed edit"
+        ],
+        "varied": [
+          "one isolated creative element"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "offer",
+          "copy",
+          "CTA",
+          "spend"
+        ],
+        "decision_rule": "Switch only if the edit improves fulfilled_paid_featured_tiramisu_drink_order and paid_pickup_cancellation_rate meets <= 8%."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_232",
+        "detail": "cost_per_outcome for fulfilled_paid_featured_tiramisu_drink_order; budget 135 USD; cutoff 2026-07-22; paid_pickup_cancellation_rate limit <= 8%"
+      },
+      {
+        "source_id": "campaign_22",
+        "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+      },
+      {
+        "source_id": "delivery_983",
+        "detail": "ad_102 delivery in scope scope_440; 404.64 USD observed spend"
+      },
+      {
+        "source_id": "outcome-report_2018",
+        "detail": "Qualifying outcome evidence is pending"
+      },
+      {
+        "source_id": "secondary-report_1052",
+        "detail": "11 of 198 settled paid_pickup_cancellation_rate observations"
+      },
+      {
+        "source_id": "delivery_984",
+        "detail": "ad_101 delivery in scope scope_440; 480.52 USD observed spend"
+      },
+      {
+        "source_id": "outcome-report_2017",
+        "detail": "48 confirmed qualifying outcomes"
+      },
+      {
+        "source_id": "secondary-report_1053",
+        "detail": "12 of 202 settled paid_pickup_cancellation_rate observations"
+      }
+    ],
+    "rationale": "Allocate 67 USD across confirmed eligible placements. The plan optimizes cost_per_outcome for fulfilled_paid_featured_tiramisu_drink_order while requiring paid_pickup_cancellation_rate <= 8%."
+  },
+  "evaluator": {
+    "case_id": "case_232",
+    "verdict": "pass",
+    "score": 100,
+    "findings": [
+      "case_id matches the scored request",
+      "allocations_json is an array",
+      "decision_metrics_json is an array",
+      "creative_recommendations_json is an array",
+      "comparisons_json is an array",
+      "evidence_refs_json is an array",
+      "allocations and unallocated budget reconcile",
+      "total allocation is within the request budget",
+      "allocation uses eligible scope scope_440",
+      "allocation is within scope spend limit for scope_440",
+      "8 distinct evidence source(s) cited"
+    ],
+    "failures": []
+  }
+}

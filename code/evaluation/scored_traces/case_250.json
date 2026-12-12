@@ -1,0 +1,281 @@
+{
+  "request": {
+    "case_id": "case_250",
+    "campaign_id": "campaign_12",
+    "question": "The account team credits a single creative edit for the improvement in attended qualified demos. What can we claim and where could we repeat it? Count one attended Token Spend Management demo per qualifying company.",
+    "as_of": "2026-01-16",
+    "decision_deadline": "2026-01-20",
+    "budget_usd": "130",
+    "objective": "cost_per_outcome",
+    "success_event": "attended_qualified_token_spend_demo",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "qualified_demo_no_show_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "20"
+  },
+  "decision_metadata": {
+    "campaign_id": "campaign_12",
+    "as_of": "2026-01-16",
+    "objective": "cost_per_outcome",
+    "success_event": "attended_qualified_token_spend_demo",
+    "budget_usd": "130",
+    "secondary_metric": "qualified_demo_no_show_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "20",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_161",
+        "scope": {
+          "scope_id": "scope_175"
+        },
+        "allocation_usd": "130.0"
+      }
+    ],
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_175"
+        },
+        "spend_usd": "291.06",
+        "qualifying_outcomes": 33,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.82,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 18.75,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 20.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_161",
+        "scope": {
+          "scope_id": "scope_175"
+        },
+        "spend_usd": "291.06",
+        "qualifying_outcomes": 75,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.88,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 19.09,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 20.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_250",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "This is the Ramp control in Northeast. The caption opens with “Need to know which teams own your AI spend? See how Ramp Token Spend Management helps finance trace…” The button reads “Learn More”. Arm B contains the change. Added an opening line to the existing ad copy. The CTA changed from “Learn More” to “See Details”.",
+          "This is the Ramp treatment in Northeast. The caption opens with “See which team owns a charge before your next AI-spend review.” The button reads “See Details”. Added an opening line to the existing ad copy. The CTA changed from “Learn More” to “See Details”."
+        ],
+        "held_fixed": [
+          "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend. The Ramp control ran on LinkedIn feed in Northeast on 2025-10-03.",
+          "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend. The Ramp treatment ran on LinkedIn feed in Northeast on 2025-10-03."
+        ],
+        "finding": "Completed comparison ab-test_250 is available by 2026-01-16; inspect arm outcomes before changing the rollout."
+      }
+    ]
+  },
+  "evidence_references": [
+    {
+      "source_id": "case_250",
+      "detail": "cost_per_outcome for attended_qualified_token_spend_demo; budget 130 USD; cutoff 2026-01-16; qualified_demo_no_show_rate limit <= 20%"
+    },
+    {
+      "source_id": "campaign_12",
+      "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+    },
+    {
+      "source_id": "delivery_596",
+      "detail": "ad_54 delivery in scope scope_175; 291.06 USD observed spend"
+    },
+    {
+      "source_id": "outcome-report_1248",
+      "detail": "33 confirmed qualifying outcomes"
+    },
+    {
+      "source_id": "secondary-report_688",
+      "detail": "39 of 208 settled qualified_demo_no_show_rate observations"
+    },
+    {
+      "source_id": "delivery_597",
+      "detail": "ad_161 delivery in scope scope_175; 291.06 USD observed spend"
+    },
+    {
+      "source_id": "outcome-report_1250",
+      "detail": "75 confirmed qualifying outcomes"
+    },
+    {
+      "source_id": "secondary-report_689",
+      "detail": "21 of 110 settled qualified_demo_no_show_rate observations"
+    }
+  ],
+  "plan": {
+    "case_id": "case_250",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_161",
+        "scope": {
+          "scope_id": "scope_175"
+        },
+        "allocation_usd": "130.0"
+      }
+    ],
+    "unallocated_budget_usd": "0.0",
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_175"
+        },
+        "spend_usd": "291.06",
+        "qualifying_outcomes": 33,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.82,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 18.75,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 20.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_161",
+        "scope": {
+          "scope_id": "scope_175"
+        },
+        "spend_usd": "291.06",
+        "qualifying_outcomes": 75,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.88,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 19.09,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 20.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_161",
+        "element": "headline or copy",
+        "proposed_change": "Keep the currently supported ad creative; test only one isolated change before expanding spend.",
+        "reference": "See which team owns a charge before your next AI-spend review.\nNeed to know which teams own your AI spend? See how Ramp Token Spend Management helps finance trace costs to the people and projects behind them.",
+        "reason": "Recommendation is limited to evidence available by the cutoff.",
+        "source_id": "ad_161"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_250",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "This is the Ramp control in Northeast. The caption opens with “Need to know which teams own your AI spend? See how Ramp Token Spend Management helps finance trace…” The button reads “Learn More”. Arm B contains the change. Added an opening line to the existing ad copy. The CTA changed from “Learn More” to “See Details”.",
+          "This is the Ramp treatment in Northeast. The caption opens with “See which team owns a charge before your next AI-spend review.” The button reads “See Details”. Added an opening line to the existing ad copy. The CTA changed from “Learn More” to “See Details”."
+        ],
+        "held_fixed": [
+          "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend. The Ramp control ran on LinkedIn feed in Northeast on 2025-10-03.",
+          "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend. The Ramp treatment ran on LinkedIn feed in Northeast on 2025-10-03."
+        ],
+        "finding": "Completed comparison ab-test_250 is available by 2026-01-16; inspect arm outcomes before changing the rollout."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_250",
+        "detail": "cost_per_outcome for attended_qualified_token_spend_demo; budget 130 USD; cutoff 2026-01-16; qualified_demo_no_show_rate limit <= 20%"
+      },
+      {
+        "source_id": "campaign_12",
+        "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+      },
+      {
+        "source_id": "delivery_596",
+        "detail": "ad_54 delivery in scope scope_175; 291.06 USD observed spend"
+      },
+      {
+        "source_id": "outcome-report_1248",
+        "detail": "33 confirmed qualifying outcomes"
+      },
+      {
+        "source_id": "secondary-report_688",
+        "detail": "39 of 208 settled qualified_demo_no_show_rate observations"
+      },
+      {
+        "source_id": "delivery_597",
+        "detail": "ad_161 delivery in scope scope_175; 291.06 USD observed spend"
+      },
+      {
+        "source_id": "outcome-report_1250",
+        "detail": "75 confirmed qualifying outcomes"
+      },
+      {
+        "source_id": "secondary-report_689",
+        "detail": "21 of 110 settled qualified_demo_no_show_rate observations"
+      }
+    ],
+    "rationale": "Allocate 130 USD across confirmed eligible placements. The plan optimizes cost_per_outcome for attended_qualified_token_spend_demo while requiring qualified_demo_no_show_rate <= 20%."
+  },
+  "evaluator": {
+    "case_id": "case_250",
+    "verdict": "pass",
+    "score": 100,
+    "findings": [
+      "case_id matches the scored request",
+      "allocations_json is an array",
+      "decision_metrics_json is an array",
+      "creative_recommendations_json is an array",
+      "comparisons_json is an array",
+      "evidence_refs_json is an array",
+      "allocations and unallocated budget reconcile",
+      "total allocation is within the request budget",
+      "allocation uses eligible scope scope_175",
+      "allocation is within scope spend limit for scope_175",
+      "8 distinct evidence source(s) cited"
+    ],
+    "failures": []
+  }
+}

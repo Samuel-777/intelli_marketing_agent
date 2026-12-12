@@ -1,0 +1,281 @@
+{
+  "request": {
+    "case_id": "case_317",
+    "campaign_id": "campaign_06",
+    "question": "The account team credits a single creative edit for the improvement in households with four active lines and completed ports. What can we claim and where could we repeat it? Credit one eligible household when four distinct lines are active and the required transfers are complete within seven days of the ad click.",
+    "as_of": "2026-03-14",
+    "decision_deadline": "2026-03-18",
+    "budget_usd": "145",
+    "objective": "cost_per_outcome",
+    "success_event": "four_distinct_lines_active_and_ports_complete",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "number_transfer_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+  },
+  "decision_metadata": {
+    "campaign_id": "campaign_06",
+    "as_of": "2026-03-14",
+    "objective": "cost_per_outcome",
+    "success_event": "four_distinct_lines_active_and_ports_complete",
+    "budget_usd": "145",
+    "secondary_metric": "number_transfer_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_151",
+        "scope": {
+          "scope_id": "scope_148"
+        },
+        "allocation_usd": "145.0"
+      }
+    ],
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_148"
+        },
+        "spend_usd": "475.56",
+        "qualifying_outcomes": 52,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.15,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 8.57,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_151",
+        "scope": {
+          "scope_id": "scope_148"
+        },
+        "spend_usd": "475.56",
+        "qualifying_outcomes": 108,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.4,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 8.73,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_317",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "This is the AT&T control in Dallas–Fort Worth. The caption opens with “Bring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited…” The button reads “Shop Now”. Arm B contains the change. Added an opening line to the existing ad copy.",
+          "This is the AT&T treatment in Dallas–Fort Worth. The caption opens with “Check all four devices before you start switching your household.” The button reads “Shop Now”. Added an opening line to the existing ad copy."
+        ],
+        "held_fixed": [
+          "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The AT&T control ran on Instagram feed in Dallas–Fort Worth on 2026-02-27.",
+          "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The AT&T treatment ran on Instagram feed in Dallas–Fort Worth on 2026-02-27."
+        ],
+        "finding": "Completed comparison ab-test_317 is available by 2026-03-14; inspect arm outcomes before changing the rollout."
+      }
+    ]
+  },
+  "evidence_references": [
+    {
+      "source_id": "case_317",
+      "detail": "cost_per_outcome for four_distinct_lines_active_and_ports_complete; budget 145 USD; cutoff 2026-03-14; number_transfer_failure_rate limit <= 10%"
+    },
+    {
+      "source_id": "campaign_06",
+      "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+    },
+    {
+      "source_id": "delivery_555",
+      "detail": "ad_28 delivery in scope scope_148; 475.56 USD observed spend"
+    },
+    {
+      "source_id": "outcome-report_1166",
+      "detail": "52 confirmed qualifying outcomes"
+    },
+    {
+      "source_id": "secondary-report_645",
+      "detail": "24 of 280 settled number_transfer_failure_rate observations"
+    },
+    {
+      "source_id": "delivery_556",
+      "detail": "ad_151 delivery in scope scope_148; 475.56 USD observed spend"
+    },
+    {
+      "source_id": "outcome-report_1168",
+      "detail": "108 confirmed qualifying outcomes"
+    },
+    {
+      "source_id": "secondary-report_646",
+      "detail": "44 of 504 settled number_transfer_failure_rate observations"
+    }
+  ],
+  "plan": {
+    "case_id": "case_317",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_151",
+        "scope": {
+          "scope_id": "scope_148"
+        },
+        "allocation_usd": "145.0"
+      }
+    ],
+    "unallocated_budget_usd": "0.0",
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_148"
+        },
+        "spend_usd": "475.56",
+        "qualifying_outcomes": 52,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.15,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 8.57,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_151",
+        "scope": {
+          "scope_id": "scope_148"
+        },
+        "spend_usd": "475.56",
+        "qualifying_outcomes": 108,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.4,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 8.73,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_151",
+        "element": "headline or copy",
+        "proposed_change": "Keep the currently supported ad creative; test only one isolated change before expanding spend.",
+        "reference": "Check all four devices before you start switching your household.\nBring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan. Review the terms before transferring your numbers.",
+        "reason": "Recommendation is limited to evidence available by the cutoff.",
+        "source_id": "ad_151"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_317",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "This is the AT&T control in Dallas–Fort Worth. The caption opens with “Bring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited…” The button reads “Shop Now”. Arm B contains the change. Added an opening line to the existing ad copy.",
+          "This is the AT&T treatment in Dallas–Fort Worth. The caption opens with “Check all four devices before you start switching your household.” The button reads “Shop Now”. Added an opening line to the existing ad copy."
+        ],
+        "held_fixed": [
+          "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The AT&T control ran on Instagram feed in Dallas–Fort Worth on 2026-02-27.",
+          "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The AT&T treatment ran on Instagram feed in Dallas–Fort Worth on 2026-02-27."
+        ],
+        "finding": "Completed comparison ab-test_317 is available by 2026-03-14; inspect arm outcomes before changing the rollout."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_317",
+        "detail": "cost_per_outcome for four_distinct_lines_active_and_ports_complete; budget 145 USD; cutoff 2026-03-14; number_transfer_failure_rate limit <= 10%"
+      },
+      {
+        "source_id": "campaign_06",
+        "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+      },
+      {
+        "source_id": "delivery_555",
+        "detail": "ad_28 delivery in scope scope_148; 475.56 USD observed spend"
+      },
+      {
+        "source_id": "outcome-report_1166",
+        "detail": "52 confirmed qualifying outcomes"
+      },
+      {
+        "source_id": "secondary-report_645",
+        "detail": "24 of 280 settled number_transfer_failure_rate observations"
+      },
+      {
+        "source_id": "delivery_556",
+        "detail": "ad_151 delivery in scope scope_148; 475.56 USD observed spend"
+      },
+      {
+        "source_id": "outcome-report_1168",
+        "detail": "108 confirmed qualifying outcomes"
+      },
+      {
+        "source_id": "secondary-report_646",
+        "detail": "44 of 504 settled number_transfer_failure_rate observations"
+      }
+    ],
+    "rationale": "Allocate 145 USD across confirmed eligible placements. The plan optimizes cost_per_outcome for four_distinct_lines_active_and_ports_complete while requiring number_transfer_failure_rate <= 10%."
+  },
+  "evaluator": {
+    "case_id": "case_317",
+    "verdict": "pass",
+    "score": 100,
+    "findings": [
+      "case_id matches the scored request",
+      "allocations_json is an array",
+      "decision_metrics_json is an array",
+      "creative_recommendations_json is an array",
+      "comparisons_json is an array",
+      "evidence_refs_json is an array",
+      "allocations and unallocated budget reconcile",
+      "total allocation is within the request budget",
+      "allocation uses eligible scope scope_148",
+      "allocation is within scope spend limit for scope_148",
+      "8 distinct evidence source(s) cited"
+    ],
+    "failures": []
+  }
+}

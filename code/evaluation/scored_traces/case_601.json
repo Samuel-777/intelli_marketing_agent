@@ -1,0 +1,287 @@
+{
+  "request": {
+    "case_id": "case_601",
+    "campaign_id": "campaign_03",
+    "question": "Can we use Dunkin’ to set an engagement target for the next creative test? Which client spend still makes sense for first fulfilled orders? Use delivery_2348 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. Count one first paid app order per new customer after an ad-attributed install, once a participating store fulfills it.",
+    "as_of": "2026-06-06",
+    "decision_deadline": "2026-06-08",
+    "budget_usd": "130",
+    "objective": "cost_per_outcome",
+    "success_event": "first_fulfilled_attributed_app_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "seven_day_uninstall_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+  },
+  "decision_metadata": {
+    "campaign_id": "campaign_03",
+    "as_of": "2026-06-06",
+    "objective": "cost_per_outcome",
+    "success_event": "first_fulfilled_attributed_app_order",
+    "budget_usd": "130",
+    "secondary_metric": "seven_day_uninstall_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_1361"
+        },
+        "allocation_usd": "130.0"
+      }
+    ],
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_1361"
+        },
+        "spend_usd": "732.72",
+        "qualifying_outcomes": 160,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.58,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 6.52,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_1361"
+        },
+        "spend_usd": "732.72",
+        "qualifying_outcomes": 128,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.72,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.69,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "current creative",
+          "single proposed edit"
+        ],
+        "varied": [
+          "one isolated creative element"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "offer",
+          "copy",
+          "CTA",
+          "spend"
+        ],
+        "decision_rule": "Switch only if the edit improves first_fulfilled_attributed_app_order and seven_day_uninstall_rate meets <= 10%."
+      }
+    ]
+  },
+  "evidence_references": [
+    {
+      "source_id": "case_601",
+      "detail": "cost_per_outcome for first_fulfilled_attributed_app_order; budget 130 USD; cutoff 2026-06-06; seven_day_uninstall_rate limit <= 10%"
+    },
+    {
+      "source_id": "campaign_03",
+      "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+    },
+    {
+      "source_id": "delivery_2345",
+      "detail": "ad_13 delivery in scope scope_1361; 732.72 USD observed spend"
+    },
+    {
+      "source_id": "outcome-report_4924",
+      "detail": "160 confirmed qualifying outcomes"
+    },
+    {
+      "source_id": "secondary-report_2359",
+      "detail": "24 of 368 settled seven_day_uninstall_rate observations"
+    },
+    {
+      "source_id": "delivery_2346",
+      "detail": "ad_12 delivery in scope scope_1361; 732.72 USD observed spend"
+    },
+    {
+      "source_id": "outcome-report_4926",
+      "detail": "128 confirmed qualifying outcomes"
+    },
+    {
+      "source_id": "secondary-report_2360",
+      "detail": "31 of 403 settled seven_day_uninstall_rate observations"
+    }
+  ],
+  "plan": {
+    "case_id": "case_601",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_1361"
+        },
+        "allocation_usd": "130.0"
+      }
+    ],
+    "unallocated_budget_usd": "0.0",
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_1361"
+        },
+        "spend_usd": "732.72",
+        "qualifying_outcomes": 160,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.58,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 6.52,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_1361"
+        },
+        "spend_usd": "732.72",
+        "qualifying_outcomes": 128,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.72,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.69,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_13",
+        "element": "video opening",
+        "proposed_change": "Keep the currently supported ad creative; test only one isolated change before expanding spend.",
+        "reference": "On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.",
+        "reason": "Recommendation is limited to evidence available by the cutoff.",
+        "source_id": "ad_13"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "current creative",
+          "single proposed edit"
+        ],
+        "varied": [
+          "one isolated creative element"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "offer",
+          "copy",
+          "CTA",
+          "spend"
+        ],
+        "decision_rule": "Switch only if the edit improves first_fulfilled_attributed_app_order and seven_day_uninstall_rate meets <= 10%."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_601",
+        "detail": "cost_per_outcome for first_fulfilled_attributed_app_order; budget 130 USD; cutoff 2026-06-06; seven_day_uninstall_rate limit <= 10%"
+      },
+      {
+        "source_id": "campaign_03",
+        "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+      },
+      {
+        "source_id": "delivery_2345",
+        "detail": "ad_13 delivery in scope scope_1361; 732.72 USD observed spend"
+      },
+      {
+        "source_id": "outcome-report_4924",
+        "detail": "160 confirmed qualifying outcomes"
+      },
+      {
+        "source_id": "secondary-report_2359",
+        "detail": "24 of 368 settled seven_day_uninstall_rate observations"
+      },
+      {
+        "source_id": "delivery_2346",
+        "detail": "ad_12 delivery in scope scope_1361; 732.72 USD observed spend"
+      },
+      {
+        "source_id": "outcome-report_4926",
+        "detail": "128 confirmed qualifying outcomes"
+      },
+      {
+        "source_id": "secondary-report_2360",
+        "detail": "31 of 403 settled seven_day_uninstall_rate observations"
+      }
+    ],
+    "rationale": "Allocate 130 USD across confirmed eligible placements. The plan optimizes cost_per_outcome for first_fulfilled_attributed_app_order while requiring seven_day_uninstall_rate <= 10%."
+  },
+  "evaluator": {
+    "case_id": "case_601",
+    "verdict": "pass",
+    "score": 100,
+    "findings": [
+      "case_id matches the scored request",
+      "allocations_json is an array",
+      "decision_metrics_json is an array",
+      "creative_recommendations_json is an array",
+      "comparisons_json is an array",
+      "evidence_refs_json is an array",
+      "allocations and unallocated budget reconcile",
+      "total allocation is within the request budget",
+      "allocation uses eligible scope scope_1361",
+      "allocation is within scope spend limit for scope_1361",
+      "8 distinct evidence source(s) cited"
+    ],
+    "failures": []
+  }
+}

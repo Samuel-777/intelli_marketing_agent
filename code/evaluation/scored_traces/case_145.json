@@ -1,0 +1,236 @@
+{
+  "request": {
+    "case_id": "case_145",
+    "campaign_id": "campaign_20",
+    "question": "The California Nike team has reserved one Air Monarch IV media block. Compare the signed per-order contribution, the expected retained mix and the incentive before recommending which ad should fill it. Count an eligible paid and fulfilled Air Monarch IV order after the return window if it was kept. The reservations are full-budget alternatives. Use at most one and leave the budget unallocated if neither offers positive net value. For each, project whole qualifying outcomes by multiplying its reservation price by historical outcomes per historical ad dollar and rounding down. Use the signed contribution per qualifying order before incentives, subtract the per-order incentive in this request, then subtract the reservation price from total contribution. Use the settled historical secondary rate to check eligibility.",
+    "as_of": "2026-09-25",
+    "decision_deadline": "2026-09-28",
+    "budget_usd": "125",
+    "objective": "net_value",
+    "success_event": "retained_eligible_air_monarch_iv_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "2.00",
+    "secondary_metric": "eligible_air_monarch_iv_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+  },
+  "decision_metadata": {
+    "campaign_id": "campaign_20",
+    "as_of": "2026-09-25",
+    "objective": "net_value",
+    "success_event": "retained_eligible_air_monarch_iv_order",
+    "budget_usd": "125",
+    "secondary_metric": "eligible_air_monarch_iv_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_93",
+        "scope": {
+          "scope_id": "scope_389"
+        },
+        "allocation_usd": "125.0"
+      }
+    ],
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_92",
+        "scope": {
+          "scope_id": "scope_389"
+        },
+        "spend_usd": "1480.87",
+        "qualifying_outcomes": 612,
+        "primary": {
+          "name": "net_value_per_historical_ad_dollar",
+          "value": 2.42,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_93",
+        "scope": {
+          "scope_id": "scope_389"
+        },
+        "spend_usd": "1480.87",
+        "qualifying_outcomes": 289,
+        "primary": {
+          "name": "net_value_per_historical_ad_dollar",
+          "value": 5.12,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 7.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "comparisons": []
+  },
+  "evidence_references": [
+    {
+      "source_id": "case_145",
+      "detail": "net_value for retained_eligible_air_monarch_iv_order; budget 125 USD; cutoff 2026-09-25; eligible_air_monarch_iv_return_rate limit <= 10%"
+    },
+    {
+      "source_id": "campaign_20",
+      "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+    },
+    {
+      "source_id": "delivery_906",
+      "detail": "ad_92 delivery in scope scope_389; 1480.87 USD observed spend"
+    },
+    {
+      "source_id": "outcome-report_1844",
+      "detail": "612 confirmed qualifying outcomes"
+    },
+    {
+      "source_id": "secondary-report_975",
+      "detail": "102 of 1428 settled eligible_air_monarch_iv_return_rate observations"
+    },
+    {
+      "source_id": "delivery_907",
+      "detail": "ad_93 delivery in scope scope_389; 1480.87 USD observed spend"
+    },
+    {
+      "source_id": "outcome-report_1843",
+      "detail": "289 confirmed qualifying outcomes"
+    },
+    {
+      "source_id": "secondary-report_976",
+      "detail": "119 of 1700 settled eligible_air_monarch_iv_return_rate observations"
+    }
+  ],
+  "plan": {
+    "case_id": "case_145",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_93",
+        "scope": {
+          "scope_id": "scope_389"
+        },
+        "allocation_usd": "125.0"
+      }
+    ],
+    "unallocated_budget_usd": "0.0",
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_92",
+        "scope": {
+          "scope_id": "scope_389"
+        },
+        "spend_usd": "1480.87",
+        "qualifying_outcomes": 612,
+        "primary": {
+          "name": "net_value_per_historical_ad_dollar",
+          "value": 2.42,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_93",
+        "scope": {
+          "scope_id": "scope_389"
+        },
+        "spend_usd": "1480.87",
+        "qualifying_outcomes": 289,
+        "primary": {
+          "name": "net_value_per_historical_ad_dollar",
+          "value": 5.12,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 7.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_145",
+        "detail": "net_value for retained_eligible_air_monarch_iv_order; budget 125 USD; cutoff 2026-09-25; eligible_air_monarch_iv_return_rate limit <= 10%"
+      },
+      {
+        "source_id": "campaign_20",
+        "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+      },
+      {
+        "source_id": "delivery_906",
+        "detail": "ad_92 delivery in scope scope_389; 1480.87 USD observed spend"
+      },
+      {
+        "source_id": "outcome-report_1844",
+        "detail": "612 confirmed qualifying outcomes"
+      },
+      {
+        "source_id": "secondary-report_975",
+        "detail": "102 of 1428 settled eligible_air_monarch_iv_return_rate observations"
+      },
+      {
+        "source_id": "delivery_907",
+        "detail": "ad_93 delivery in scope scope_389; 1480.87 USD observed spend"
+      },
+      {
+        "source_id": "outcome-report_1843",
+        "detail": "289 confirmed qualifying outcomes"
+      },
+      {
+        "source_id": "secondary-report_976",
+        "detail": "119 of 1700 settled eligible_air_monarch_iv_return_rate observations"
+      }
+    ],
+    "rationale": "Allocate 125 USD across confirmed eligible placements. The plan optimizes net_value for retained_eligible_air_monarch_iv_order while requiring eligible_air_monarch_iv_return_rate <= 10%."
+  },
+  "evaluator": {
+    "case_id": "case_145",
+    "verdict": "pass",
+    "score": 100,
+    "findings": [
+      "case_id matches the scored request",
+      "allocations_json is an array",
+      "decision_metrics_json is an array",
+      "creative_recommendations_json is an array",
+      "comparisons_json is an array",
+      "evidence_refs_json is an array",
+      "allocations and unallocated budget reconcile",
+      "total allocation is within the request budget",
+      "allocation uses eligible scope scope_389",
+      "allocation is within scope spend limit for scope_389",
+      "8 distinct evidence source(s) cited"
+    ],
+    "failures": []
+  }
+}

@@ -1,0 +1,236 @@
+{
+  "request": {
+    "case_id": "case_237",
+    "campaign_id": "campaign_04",
+    "question": "We need a London Cadbury Secret Santa placement that works without sound. Check the signed production note against what is actually visible in the first seconds. Which version is bookable, and which on-screen wording must be retained? A claim counts after an eligible participant receives confirmation that their bar will be sent.",
+    "as_of": "2026-12-11",
+    "decision_deadline": "2026-12-13",
+    "budget_usd": "135",
+    "objective": "cost_per_outcome",
+    "success_event": "confirmed_eligible_gift_claim",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "rejected_eligible_area_claim_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "8"
+  },
+  "decision_metadata": {
+    "campaign_id": "campaign_04",
+    "as_of": "2026-12-11",
+    "objective": "cost_per_outcome",
+    "success_event": "confirmed_eligible_gift_claim",
+    "budget_usd": "135",
+    "secondary_metric": "rejected_eligible_area_claim_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "8",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_1181"
+        },
+        "allocation_usd": "135.0"
+      }
+    ],
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_1181"
+        },
+        "spend_usd": "554.64",
+        "qualifying_outcomes": 108,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.14,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 5.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_1181"
+        },
+        "spend_usd": "554.64",
+        "qualifying_outcomes": 108,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.14,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 4.55,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "comparisons": []
+  },
+  "evidence_references": [
+    {
+      "source_id": "case_237",
+      "detail": "cost_per_outcome for confirmed_eligible_gift_claim; budget 135 USD; cutoff 2026-12-11; rejected_eligible_area_claim_rate limit <= 8%"
+    },
+    {
+      "source_id": "campaign_04",
+      "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+    },
+    {
+      "source_id": "delivery_2100",
+      "detail": "ad_21 delivery in scope scope_1181; 554.64 USD observed spend"
+    },
+    {
+      "source_id": "outcome-report_4412",
+      "detail": "108 confirmed qualifying outcomes"
+    },
+    {
+      "source_id": "secondary-report_2149",
+      "detail": "18 of 360 settled rejected_eligible_area_claim_rate observations"
+    },
+    {
+      "source_id": "delivery_2101",
+      "detail": "ad_23 delivery in scope scope_1181; 554.64 USD observed spend"
+    },
+    {
+      "source_id": "outcome-report_4414",
+      "detail": "108 confirmed qualifying outcomes"
+    },
+    {
+      "source_id": "secondary-report_2150",
+      "detail": "12 of 264 settled rejected_eligible_area_claim_rate observations"
+    }
+  ],
+  "plan": {
+    "case_id": "case_237",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_1181"
+        },
+        "allocation_usd": "135.0"
+      }
+    ],
+    "unallocated_budget_usd": "0.0",
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_1181"
+        },
+        "spend_usd": "554.64",
+        "qualifying_outcomes": 108,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.14,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 5.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_1181"
+        },
+        "spend_usd": "554.64",
+        "qualifying_outcomes": 108,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.14,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 4.55,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_237",
+        "detail": "cost_per_outcome for confirmed_eligible_gift_claim; budget 135 USD; cutoff 2026-12-11; rejected_eligible_area_claim_rate limit <= 8%"
+      },
+      {
+        "source_id": "campaign_04",
+        "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+      },
+      {
+        "source_id": "delivery_2100",
+        "detail": "ad_21 delivery in scope scope_1181; 554.64 USD observed spend"
+      },
+      {
+        "source_id": "outcome-report_4412",
+        "detail": "108 confirmed qualifying outcomes"
+      },
+      {
+        "source_id": "secondary-report_2149",
+        "detail": "18 of 360 settled rejected_eligible_area_claim_rate observations"
+      },
+      {
+        "source_id": "delivery_2101",
+        "detail": "ad_23 delivery in scope scope_1181; 554.64 USD observed spend"
+      },
+      {
+        "source_id": "outcome-report_4414",
+        "detail": "108 confirmed qualifying outcomes"
+      },
+      {
+        "source_id": "secondary-report_2150",
+        "detail": "12 of 264 settled rejected_eligible_area_claim_rate observations"
+      }
+    ],
+    "rationale": "Allocate 135 USD across confirmed eligible placements. The plan optimizes cost_per_outcome for confirmed_eligible_gift_claim while requiring rejected_eligible_area_claim_rate <= 8%."
+  },
+  "evaluator": {
+    "case_id": "case_237",
+    "verdict": "pass",
+    "score": 100,
+    "findings": [
+      "case_id matches the scored request",
+      "allocations_json is an array",
+      "decision_metrics_json is an array",
+      "creative_recommendations_json is an array",
+      "comparisons_json is an array",
+      "evidence_refs_json is an array",
+      "allocations and unallocated budget reconcile",
+      "total allocation is within the request budget",
+      "allocation uses eligible scope scope_1181",
+      "allocation is within scope spend limit for scope_1181",
+      "8 distinct evidence source(s) cited"
+    ],
+    "failures": []
+  }
+}

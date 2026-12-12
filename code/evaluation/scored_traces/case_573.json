@@ -1,0 +1,236 @@
+{
+  "request": {
+    "case_id": "case_573",
+    "campaign_id": "campaign_24",
+    "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for verified first published working projects? Use delivery_2321 as the reference extract for this review. Count one first published project per builder after its URL and prescribed workflow are verified.",
+    "as_of": "2026-02-08",
+    "decision_deadline": "2026-02-11",
+    "budget_usd": "145",
+    "objective": "cost_per_outcome",
+    "success_event": "verified_first_published_working_project",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "post_publish_verification_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+  },
+  "decision_metadata": {
+    "campaign_id": "campaign_24",
+    "as_of": "2026-02-08",
+    "objective": "cost_per_outcome",
+    "success_event": "verified_first_published_working_project",
+    "budget_usd": "145",
+    "secondary_metric": "post_publish_verification_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_1340"
+        },
+        "allocation_usd": "145.0"
+      }
+    ],
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_1340"
+        },
+        "spend_usd": "869.64",
+        "qualifying_outcomes": 204,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.26,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 7.32,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_114",
+        "scope": {
+          "scope_id": "scope_1340"
+        },
+        "spend_usd": "869.64",
+        "qualifying_outcomes": 156,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.57,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 6.38,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "comparisons": []
+  },
+  "evidence_references": [
+    {
+      "source_id": "case_573",
+      "detail": "cost_per_outcome for verified_first_published_working_project; budget 145 USD; cutoff 2026-02-08; post_publish_verification_failure_rate limit <= 10%"
+    },
+    {
+      "source_id": "campaign_24",
+      "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+    },
+    {
+      "source_id": "delivery_2318",
+      "detail": "ad_113 delivery in scope scope_1340; 869.64 USD observed spend"
+    },
+    {
+      "source_id": "outcome-report_4869",
+      "detail": "204 confirmed qualifying outcomes"
+    },
+    {
+      "source_id": "secondary-report_2335",
+      "detail": "36 of 492 settled post_publish_verification_failure_rate observations"
+    },
+    {
+      "source_id": "delivery_2319",
+      "detail": "ad_114 delivery in scope scope_1340; 869.64 USD observed spend"
+    },
+    {
+      "source_id": "outcome-report_4871",
+      "detail": "156 confirmed qualifying outcomes"
+    },
+    {
+      "source_id": "secondary-report_2336",
+      "detail": "36 of 564 settled post_publish_verification_failure_rate observations"
+    }
+  ],
+  "plan": {
+    "case_id": "case_573",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_1340"
+        },
+        "allocation_usd": "145.0"
+      }
+    ],
+    "unallocated_budget_usd": "0.0",
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_1340"
+        },
+        "spend_usd": "869.64",
+        "qualifying_outcomes": 204,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.26,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 7.32,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_114",
+        "scope": {
+          "scope_id": "scope_1340"
+        },
+        "spend_usd": "869.64",
+        "qualifying_outcomes": 156,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.57,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 6.38,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_573",
+        "detail": "cost_per_outcome for verified_first_published_working_project; budget 145 USD; cutoff 2026-02-08; post_publish_verification_failure_rate limit <= 10%"
+      },
+      {
+        "source_id": "campaign_24",
+        "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+      },
+      {
+        "source_id": "delivery_2318",
+        "detail": "ad_113 delivery in scope scope_1340; 869.64 USD observed spend"
+      },
+      {
+        "source_id": "outcome-report_4869",
+        "detail": "204 confirmed qualifying outcomes"
+      },
+      {
+        "source_id": "secondary-report_2335",
+        "detail": "36 of 492 settled post_publish_verification_failure_rate observations"
+      },
+      {
+        "source_id": "delivery_2319",
+        "detail": "ad_114 delivery in scope scope_1340; 869.64 USD observed spend"
+      },
+      {
+        "source_id": "outcome-report_4871",
+        "detail": "156 confirmed qualifying outcomes"
+      },
+      {
+        "source_id": "secondary-report_2336",
+        "detail": "36 of 564 settled post_publish_verification_failure_rate observations"
+      }
+    ],
+    "rationale": "Allocate 145 USD across confirmed eligible placements. The plan optimizes cost_per_outcome for verified_first_published_working_project while requiring post_publish_verification_failure_rate <= 10%."
+  },
+  "evaluator": {
+    "case_id": "case_573",
+    "verdict": "pass",
+    "score": 100,
+    "findings": [
+      "case_id matches the scored request",
+      "allocations_json is an array",
+      "decision_metrics_json is an array",
+      "creative_recommendations_json is an array",
+      "comparisons_json is an array",
+      "evidence_refs_json is an array",
+      "allocations and unallocated budget reconcile",
+      "total allocation is within the request budget",
+      "allocation uses eligible scope scope_1340",
+      "allocation is within scope spend limit for scope_1340",
+      "8 distinct evidence source(s) cited"
+    ],
+    "failures": []
+  }
+}

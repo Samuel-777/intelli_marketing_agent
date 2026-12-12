@@ -1,0 +1,245 @@
+{
+  "request": {
+    "case_id": "case_343",
+    "campaign_id": "campaign_18",
+    "question": "Amazon Grocery wants the bigger contribution from its next Atlanta first-order placement. Check the signed per-basket contribution and the per-order offer credit as well as the approved substitution rate. Count one paid and fulfilled first grocery order per eligible customer. The reservations are full-budget alternatives. Use at most one and leave the budget unallocated if neither offers positive net value. For each, project whole qualifying outcomes by multiplying its reservation price by historical outcomes per historical ad dollar and rounding down. Use the signed contribution per qualifying order before incentives, subtract the per-order incentive in this request, then subtract the reservation price from total contribution. Use the settled historical secondary rate to check eligibility.",
+    "as_of": "2026-07-03",
+    "decision_deadline": "2026-07-07",
+    "budget_usd": "160",
+    "objective": "net_value",
+    "success_event": "fulfilled_eligible_first_grocery_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "0.80",
+    "secondary_metric": "substitution_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+  },
+  "decision_metadata": {
+    "campaign_id": "campaign_18",
+    "as_of": "2026-07-03",
+    "objective": "net_value",
+    "success_event": "fulfilled_eligible_first_grocery_order",
+    "budget_usd": "160",
+    "secondary_metric": "substitution_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_82",
+        "scope": {
+          "scope_id": "scope_500"
+        },
+        "allocation_usd": "160.0"
+      }
+    ],
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_500"
+        },
+        "spend_usd": "683.04",
+        "qualifying_outcomes": 176,
+        "primary": {
+          "name": "net_value_per_historical_ad_dollar",
+          "value": 3.88,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_82",
+        "scope": {
+          "scope_id": "scope_500"
+        },
+        "spend_usd": "683.04",
+        "qualifying_outcomes": 128,
+        "primary": {
+          "name": "net_value_per_historical_ad_dollar",
+          "value": 5.34,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 7.23,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "comparisons": []
+  },
+  "evidence_references": [
+    {
+      "source_id": "case_343",
+      "detail": "net_value for fulfilled_eligible_first_grocery_order; budget 160 USD; cutoff 2026-07-03; substitution_rate limit <= 10%"
+    },
+    {
+      "source_id": "campaign_18",
+      "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+    },
+    {
+      "source_id": "delivery_1075",
+      "detail": "ad_81 delivery in scope scope_500; 683.04 USD observed spend"
+    },
+    {
+      "source_id": "outcome-report_2230",
+      "detail": "176 confirmed qualifying outcomes"
+    },
+    {
+      "source_id": "secondary-report_1144",
+      "detail": "52 of 650 settled substitution_rate observations"
+    },
+    {
+      "source_id": "delivery_1076",
+      "detail": "ad_82 delivery in scope scope_500; 683.04 USD observed spend"
+    },
+    {
+      "source_id": "outcome-report_2232",
+      "detail": "128 confirmed qualifying outcomes"
+    },
+    {
+      "source_id": "secondary-report_1145",
+      "detail": "48 of 664 settled substitution_rate observations"
+    }
+  ],
+  "plan": {
+    "case_id": "case_343",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_82",
+        "scope": {
+          "scope_id": "scope_500"
+        },
+        "allocation_usd": "160.0"
+      }
+    ],
+    "unallocated_budget_usd": "0.0",
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_500"
+        },
+        "spend_usd": "683.04",
+        "qualifying_outcomes": 176,
+        "primary": {
+          "name": "net_value_per_historical_ad_dollar",
+          "value": 3.88,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_82",
+        "scope": {
+          "scope_id": "scope_500"
+        },
+        "spend_usd": "683.04",
+        "qualifying_outcomes": 128,
+        "primary": {
+          "name": "net_value_per_historical_ad_dollar",
+          "value": 5.34,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 7.23,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_82",
+        "element": "video opening",
+        "proposed_change": "Keep the currently supported ad creative; test only one isolated change before expanding spend.",
+        "reference": "Restock the pantry with your first Amazon Grocery order. See which grocery staples are available for delivery where you live.",
+        "reason": "Recommendation is limited to evidence available by the cutoff.",
+        "source_id": "ad_82"
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_343",
+        "detail": "net_value for fulfilled_eligible_first_grocery_order; budget 160 USD; cutoff 2026-07-03; substitution_rate limit <= 10%"
+      },
+      {
+        "source_id": "campaign_18",
+        "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+      },
+      {
+        "source_id": "delivery_1075",
+        "detail": "ad_81 delivery in scope scope_500; 683.04 USD observed spend"
+      },
+      {
+        "source_id": "outcome-report_2230",
+        "detail": "176 confirmed qualifying outcomes"
+      },
+      {
+        "source_id": "secondary-report_1144",
+        "detail": "52 of 650 settled substitution_rate observations"
+      },
+      {
+        "source_id": "delivery_1076",
+        "detail": "ad_82 delivery in scope scope_500; 683.04 USD observed spend"
+      },
+      {
+        "source_id": "outcome-report_2232",
+        "detail": "128 confirmed qualifying outcomes"
+      },
+      {
+        "source_id": "secondary-report_1145",
+        "detail": "48 of 664 settled substitution_rate observations"
+      }
+    ],
+    "rationale": "Allocate 160 USD across confirmed eligible placements. The plan optimizes net_value for fulfilled_eligible_first_grocery_order while requiring substitution_rate <= 10%."
+  },
+  "evaluator": {
+    "case_id": "case_343",
+    "verdict": "pass",
+    "score": 100,
+    "findings": [
+      "case_id matches the scored request",
+      "allocations_json is an array",
+      "decision_metrics_json is an array",
+      "creative_recommendations_json is an array",
+      "comparisons_json is an array",
+      "evidence_refs_json is an array",
+      "allocations and unallocated budget reconcile",
+      "total allocation is within the request budget",
+      "allocation uses eligible scope scope_500",
+      "allocation is within scope spend limit for scope_500",
+      "8 distinct evidence source(s) cited"
+    ],
+    "failures": []
+  }
+}

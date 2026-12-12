@@ -1,0 +1,245 @@
+{
+  "request": {
+    "case_id": "case_245",
+    "campaign_id": "campaign_07",
+    "question": "DailyObjects is using its Mumbai budget to improve contribution on kept Stack Leatherette orders. Use the signed contribution for each form of the ad and the request’s offer credit. Which full placement can pay for itself and contribute more? Count eligible Stack Leatherette orders paid, fulfilled, and kept after the return window. The reservations are full-budget alternatives. Use at most one and leave the budget unallocated if neither offers positive net value. For each, project whole qualifying outcomes by multiplying its reservation price by historical outcomes per historical ad dollar and rounding down. Use the signed contribution per qualifying order before incentives, subtract the per-order incentive in this request, then subtract the reservation price from total contribution. Use the settled historical secondary rate to check eligibility.",
+    "as_of": "2026-05-15",
+    "decision_deadline": "2026-05-17",
+    "budget_usd": "150",
+    "objective": "net_value",
+    "success_event": "retained_eligible_stack_case_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "0.75",
+    "secondary_metric": "eligible_case_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+  },
+  "decision_metadata": {
+    "campaign_id": "campaign_07",
+    "as_of": "2026-05-15",
+    "objective": "net_value",
+    "success_event": "retained_eligible_stack_case_order",
+    "budget_usd": "150",
+    "secondary_metric": "eligible_case_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_449"
+        },
+        "allocation_usd": "150.0"
+      }
+    ],
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_449"
+        },
+        "spend_usd": "661.25",
+        "qualifying_outcomes": 230,
+        "primary": {
+          "name": "net_value_per_historical_ad_dollar",
+          "value": 2.88,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 7.63,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_449"
+        },
+        "spend_usd": "661.25",
+        "qualifying_outcomes": 110,
+        "primary": {
+          "name": "net_value_per_historical_ad_dollar",
+          "value": 6.01,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 7.25,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "comparisons": []
+  },
+  "evidence_references": [
+    {
+      "source_id": "case_245",
+      "detail": "net_value for retained_eligible_stack_case_order; budget 150 USD; cutoff 2026-05-15; eligible_case_return_rate limit <= 10%"
+    },
+    {
+      "source_id": "campaign_07",
+      "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+    },
+    {
+      "source_id": "delivery_997",
+      "detail": "ad_33 delivery in scope scope_449; 661.25 USD observed spend"
+    },
+    {
+      "source_id": "outcome-report_2052",
+      "detail": "230 confirmed qualifying outcomes"
+    },
+    {
+      "source_id": "secondary-report_1066",
+      "detail": "36 of 472 settled eligible_case_return_rate observations"
+    },
+    {
+      "source_id": "delivery_998",
+      "detail": "ad_34 delivery in scope scope_449; 661.25 USD observed spend"
+    },
+    {
+      "source_id": "outcome-report_2051",
+      "detail": "110 confirmed qualifying outcomes"
+    },
+    {
+      "source_id": "secondary-report_1067",
+      "detail": "25 of 345 settled eligible_case_return_rate observations"
+    }
+  ],
+  "plan": {
+    "case_id": "case_245",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_449"
+        },
+        "allocation_usd": "150.0"
+      }
+    ],
+    "unallocated_budget_usd": "0.0",
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_449"
+        },
+        "spend_usd": "661.25",
+        "qualifying_outcomes": 230,
+        "primary": {
+          "name": "net_value_per_historical_ad_dollar",
+          "value": 2.88,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 7.63,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_449"
+        },
+        "spend_usd": "661.25",
+        "qualifying_outcomes": 110,
+        "primary": {
+          "name": "net_value_per_historical_ad_dollar",
+          "value": 6.01,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 7.25,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_34",
+        "element": "headline or copy",
+        "proposed_change": "Keep the currently supported ad creative; test only one isolated change before expanding spend.",
+        "reference": "Find the Stack Leatherette case for your phone model and pick the colour that suits you.",
+        "reason": "Recommendation is limited to evidence available by the cutoff.",
+        "source_id": "ad_34"
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_245",
+        "detail": "net_value for retained_eligible_stack_case_order; budget 150 USD; cutoff 2026-05-15; eligible_case_return_rate limit <= 10%"
+      },
+      {
+        "source_id": "campaign_07",
+        "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+      },
+      {
+        "source_id": "delivery_997",
+        "detail": "ad_33 delivery in scope scope_449; 661.25 USD observed spend"
+      },
+      {
+        "source_id": "outcome-report_2052",
+        "detail": "230 confirmed qualifying outcomes"
+      },
+      {
+        "source_id": "secondary-report_1066",
+        "detail": "36 of 472 settled eligible_case_return_rate observations"
+      },
+      {
+        "source_id": "delivery_998",
+        "detail": "ad_34 delivery in scope scope_449; 661.25 USD observed spend"
+      },
+      {
+        "source_id": "outcome-report_2051",
+        "detail": "110 confirmed qualifying outcomes"
+      },
+      {
+        "source_id": "secondary-report_1067",
+        "detail": "25 of 345 settled eligible_case_return_rate observations"
+      }
+    ],
+    "rationale": "Allocate 150 USD across confirmed eligible placements. The plan optimizes net_value for retained_eligible_stack_case_order while requiring eligible_case_return_rate <= 10%."
+  },
+  "evaluator": {
+    "case_id": "case_245",
+    "verdict": "pass",
+    "score": 100,
+    "findings": [
+      "case_id matches the scored request",
+      "allocations_json is an array",
+      "decision_metrics_json is an array",
+      "creative_recommendations_json is an array",
+      "comparisons_json is an array",
+      "evidence_refs_json is an array",
+      "allocations and unallocated budget reconcile",
+      "total allocation is within the request budget",
+      "allocation uses eligible scope scope_449",
+      "allocation is within scope spend limit for scope_449",
+      "8 distinct evidence source(s) cited"
+    ],
+    "failures": []
+  }
+}

@@ -1,0 +1,236 @@
+{
+  "request": {
+    "case_id": "case_339",
+    "campaign_id": "campaign_11",
+    "question": "The client asks why playset carts and orders placed and the final result disagree. Where should the next $125 go? Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+    "as_of": "2026-12-18",
+    "decision_deadline": "2026-12-21",
+    "budget_usd": "125",
+    "objective": "net_value",
+    "success_event": "retained_eligible_playset_order",
+    "outcome_value_usd": "26.0",
+    "incentive_cost_usd": "",
+    "secondary_metric": "late_gift_delivery_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "8"
+  },
+  "decision_metadata": {
+    "campaign_id": "campaign_11",
+    "as_of": "2026-12-18",
+    "objective": "net_value",
+    "success_event": "retained_eligible_playset_order",
+    "budget_usd": "125",
+    "secondary_metric": "late_gift_delivery_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "8",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_498"
+        },
+        "allocation_usd": "125.0"
+      }
+    ],
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_498"
+        },
+        "spend_usd": "1368.15",
+        "qualifying_outcomes": 390,
+        "primary": {
+          "name": "net_value_per_historical_ad_dollar",
+          "value": 3.51,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 5.34,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_498"
+        },
+        "spend_usd": "1368.15",
+        "qualifying_outcomes": 300,
+        "primary": {
+          "name": "net_value_per_historical_ad_dollar",
+          "value": 4.56,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 5.33,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "comparisons": []
+  },
+  "evidence_references": [
+    {
+      "source_id": "case_339",
+      "detail": "net_value for retained_eligible_playset_order; budget 125 USD; cutoff 2026-12-18; late_gift_delivery_rate limit <= 8%"
+    },
+    {
+      "source_id": "campaign_11",
+      "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+    },
+    {
+      "source_id": "delivery_1072",
+      "detail": "ad_50 delivery in scope scope_498; 1368.15 USD observed spend"
+    },
+    {
+      "source_id": "outcome-report_2223",
+      "detail": "390 confirmed qualifying outcomes"
+    },
+    {
+      "source_id": "secondary-report_1141",
+      "detail": "91 of 1703 settled late_gift_delivery_rate observations"
+    },
+    {
+      "source_id": "delivery_1073",
+      "detail": "ad_51 delivery in scope scope_498; 1368.15 USD observed spend"
+    },
+    {
+      "source_id": "outcome-report_2225",
+      "detail": "300 confirmed qualifying outcomes"
+    },
+    {
+      "source_id": "secondary-report_1142",
+      "detail": "60 of 1125 settled late_gift_delivery_rate observations"
+    }
+  ],
+  "plan": {
+    "case_id": "case_339",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_498"
+        },
+        "allocation_usd": "125.0"
+      }
+    ],
+    "unallocated_budget_usd": "0.0",
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_498"
+        },
+        "spend_usd": "1368.15",
+        "qualifying_outcomes": 390,
+        "primary": {
+          "name": "net_value_per_historical_ad_dollar",
+          "value": 3.51,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 5.34,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_498"
+        },
+        "spend_usd": "1368.15",
+        "qualifying_outcomes": 300,
+        "primary": {
+          "name": "net_value_per_historical_ad_dollar",
+          "value": 4.56,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 5.33,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_339",
+        "detail": "net_value for retained_eligible_playset_order; budget 125 USD; cutoff 2026-12-18; late_gift_delivery_rate limit <= 8%"
+      },
+      {
+        "source_id": "campaign_11",
+        "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+      },
+      {
+        "source_id": "delivery_1072",
+        "detail": "ad_50 delivery in scope scope_498; 1368.15 USD observed spend"
+      },
+      {
+        "source_id": "outcome-report_2223",
+        "detail": "390 confirmed qualifying outcomes"
+      },
+      {
+        "source_id": "secondary-report_1141",
+        "detail": "91 of 1703 settled late_gift_delivery_rate observations"
+      },
+      {
+        "source_id": "delivery_1073",
+        "detail": "ad_51 delivery in scope scope_498; 1368.15 USD observed spend"
+      },
+      {
+        "source_id": "outcome-report_2225",
+        "detail": "300 confirmed qualifying outcomes"
+      },
+      {
+        "source_id": "secondary-report_1142",
+        "detail": "60 of 1125 settled late_gift_delivery_rate observations"
+      }
+    ],
+    "rationale": "Allocate 125 USD across confirmed eligible placements. The plan optimizes net_value for retained_eligible_playset_order while requiring late_gift_delivery_rate <= 8%."
+  },
+  "evaluator": {
+    "case_id": "case_339",
+    "verdict": "pass",
+    "score": 100,
+    "findings": [
+      "case_id matches the scored request",
+      "allocations_json is an array",
+      "decision_metrics_json is an array",
+      "creative_recommendations_json is an array",
+      "comparisons_json is an array",
+      "evidence_refs_json is an array",
+      "allocations and unallocated budget reconcile",
+      "total allocation is within the request budget",
+      "allocation uses eligible scope scope_498",
+      "allocation is within scope spend limit for scope_498",
+      "8 distinct evidence source(s) cited"
+    ],
+    "failures": []
+  }
+}

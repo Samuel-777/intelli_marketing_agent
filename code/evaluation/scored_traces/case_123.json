@@ -1,0 +1,281 @@
+{
+  "request": {
+    "case_id": "case_123",
+    "campaign_id": "campaign_22",
+    "question": "The account team credits a single creative edit for the improvement in fulfilled paid featured-drink orders. What can we claim and where could we repeat it? Count a paid order for a featured tiramisu drink once it is fulfilled and count each order ID once.",
+    "as_of": "2026-07-25",
+    "decision_deadline": "2026-07-27",
+    "budget_usd": "135",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "paid_pickup_cancellation_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "8"
+  },
+  "decision_metadata": {
+    "campaign_id": "campaign_22",
+    "as_of": "2026-07-25",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+    "budget_usd": "135",
+    "secondary_metric": "paid_pickup_cancellation_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "8",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_176",
+        "scope": {
+          "scope_id": "scope_217"
+        },
+        "allocation_usd": "135.0"
+      }
+    ],
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_217"
+        },
+        "spend_usd": "606.06",
+        "qualifying_outcomes": 78,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.77,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 6.6,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_176",
+        "scope": {
+          "scope_id": "scope_217"
+        },
+        "spend_usd": "606.06",
+        "qualifying_outcomes": 162,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.74,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 7.5,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_123",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "This is the CHAGEE control in Los Angeles. The caption opens with “Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE…” The ad has no CTA label. Arm B contains the change. Added an opening line to the existing ad copy. The CTA changed from no label to “Learn More”.",
+          "This is the CHAGEE treatment in Los Angeles. The caption opens with “Picking up one tiramisu tea? Check which drinks your shop has available.” The button reads “Learn More”. Added an opening line to the existing ad copy. The CTA changed from no label to “Learn More”."
+        ],
+        "held_fixed": [
+          "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend. The CHAGEE control ran on Instagram feed in Los Angeles on 2026-07-12.",
+          "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend. The CHAGEE treatment ran on Instagram feed in Los Angeles on 2026-07-12."
+        ],
+        "finding": "Completed comparison ab-test_123 is available by 2026-07-25; inspect arm outcomes before changing the rollout."
+      }
+    ]
+  },
+  "evidence_references": [
+    {
+      "source_id": "case_123",
+      "detail": "cost_per_outcome for fulfilled_paid_featured_tiramisu_drink_order; budget 135 USD; cutoff 2026-07-25; paid_pickup_cancellation_rate limit <= 8%"
+    },
+    {
+      "source_id": "campaign_22",
+      "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+    },
+    {
+      "source_id": "delivery_660",
+      "detail": "ad_102 delivery in scope scope_217; 606.06 USD observed spend"
+    },
+    {
+      "source_id": "outcome-report_1376",
+      "detail": "78 confirmed qualifying outcomes"
+    },
+    {
+      "source_id": "secondary-report_755",
+      "detail": "28 of 424 settled paid_pickup_cancellation_rate observations"
+    },
+    {
+      "source_id": "delivery_661",
+      "detail": "ad_176 delivery in scope scope_217; 606.06 USD observed spend"
+    },
+    {
+      "source_id": "outcome-report_1378",
+      "detail": "162 confirmed qualifying outcomes"
+    },
+    {
+      "source_id": "secondary-report_756",
+      "detail": "36 of 480 settled paid_pickup_cancellation_rate observations"
+    }
+  ],
+  "plan": {
+    "case_id": "case_123",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_176",
+        "scope": {
+          "scope_id": "scope_217"
+        },
+        "allocation_usd": "135.0"
+      }
+    ],
+    "unallocated_budget_usd": "0.0",
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_217"
+        },
+        "spend_usd": "606.06",
+        "qualifying_outcomes": 78,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.77,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 6.6,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_176",
+        "scope": {
+          "scope_id": "scope_217"
+        },
+        "spend_usd": "606.06",
+        "qualifying_outcomes": 162,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.74,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 7.5,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_176",
+        "element": "headline or copy",
+        "proposed_change": "Keep the currently supported ad creative; test only one isolated change before expanding spend.",
+        "reference": "Picking up one tiramisu tea? Check which drinks your shop has available.\nWhich tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.",
+        "reason": "Recommendation is limited to evidence available by the cutoff.",
+        "source_id": "ad_176"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_123",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "This is the CHAGEE control in Los Angeles. The caption opens with “Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE…” The ad has no CTA label. Arm B contains the change. Added an opening line to the existing ad copy. The CTA changed from no label to “Learn More”.",
+          "This is the CHAGEE treatment in Los Angeles. The caption opens with “Picking up one tiramisu tea? Check which drinks your shop has available.” The button reads “Learn More”. Added an opening line to the existing ad copy. The CTA changed from no label to “Learn More”."
+        ],
+        "held_fixed": [
+          "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend. The CHAGEE control ran on Instagram feed in Los Angeles on 2026-07-12.",
+          "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend. The CHAGEE treatment ran on Instagram feed in Los Angeles on 2026-07-12."
+        ],
+        "finding": "Completed comparison ab-test_123 is available by 2026-07-25; inspect arm outcomes before changing the rollout."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_123",
+        "detail": "cost_per_outcome for fulfilled_paid_featured_tiramisu_drink_order; budget 135 USD; cutoff 2026-07-25; paid_pickup_cancellation_rate limit <= 8%"
+      },
+      {
+        "source_id": "campaign_22",
+        "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+      },
+      {
+        "source_id": "delivery_660",
+        "detail": "ad_102 delivery in scope scope_217; 606.06 USD observed spend"
+      },
+      {
+        "source_id": "outcome-report_1376",
+        "detail": "78 confirmed qualifying outcomes"
+      },
+      {
+        "source_id": "secondary-report_755",
+        "detail": "28 of 424 settled paid_pickup_cancellation_rate observations"
+      },
+      {
+        "source_id": "delivery_661",
+        "detail": "ad_176 delivery in scope scope_217; 606.06 USD observed spend"
+      },
+      {
+        "source_id": "outcome-report_1378",
+        "detail": "162 confirmed qualifying outcomes"
+      },
+      {
+        "source_id": "secondary-report_756",
+        "detail": "36 of 480 settled paid_pickup_cancellation_rate observations"
+      }
+    ],
+    "rationale": "Allocate 135 USD across confirmed eligible placements. The plan optimizes cost_per_outcome for fulfilled_paid_featured_tiramisu_drink_order while requiring paid_pickup_cancellation_rate <= 8%."
+  },
+  "evaluator": {
+    "case_id": "case_123",
+    "verdict": "pass",
+    "score": 100,
+    "findings": [
+      "case_id matches the scored request",
+      "allocations_json is an array",
+      "decision_metrics_json is an array",
+      "creative_recommendations_json is an array",
+      "comparisons_json is an array",
+      "evidence_refs_json is an array",
+      "allocations and unallocated budget reconcile",
+      "total allocation is within the request budget",
+      "allocation uses eligible scope scope_217",
+      "allocation is within scope spend limit for scope_217",
+      "8 distinct evidence source(s) cited"
+    ],
+    "failures": []
+  }
+}

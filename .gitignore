@@ -1,0 +1,13 @@
+.env
+.venv/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+tmp_media_frames/
+*.tmp
+*.temp
+code.zip
+agent-trace.zip
+chat_transcript.zip
+agent-trace/
+submission-stage/

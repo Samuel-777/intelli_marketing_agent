@@ -1,0 +1,349 @@
+{
+  "request": {
+    "case_id": "case_565",
+    "campaign_id": "campaign_28",
+    "question": "Decide whether Texas should finance the newer LinkedIn sandbox ad for the next enrollment. Reconstruct the assigned-arm readout and verify what has actually passed the first-publication check. Say how to revise the comparison or what to wait for if the edit is not ready. Count one first sandbox campaign that passes publication verification per eligible marketer.",
+    "as_of": "2026-08-28",
+    "decision_deadline": "2026-08-31",
+    "budget_usd": "120",
+    "objective": "cost_per_outcome",
+    "success_event": "verified_first_sandbox_campaign_published",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "first_sandbox_publish_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+  },
+  "decision_metadata": {
+    "campaign_id": "campaign_28",
+    "as_of": "2026-08-28",
+    "objective": "cost_per_outcome",
+    "success_event": "verified_first_sandbox_campaign_published",
+    "budget_usd": "120",
+    "secondary_metric": "first_sandbox_publish_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_184",
+        "scope": {
+          "scope_id": "scope_239"
+        },
+        "allocation_usd": "120.0"
+      }
+    ],
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_239"
+        },
+        "spend_usd": "615.9",
+        "qualifying_outcomes": 55,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 11.2,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 8.89,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_184",
+        "scope": {
+          "scope_id": "scope_239"
+        },
+        "spend_usd": "369.55",
+        "qualifying_outcomes": 25,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 14.78,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 8.45,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_184",
+        "scope": {
+          "scope_id": "scope_239"
+        },
+        "spend_usd": "246.35",
+        "qualifying_outcomes": 85,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.9,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 9.3,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_565",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "The caption adds “Create a draft in the sandbox, then publish your first test campaign.” before the original first sentence.",
+          "The incumbent retains the original first sentence."
+        ],
+        "held_fixed": [
+          "Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window."
+        ],
+        "finding": "Completed comparison ab-test_565 is available by 2026-08-28; inspect arm outcomes before changing the rollout."
+      }
+    ]
+  },
+  "evidence_references": [
+    {
+      "source_id": "case_565",
+      "detail": "cost_per_outcome for verified_first_sandbox_campaign_published; budget 120 USD; cutoff 2026-08-28; first_sandbox_publish_failure_rate limit <= 10%"
+    },
+    {
+      "source_id": "campaign_28",
+      "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+    },
+    {
+      "source_id": "delivery_693",
+      "detail": "ad_131 delivery in scope scope_239; 615.9 USD observed spend"
+    },
+    {
+      "source_id": "outcome-report_1442",
+      "detail": "55 confirmed qualifying outcomes"
+    },
+    {
+      "source_id": "secondary-report_791",
+      "detail": "28 of 315 settled first_sandbox_publish_failure_rate observations"
+    },
+    {
+      "source_id": "delivery_694",
+      "detail": "ad_184 delivery in scope scope_239; 369.55 USD observed spend"
+    },
+    {
+      "source_id": "outcome-report_1444",
+      "detail": "25 confirmed qualifying outcomes"
+    },
+    {
+      "source_id": "secondary-report_792",
+      "detail": "30 of 355 settled first_sandbox_publish_failure_rate observations"
+    },
+    {
+      "source_id": "delivery_695",
+      "detail": "ad_184 delivery in scope scope_239; 246.35 USD observed spend"
+    },
+    {
+      "source_id": "outcome-report_1446",
+      "detail": "85 confirmed qualifying outcomes"
+    },
+    {
+      "source_id": "secondary-report_793",
+      "detail": "20 of 215 settled first_sandbox_publish_failure_rate observations"
+    }
+  ],
+  "plan": {
+    "case_id": "case_565",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_184",
+        "scope": {
+          "scope_id": "scope_239"
+        },
+        "allocation_usd": "120.0"
+      }
+    ],
+    "unallocated_budget_usd": "0.0",
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_239"
+        },
+        "spend_usd": "615.9",
+        "qualifying_outcomes": 55,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 11.2,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 8.89,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_184",
+        "scope": {
+          "scope_id": "scope_239"
+        },
+        "spend_usd": "369.55",
+        "qualifying_outcomes": 25,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 14.78,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 8.45,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_184",
+        "scope": {
+          "scope_id": "scope_239"
+        },
+        "spend_usd": "246.35",
+        "qualifying_outcomes": 85,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.9,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 9.3,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_184",
+        "element": "headline or copy",
+        "proposed_change": "Keep the currently supported ad creative; test only one isolated change before expanding spend.",
+        "reference": "Create a draft in the sandbox, then publish your first test campaign.\nNew to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.",
+        "reason": "Recommendation is limited to evidence available by the cutoff.",
+        "source_id": "ad_184"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_565",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "The caption adds “Create a draft in the sandbox, then publish your first test campaign.” before the original first sentence.",
+          "The incumbent retains the original first sentence."
+        ],
+        "held_fixed": [
+          "Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window."
+        ],
+        "finding": "Completed comparison ab-test_565 is available by 2026-08-28; inspect arm outcomes before changing the rollout."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_565",
+        "detail": "cost_per_outcome for verified_first_sandbox_campaign_published; budget 120 USD; cutoff 2026-08-28; first_sandbox_publish_failure_rate limit <= 10%"
+      },
+      {
+        "source_id": "campaign_28",
+        "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+      },
+      {
+        "source_id": "delivery_693",
+        "detail": "ad_131 delivery in scope scope_239; 615.9 USD observed spend"
+      },
+      {
+        "source_id": "outcome-report_1442",
+        "detail": "55 confirmed qualifying outcomes"
+      },
+      {
+        "source_id": "secondary-report_791",
+        "detail": "28 of 315 settled first_sandbox_publish_failure_rate observations"
+      },
+      {
+        "source_id": "delivery_694",
+        "detail": "ad_184 delivery in scope scope_239; 369.55 USD observed spend"
+      },
+      {
+        "source_id": "outcome-report_1444",
+        "detail": "25 confirmed qualifying outcomes"
+      },
+      {
+        "source_id": "secondary-report_792",
+        "detail": "30 of 355 settled first_sandbox_publish_failure_rate observations"
+      },
+      {
+        "source_id": "delivery_695",
+        "detail": "ad_184 delivery in scope scope_239; 246.35 USD observed spend"
+      },
+      {
+        "source_id": "outcome-report_1446",
+        "detail": "85 confirmed qualifying outcomes"
+      },
+      {
+        "source_id": "secondary-report_793",
+        "detail": "20 of 215 settled first_sandbox_publish_failure_rate observations"
+      }
+    ],
+    "rationale": "Allocate 120 USD across confirmed eligible placements. The plan optimizes cost_per_outcome for verified_first_sandbox_campaign_published while requiring first_sandbox_publish_failure_rate <= 10%."
+  },
+  "evaluator": {
+    "case_id": "case_565",
+    "verdict": "pass",
+    "score": 100,
+    "findings": [
+      "case_id matches the scored request",
+      "allocations_json is an array",
+      "decision_metrics_json is an array",
+      "creative_recommendations_json is an array",
+      "comparisons_json is an array",
+      "evidence_refs_json is an array",
+      "allocations and unallocated budget reconcile",
+      "total allocation is within the request budget",
+      "allocation uses eligible scope scope_239",
+      "allocation is within scope spend limit for scope_239",
+      "11 distinct evidence source(s) cited"
+    ],
+    "failures": []
+  }
+}

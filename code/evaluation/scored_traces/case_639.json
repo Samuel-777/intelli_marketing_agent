@@ -1,0 +1,355 @@
+{
+  "request": {
+    "case_id": "case_639",
+    "campaign_id": "campaign_16",
+    "question": "The Panchvati, Nashik Amul parlour needs a rollout decision. Both arms use the same storefront image. Check the address visible in the asset and the account’s production rule before authorizing spend. A rollout ad can use confirmed Panchvati copy with a creative that shows the correct location or displays no other store address. The storefront image must run in full because production is locked until after the deadline. No alternate artwork, crop, or text-only version is approved for this flight. What can go live, and what did the historical test isolate? Count one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+    "as_of": "2026-05-22",
+    "decision_deadline": "2026-05-24",
+    "budget_usd": "150",
+    "objective": "cost_per_outcome",
+    "success_event": "verified_eligible_in_store_purchase",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "invalid_campaign_code_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+  },
+  "decision_metadata": {
+    "campaign_id": "campaign_16",
+    "as_of": "2026-05-22",
+    "objective": "cost_per_outcome",
+    "success_event": "verified_eligible_in_store_purchase",
+    "budget_usd": "150",
+    "secondary_metric": "invalid_campaign_code_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_188",
+        "scope": {
+          "scope_id": "scope_1455"
+        },
+        "allocation_usd": "150.0"
+      }
+    ],
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_1455"
+        },
+        "spend_usd": "115.62",
+        "qualifying_outcomes": 16,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.23,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 9.17,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_188",
+        "scope": {
+          "scope_id": "scope_1455"
+        },
+        "spend_usd": "69.37",
+        "qualifying_outcomes": 8,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.67,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 8.33,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_188",
+        "scope": {
+          "scope_id": "scope_1455"
+        },
+        "spend_usd": "46.25",
+        "qualifying_outcomes": 19,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.43,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 8.51,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_639",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Primary ad copy language from English to Marathi. This is the Amul treatment in Nashik. The caption opens with “पंचवटी, नाशिकमध्ये आहात? अमूल स्कूपिंग पार्लरला भेट द्या आणि काउंटरवर तुमच्या आवडीचा फ्लेवर निवडा.” The button reads “Learn more”.",
+          "This is the Amul control in Nashik. Arm B contains the change. Primary ad copy language from English to Marathi. The caption opens with “In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.” The button reads “Learn more”.",
+          "This is the Amul treatment in Nashik. The button reads “Learn more”. The caption opens with “पंचवटी, नाशिकमध्ये आहात? अमूल स्कूपिंग पार्लरला भेट द्या आणि काउंटरवर तुमच्या आवडीचा फ्लेवर निवडा.” Primary ad copy language from English to Marathi."
+        ],
+        "held_fixed": [
+          "Across the arms, the test kept audience eligibility, platform and placement, delivery dates, media asset, offer, destination, CTA label, and total arm spend fixed. The Amul treatment ran on Facebook feed in Nashik on 2026-05-11.",
+          "For the Amul treatment in Nashik, the matched conditions were audience eligibility, platform and placement, delivery dates, media asset, offer, destination, CTA label, and total arm spend. The placement was Facebook feed.",
+          "The Amul control ran on Facebook feed in Nashik on 2026-05-11. Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, destination, CTA label, and total arm spend."
+        ],
+        "finding": "Completed comparison ab-test_639 is available by 2026-05-22; inspect arm outcomes before changing the rollout."
+      }
+    ]
+  },
+  "evidence_references": [
+    {
+      "source_id": "case_639",
+      "detail": "cost_per_outcome for verified_eligible_in_store_purchase; budget 150 USD; cutoff 2026-05-22; invalid_campaign_code_rate limit <= 10%"
+    },
+    {
+      "source_id": "campaign_16",
+      "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+    },
+    {
+      "source_id": "delivery_2472",
+      "detail": "ad_71 delivery in scope scope_1455; 115.62 USD observed spend"
+    },
+    {
+      "source_id": "outcome-report_5180",
+      "detail": "16 confirmed qualifying outcomes"
+    },
+    {
+      "source_id": "secondary-report_2483",
+      "detail": "10 of 109 settled invalid_campaign_code_rate observations"
+    },
+    {
+      "source_id": "delivery_2473",
+      "detail": "ad_188 delivery in scope scope_1455; 69.37 USD observed spend"
+    },
+    {
+      "source_id": "outcome-report_5182",
+      "detail": "8 confirmed qualifying outcomes"
+    },
+    {
+      "source_id": "secondary-report_2484",
+      "detail": "5 of 60 settled invalid_campaign_code_rate observations"
+    },
+    {
+      "source_id": "delivery_2475",
+      "detail": "ad_188 delivery in scope scope_1455; 46.25 USD observed spend"
+    },
+    {
+      "source_id": "outcome-report_5186",
+      "detail": "19 confirmed qualifying outcomes"
+    },
+    {
+      "source_id": "secondary-report_2486",
+      "detail": "4 of 47 settled invalid_campaign_code_rate observations"
+    }
+  ],
+  "plan": {
+    "case_id": "case_639",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_188",
+        "scope": {
+          "scope_id": "scope_1455"
+        },
+        "allocation_usd": "150.0"
+      }
+    ],
+    "unallocated_budget_usd": "0.0",
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_1455"
+        },
+        "spend_usd": "115.62",
+        "qualifying_outcomes": 16,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.23,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 9.17,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_188",
+        "scope": {
+          "scope_id": "scope_1455"
+        },
+        "spend_usd": "69.37",
+        "qualifying_outcomes": 8,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.67,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 8.33,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_188",
+        "scope": {
+          "scope_id": "scope_1455"
+        },
+        "spend_usd": "46.25",
+        "qualifying_outcomes": 19,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.43,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 8.51,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_188",
+        "element": "headline or copy",
+        "proposed_change": "Keep the currently supported ad creative; test only one isolated change before expanding spend.",
+        "reference": "पंचवटी, नाशिकमध्ये आहात? अमूल स्कूपिंग पार्लरला भेट द्या आणि काउंटरवर तुमच्या आवडीचा फ्लेवर निवडा.",
+        "reason": "Recommendation is limited to evidence available by the cutoff.",
+        "source_id": "ad_188"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_639",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Primary ad copy language from English to Marathi. This is the Amul treatment in Nashik. The caption opens with “पंचवटी, नाशिकमध्ये आहात? अमूल स्कूपिंग पार्लरला भेट द्या आणि काउंटरवर तुमच्या आवडीचा फ्लेवर निवडा.” The button reads “Learn more”.",
+          "This is the Amul control in Nashik. Arm B contains the change. Primary ad copy language from English to Marathi. The caption opens with “In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.” The button reads “Learn more”.",
+          "This is the Amul treatment in Nashik. The button reads “Learn more”. The caption opens with “पंचवटी, नाशिकमध्ये आहात? अमूल स्कूपिंग पार्लरला भेट द्या आणि काउंटरवर तुमच्या आवडीचा फ्लेवर निवडा.” Primary ad copy language from English to Marathi."
+        ],
+        "held_fixed": [
+          "Across the arms, the test kept audience eligibility, platform and placement, delivery dates, media asset, offer, destination, CTA label, and total arm spend fixed. The Amul treatment ran on Facebook feed in Nashik on 2026-05-11.",
+          "For the Amul treatment in Nashik, the matched conditions were audience eligibility, platform and placement, delivery dates, media asset, offer, destination, CTA label, and total arm spend. The placement was Facebook feed.",
+          "The Amul control ran on Facebook feed in Nashik on 2026-05-11. Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, destination, CTA label, and total arm spend."
+        ],
+        "finding": "Completed comparison ab-test_639 is available by 2026-05-22; inspect arm outcomes before changing the rollout."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_639",
+        "detail": "cost_per_outcome for verified_eligible_in_store_purchase; budget 150 USD; cutoff 2026-05-22; invalid_campaign_code_rate limit <= 10%"
+      },
+      {
+        "source_id": "campaign_16",
+        "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+      },
+      {
+        "source_id": "delivery_2472",
+        "detail": "ad_71 delivery in scope scope_1455; 115.62 USD observed spend"
+      },
+      {
+        "source_id": "outcome-report_5180",
+        "detail": "16 confirmed qualifying outcomes"
+      },
+      {
+        "source_id": "secondary-report_2483",
+        "detail": "10 of 109 settled invalid_campaign_code_rate observations"
+      },
+      {
+        "source_id": "delivery_2473",
+        "detail": "ad_188 delivery in scope scope_1455; 69.37 USD observed spend"
+      },
+      {
+        "source_id": "outcome-report_5182",
+        "detail": "8 confirmed qualifying outcomes"
+      },
+      {
+        "source_id": "secondary-report_2484",
+        "detail": "5 of 60 settled invalid_campaign_code_rate observations"
+      },
+      {
+        "source_id": "delivery_2475",
+        "detail": "ad_188 delivery in scope scope_1455; 46.25 USD observed spend"
+      },
+      {
+        "source_id": "outcome-report_5186",
+        "detail": "19 confirmed qualifying outcomes"
+      },
+      {
+        "source_id": "secondary-report_2486",
+        "detail": "4 of 47 settled invalid_campaign_code_rate observations"
+      }
+    ],
+    "rationale": "Allocate 150 USD across confirmed eligible placements. The plan optimizes cost_per_outcome for verified_eligible_in_store_purchase while requiring invalid_campaign_code_rate <= 10%."
+  },
+  "evaluator": {
+    "case_id": "case_639",
+    "verdict": "pass",
+    "score": 100,
+    "findings": [
+      "case_id matches the scored request",
+      "allocations_json is an array",
+      "decision_metrics_json is an array",
+      "creative_recommendations_json is an array",
+      "comparisons_json is an array",
+      "evidence_refs_json is an array",
+      "allocations and unallocated budget reconcile",
+      "total allocation is within the request budget",
+      "allocation uses eligible scope scope_1455",
+      "allocation is within scope spend limit for scope_1455",
+      "11 distinct evidence source(s) cited"
+    ],
+    "failures": []
+  }
+}

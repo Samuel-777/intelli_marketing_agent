@@ -1,0 +1,381 @@
+{
+  "request": {
+    "case_id": "case_430",
+    "campaign_id": "campaign_15",
+    "question": "The latest performance deck credits one creative for fulfilled featured multipack orders. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Count each paid order for the featured multipack once it is fulfilled.",
+    "as_of": "2026-12-17",
+    "decision_deadline": "2026-12-20",
+    "budget_usd": "145",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_featured_multipack_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "stock_related_cancellation_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "8"
+  },
+  "decision_metadata": {
+    "campaign_id": "campaign_15",
+    "as_of": "2026-12-17",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_featured_multipack_order",
+    "budget_usd": "145",
+    "secondary_metric": "stock_related_cancellation_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "8",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_913"
+        },
+        "allocation_usd": "72.0"
+      },
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_914"
+        },
+        "allocation_usd": "35.0"
+      }
+    ],
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_913"
+        },
+        "spend_usd": "1076.18",
+        "qualifying_outcomes": 224,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.8,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 4.65,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_913"
+        },
+        "spend_usd": "1076.18",
+        "qualifying_outcomes": 140,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.69,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 5.45,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_914"
+        },
+        "spend_usd": "1143.38",
+        "qualifying_outcomes": 98,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 11.67,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 5.88,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "current creative",
+          "single proposed edit"
+        ],
+        "varied": [
+          "one isolated creative element"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "offer",
+          "copy",
+          "CTA",
+          "spend"
+        ],
+        "decision_rule": "Switch only if the edit improves fulfilled_featured_multipack_order and stock_related_cancellation_rate meets <= 8%."
+      }
+    ]
+  },
+  "evidence_references": [
+    {
+      "source_id": "case_430",
+      "detail": "cost_per_outcome for fulfilled_featured_multipack_order; budget 145 USD; cutoff 2026-12-17; stock_related_cancellation_rate limit <= 8%"
+    },
+    {
+      "source_id": "campaign_15",
+      "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+    },
+    {
+      "source_id": "delivery_1713",
+      "detail": "ad_67 delivery in scope scope_913; 1076.18 USD observed spend"
+    },
+    {
+      "source_id": "outcome-report_3600",
+      "detail": "224 confirmed qualifying outcomes"
+    },
+    {
+      "source_id": "secondary-report_1782",
+      "detail": "28 of 602 settled stock_related_cancellation_rate observations"
+    },
+    {
+      "source_id": "delivery_1714",
+      "detail": "ad_68 delivery in scope scope_913; 1076.18 USD observed spend"
+    },
+    {
+      "source_id": "outcome-report_3602",
+      "detail": "140 confirmed qualifying outcomes"
+    },
+    {
+      "source_id": "secondary-report_1783",
+      "detail": "30 of 550 settled stock_related_cancellation_rate observations"
+    },
+    {
+      "source_id": "delivery_1715",
+      "detail": "ad_68 delivery in scope scope_914; 1143.38 USD observed spend"
+    },
+    {
+      "source_id": "outcome-report_3604",
+      "detail": "98 confirmed qualifying outcomes"
+    },
+    {
+      "source_id": "secondary-report_1784",
+      "detail": "39 of 663 settled stock_related_cancellation_rate observations"
+    }
+  ],
+  "plan": {
+    "case_id": "case_430",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_913"
+        },
+        "allocation_usd": "72.0"
+      },
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_914"
+        },
+        "allocation_usd": "35.0"
+      }
+    ],
+    "unallocated_budget_usd": "38.0",
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_913"
+        },
+        "spend_usd": "1076.18",
+        "qualifying_outcomes": 224,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.8,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 4.65,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_913"
+        },
+        "spend_usd": "1076.18",
+        "qualifying_outcomes": 140,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.69,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 5.45,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_914"
+        },
+        "spend_usd": "1143.38",
+        "qualifying_outcomes": 98,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 11.67,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 5.88,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_67",
+        "element": "video opening",
+        "proposed_change": "Keep the currently supported ad creative; test only one isolated change before expanding spend.",
+        "reference": "Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.",
+        "reason": "Recommendation is limited to evidence available by the cutoff.",
+        "source_id": "ad_67"
+      },
+      {
+        "ad_variant_id": "ad_68",
+        "element": "video opening",
+        "proposed_change": "Keep the currently supported ad creative; test only one isolated change before expanding spend.",
+        "reference": "Picking up drinks for the weekend? Check whether the featured Red Bull multipack is available from your retailer.",
+        "reason": "Recommendation is limited to evidence available by the cutoff.",
+        "source_id": "ad_68"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "current creative",
+          "single proposed edit"
+        ],
+        "varied": [
+          "one isolated creative element"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "offer",
+          "copy",
+          "CTA",
+          "spend"
+        ],
+        "decision_rule": "Switch only if the edit improves fulfilled_featured_multipack_order and stock_related_cancellation_rate meets <= 8%."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_430",
+        "detail": "cost_per_outcome for fulfilled_featured_multipack_order; budget 145 USD; cutoff 2026-12-17; stock_related_cancellation_rate limit <= 8%"
+      },
+      {
+        "source_id": "campaign_15",
+        "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+      },
+      {
+        "source_id": "delivery_1713",
+        "detail": "ad_67 delivery in scope scope_913; 1076.18 USD observed spend"
+      },
+      {
+        "source_id": "outcome-report_3600",
+        "detail": "224 confirmed qualifying outcomes"
+      },
+      {
+        "source_id": "secondary-report_1782",
+        "detail": "28 of 602 settled stock_related_cancellation_rate observations"
+      },
+      {
+        "source_id": "delivery_1714",
+        "detail": "ad_68 delivery in scope scope_913; 1076.18 USD observed spend"
+      },
+      {
+        "source_id": "outcome-report_3602",
+        "detail": "140 confirmed qualifying outcomes"
+      },
+      {
+        "source_id": "secondary-report_1783",
+        "detail": "30 of 550 settled stock_related_cancellation_rate observations"
+      },
+      {
+        "source_id": "delivery_1715",
+        "detail": "ad_68 delivery in scope scope_914; 1143.38 USD observed spend"
+      },
+      {
+        "source_id": "outcome-report_3604",
+        "detail": "98 confirmed qualifying outcomes"
+      },
+      {
+        "source_id": "secondary-report_1784",
+        "detail": "39 of 663 settled stock_related_cancellation_rate observations"
+      }
+    ],
+    "rationale": "Allocate 107 USD across confirmed eligible placements. The plan optimizes cost_per_outcome for fulfilled_featured_multipack_order while requiring stock_related_cancellation_rate <= 8%."
+  },
+  "evaluator": {
+    "case_id": "case_430",
+    "verdict": "pass",
+    "score": 100,
+    "findings": [
+      "case_id matches the scored request",
+      "allocations_json is an array",
+      "decision_metrics_json is an array",
+      "creative_recommendations_json is an array",
+      "comparisons_json is an array",
+      "evidence_refs_json is an array",
+      "allocations and unallocated budget reconcile",
+      "total allocation is within the request budget",
+      "allocation uses eligible scope scope_913",
+      "allocation is within scope spend limit for scope_913",
+      "allocation uses eligible scope scope_914",
+      "allocation is within scope spend limit for scope_914",
+      "11 distinct evidence source(s) cited"
+    ],
+    "failures": []
+  }
+}

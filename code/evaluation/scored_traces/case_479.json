@@ -1,0 +1,281 @@
+{
+  "request": {
+    "case_id": "case_479",
+    "campaign_id": "campaign_25",
+    "question": "Review the A/B report for retained Soundgear Clips orders. Can the team apply the proposed creative edit in California before the next flight? Count paid, fulfilled Soundgear Clips orders that customers keep through the return window.",
+    "as_of": "2026-07-17",
+    "decision_deadline": "2026-07-20",
+    "budget_usd": "150",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_soundgear_clips_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "eligible_soundgear_clips_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+  },
+  "decision_metadata": {
+    "campaign_id": "campaign_25",
+    "as_of": "2026-07-17",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_soundgear_clips_order",
+    "budget_usd": "150",
+    "secondary_metric": "eligible_soundgear_clips_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_181",
+        "scope": {
+          "scope_id": "scope_227"
+        },
+        "allocation_usd": "150.0"
+      }
+    ],
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_117",
+        "scope": {
+          "scope_id": "scope_227"
+        },
+        "spend_usd": "1109.88",
+        "qualifying_outcomes": 108,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.28,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 9.32,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_181",
+        "scope": {
+          "scope_id": "scope_227"
+        },
+        "spend_usd": "1109.88",
+        "qualifying_outcomes": 189,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.87,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 8.74,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_479",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "This is the JBL control in California. Arm B contains the change. Added an opening line to the existing ad copy. The caption opens with “Curious what open-ear clips look like on? Take a closer look at the fit of JBL Soundgear Clips.” The button reads “Shop now”.",
+          "This is the JBL treatment in California. Added an opening line to the existing ad copy. The caption opens with “See how the clip sits around your ear before choosing a pair.” The button reads “Shop now”."
+        ],
+        "held_fixed": [
+          "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The JBL control ran on Instagram feed in California on 2026-05-10.",
+          "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The JBL treatment ran on Instagram feed in California on 2026-05-10."
+        ],
+        "finding": "Completed comparison ab-test_479 is available by 2026-07-17; inspect arm outcomes before changing the rollout."
+      }
+    ]
+  },
+  "evidence_references": [
+    {
+      "source_id": "case_479",
+      "detail": "cost_per_outcome for retained_eligible_soundgear_clips_order; budget 150 USD; cutoff 2026-07-17; eligible_soundgear_clips_return_rate limit <= 10%"
+    },
+    {
+      "source_id": "campaign_25",
+      "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+    },
+    {
+      "source_id": "delivery_675",
+      "detail": "ad_117 delivery in scope scope_227; 1109.88 USD observed spend"
+    },
+    {
+      "source_id": "outcome-report_1406",
+      "detail": "108 confirmed qualifying outcomes"
+    },
+    {
+      "source_id": "secondary-report_770",
+      "detail": "44 of 472 settled eligible_soundgear_clips_return_rate observations"
+    },
+    {
+      "source_id": "delivery_676",
+      "detail": "ad_181 delivery in scope scope_227; 1109.88 USD observed spend"
+    },
+    {
+      "source_id": "outcome-report_1408",
+      "detail": "189 confirmed qualifying outcomes"
+    },
+    {
+      "source_id": "secondary-report_771",
+      "detail": "54 of 618 settled eligible_soundgear_clips_return_rate observations"
+    }
+  ],
+  "plan": {
+    "case_id": "case_479",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_181",
+        "scope": {
+          "scope_id": "scope_227"
+        },
+        "allocation_usd": "150.0"
+      }
+    ],
+    "unallocated_budget_usd": "0.0",
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_117",
+        "scope": {
+          "scope_id": "scope_227"
+        },
+        "spend_usd": "1109.88",
+        "qualifying_outcomes": 108,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.28,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 9.32,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_181",
+        "scope": {
+          "scope_id": "scope_227"
+        },
+        "spend_usd": "1109.88",
+        "qualifying_outcomes": 189,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.87,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 8.74,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_181",
+        "element": "video opening",
+        "proposed_change": "Keep the currently supported ad creative; test only one isolated change before expanding spend.",
+        "reference": "See how the clip sits around your ear before choosing a pair.\nCurious what open-ear clips look like on? Take a closer look at the fit of JBL Soundgear Clips.",
+        "reason": "Recommendation is limited to evidence available by the cutoff.",
+        "source_id": "ad_181"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_479",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "This is the JBL control in California. Arm B contains the change. Added an opening line to the existing ad copy. The caption opens with “Curious what open-ear clips look like on? Take a closer look at the fit of JBL Soundgear Clips.” The button reads “Shop now”.",
+          "This is the JBL treatment in California. Added an opening line to the existing ad copy. The caption opens with “See how the clip sits around your ear before choosing a pair.” The button reads “Shop now”."
+        ],
+        "held_fixed": [
+          "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The JBL control ran on Instagram feed in California on 2026-05-10.",
+          "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The JBL treatment ran on Instagram feed in California on 2026-05-10."
+        ],
+        "finding": "Completed comparison ab-test_479 is available by 2026-07-17; inspect arm outcomes before changing the rollout."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_479",
+        "detail": "cost_per_outcome for retained_eligible_soundgear_clips_order; budget 150 USD; cutoff 2026-07-17; eligible_soundgear_clips_return_rate limit <= 10%"
+      },
+      {
+        "source_id": "campaign_25",
+        "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+      },
+      {
+        "source_id": "delivery_675",
+        "detail": "ad_117 delivery in scope scope_227; 1109.88 USD observed spend"
+      },
+      {
+        "source_id": "outcome-report_1406",
+        "detail": "108 confirmed qualifying outcomes"
+      },
+      {
+        "source_id": "secondary-report_770",
+        "detail": "44 of 472 settled eligible_soundgear_clips_return_rate observations"
+      },
+      {
+        "source_id": "delivery_676",
+        "detail": "ad_181 delivery in scope scope_227; 1109.88 USD observed spend"
+      },
+      {
+        "source_id": "outcome-report_1408",
+        "detail": "189 confirmed qualifying outcomes"
+      },
+      {
+        "source_id": "secondary-report_771",
+        "detail": "54 of 618 settled eligible_soundgear_clips_return_rate observations"
+      }
+    ],
+    "rationale": "Allocate 150 USD across confirmed eligible placements. The plan optimizes cost_per_outcome for retained_eligible_soundgear_clips_order while requiring eligible_soundgear_clips_return_rate <= 10%."
+  },
+  "evaluator": {
+    "case_id": "case_479",
+    "verdict": "pass",
+    "score": 100,
+    "findings": [
+      "case_id matches the scored request",
+      "allocations_json is an array",
+      "decision_metrics_json is an array",
+      "creative_recommendations_json is an array",
+      "comparisons_json is an array",
+      "evidence_refs_json is an array",
+      "allocations and unallocated budget reconcile",
+      "total allocation is within the request budget",
+      "allocation uses eligible scope scope_227",
+      "allocation is within scope spend limit for scope_227",
+      "8 distinct evidence source(s) cited"
+    ],
+    "failures": []
+  }
+}

@@ -1,0 +1,281 @@
+{
+  "request": {
+    "case_id": "case_643",
+    "campaign_id": "campaign_23",
+    "question": "Stripe must commit today’s budget for the US Eastern Payment Link rollout. Both English and Spanish arms used the same video. Find the latest routing audit for the Spanish delivery. It covers a fixed 100-checkout cohort: 98 have been adjudicated and two are unresolved. The reconciler confirmed that each unresolved checkout can add at most one misroute and that the denominator stays 100. The audit handoff records 1 misroutes among the 98 adjudicated checkouts. Require the Spanish variant’s worst-case rate to be at or below the 2% limit before spending today. For today’s authorization, assume no new reports after the request cutoff. Report the best- and worst-case rates, the most additional misroutes the option can tolerate, and what evidence would change your decision. Credit the merchant’s first completed checkout on the assigned Payment Link in test mode.",
+    "as_of": "2026-10-24",
+    "decision_deadline": "2026-10-27",
+    "budget_usd": "140",
+    "objective": "cost_per_outcome",
+    "success_event": "first_completed_assigned_test_mode_checkout",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "live_mode_misrouting_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "2"
+  },
+  "decision_metadata": {
+    "campaign_id": "campaign_23",
+    "as_of": "2026-10-24",
+    "objective": "cost_per_outcome",
+    "success_event": "first_completed_assigned_test_mode_checkout",
+    "budget_usd": "140",
+    "secondary_metric": "live_mode_misrouting_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "2",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_107",
+        "scope": {
+          "scope_id": "scope_1464"
+        },
+        "allocation_usd": "140.0"
+      }
+    ],
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_107",
+        "scope": {
+          "scope_id": "scope_1464"
+        },
+        "spend_usd": "112.7",
+        "qualifying_outcomes": 14,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.05,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "live_mode_misrouting_rate",
+          "value": 0.99,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 2.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_191",
+        "scope": {
+          "scope_id": "scope_1464"
+        },
+        "spend_usd": "112.7",
+        "qualifying_outcomes": 28,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.03,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "live_mode_misrouting_rate",
+          "value": null,
+          "unit": "percent",
+          "status": "pending",
+          "limit": 2.0,
+          "operator": "<=",
+          "meets_limit": null
+        }
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_643",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "This is the Stripe control in US Eastern. Arm B contains the change. Primary ad copy language from English to Spanish. The caption opens with “Try the Payment Link workflow in test mode. Share your link, open it as a customer, and complete your…” The button reads “Sign Up”.",
+          "This is the Stripe treatment in US Eastern. Primary ad copy language from English to Spanish. The caption opens with “Prueba el proceso de Payment Link en modo de prueba. Comparte tu enlace, ábrelo como si fueras un…” The button reads “Sign Up”."
+        ],
+        "held_fixed": [
+          "The Stripe control ran on Facebook feed in US Eastern on 2026-10-13. Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, destination, CTA label, and total arm spend.",
+          "The Stripe treatment ran on Facebook feed in US Eastern on 2026-10-13. Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, destination, CTA label, and total arm spend."
+        ],
+        "finding": "Completed comparison ab-test_643 is available by 2026-10-24; inspect arm outcomes before changing the rollout."
+      }
+    ]
+  },
+  "evidence_references": [
+    {
+      "source_id": "case_643",
+      "detail": "cost_per_outcome for first_completed_assigned_test_mode_checkout; budget 140 USD; cutoff 2026-10-24; live_mode_misrouting_rate limit <= 2%"
+    },
+    {
+      "source_id": "campaign_23",
+      "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+    },
+    {
+      "source_id": "delivery_2485",
+      "detail": "ad_107 delivery in scope scope_1464; 112.7 USD observed spend"
+    },
+    {
+      "source_id": "outcome-report_5206",
+      "detail": "14 confirmed qualifying outcomes"
+    },
+    {
+      "source_id": "secondary-report_2496",
+      "detail": "1 of 101 settled live_mode_misrouting_rate observations"
+    },
+    {
+      "source_id": "delivery_2486",
+      "detail": "ad_191 delivery in scope scope_1464; 112.7 USD observed spend"
+    },
+    {
+      "source_id": "outcome-report_5208",
+      "detail": "28 confirmed qualifying outcomes"
+    },
+    {
+      "source_id": "secondary-report_2497",
+      "detail": "live_mode_misrouting_rate is pending"
+    }
+  ],
+  "plan": {
+    "case_id": "case_643",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_107",
+        "scope": {
+          "scope_id": "scope_1464"
+        },
+        "allocation_usd": "140.0"
+      }
+    ],
+    "unallocated_budget_usd": "0.0",
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_107",
+        "scope": {
+          "scope_id": "scope_1464"
+        },
+        "spend_usd": "112.7",
+        "qualifying_outcomes": 14,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.05,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "live_mode_misrouting_rate",
+          "value": 0.99,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 2.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_191",
+        "scope": {
+          "scope_id": "scope_1464"
+        },
+        "spend_usd": "112.7",
+        "qualifying_outcomes": 28,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.03,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "live_mode_misrouting_rate",
+          "value": null,
+          "unit": "percent",
+          "status": "pending",
+          "limit": 2.0,
+          "operator": "<=",
+          "meets_limit": null
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_107",
+        "element": "video opening",
+        "proposed_change": "Keep the currently supported ad creative; test only one isolated change before expanding spend.",
+        "reference": "Try the Payment Link workflow in test mode. Share your link, open it as a customer, and complete your first test checkout.",
+        "reason": "Recommendation is limited to evidence available by the cutoff.",
+        "source_id": "ad_107"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_643",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "This is the Stripe control in US Eastern. Arm B contains the change. Primary ad copy language from English to Spanish. The caption opens with “Try the Payment Link workflow in test mode. Share your link, open it as a customer, and complete your…” The button reads “Sign Up”.",
+          "This is the Stripe treatment in US Eastern. Primary ad copy language from English to Spanish. The caption opens with “Prueba el proceso de Payment Link en modo de prueba. Comparte tu enlace, ábrelo como si fueras un…” The button reads “Sign Up”."
+        ],
+        "held_fixed": [
+          "The Stripe control ran on Facebook feed in US Eastern on 2026-10-13. Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, destination, CTA label, and total arm spend.",
+          "The Stripe treatment ran on Facebook feed in US Eastern on 2026-10-13. Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, destination, CTA label, and total arm spend."
+        ],
+        "finding": "Completed comparison ab-test_643 is available by 2026-10-24; inspect arm outcomes before changing the rollout."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_643",
+        "detail": "cost_per_outcome for first_completed_assigned_test_mode_checkout; budget 140 USD; cutoff 2026-10-24; live_mode_misrouting_rate limit <= 2%"
+      },
+      {
+        "source_id": "campaign_23",
+        "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+      },
+      {
+        "source_id": "delivery_2485",
+        "detail": "ad_107 delivery in scope scope_1464; 112.7 USD observed spend"
+      },
+      {
+        "source_id": "outcome-report_5206",
+        "detail": "14 confirmed qualifying outcomes"
+      },
+      {
+        "source_id": "secondary-report_2496",
+        "detail": "1 of 101 settled live_mode_misrouting_rate observations"
+      },
+      {
+        "source_id": "delivery_2486",
+        "detail": "ad_191 delivery in scope scope_1464; 112.7 USD observed spend"
+      },
+      {
+        "source_id": "outcome-report_5208",
+        "detail": "28 confirmed qualifying outcomes"
+      },
+      {
+        "source_id": "secondary-report_2497",
+        "detail": "live_mode_misrouting_rate is pending"
+      }
+    ],
+    "rationale": "Allocate 140 USD across confirmed eligible placements. The plan optimizes cost_per_outcome for first_completed_assigned_test_mode_checkout while requiring live_mode_misrouting_rate <= 2%."
+  },
+  "evaluator": {
+    "case_id": "case_643",
+    "verdict": "pass",
+    "score": 100,
+    "findings": [
+      "case_id matches the scored request",
+      "allocations_json is an array",
+      "decision_metrics_json is an array",
+      "creative_recommendations_json is an array",
+      "comparisons_json is an array",
+      "evidence_refs_json is an array",
+      "allocations and unallocated budget reconcile",
+      "total allocation is within the request budget",
+      "allocation uses eligible scope scope_1464",
+      "allocation is within scope spend limit for scope_1464",
+      "8 distinct evidence source(s) cited"
+    ],
+    "failures": []
+  }
+}

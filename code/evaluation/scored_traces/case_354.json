@@ -1,0 +1,236 @@
+{
+  "request": {
+    "case_id": "case_354",
+    "campaign_id": "campaign_12",
+    "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for attended qualified demos? Use delivery_2199 as the reference extract for this review. Count one attended Token Spend Management demo per qualifying company.",
+    "as_of": "2026-01-17",
+    "decision_deadline": "2026-01-21",
+    "budget_usd": "130",
+    "objective": "cost_per_outcome",
+    "success_event": "attended_qualified_token_spend_demo",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "qualified_demo_no_show_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "20"
+  },
+  "decision_metadata": {
+    "campaign_id": "campaign_12",
+    "as_of": "2026-01-17",
+    "objective": "cost_per_outcome",
+    "success_event": "attended_qualified_token_spend_demo",
+    "budget_usd": "130",
+    "secondary_metric": "qualified_demo_no_show_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "20",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_1252"
+        },
+        "allocation_usd": "130.0"
+      }
+    ],
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_1252"
+        },
+        "spend_usd": "394.4",
+        "qualifying_outcomes": 80,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.93,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 18.42,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 20.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_1252"
+        },
+        "spend_usd": "394.4",
+        "qualifying_outcomes": 64,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.16,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 15.69,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 20.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "comparisons": []
+  },
+  "evidence_references": [
+    {
+      "source_id": "case_354",
+      "detail": "cost_per_outcome for attended_qualified_token_spend_demo; budget 130 USD; cutoff 2026-01-17; qualified_demo_no_show_rate limit <= 20%"
+    },
+    {
+      "source_id": "campaign_12",
+      "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+    },
+    {
+      "source_id": "delivery_2196",
+      "detail": "ad_54 delivery in scope scope_1252; 394.4 USD observed spend"
+    },
+    {
+      "source_id": "outcome-report_4614",
+      "detail": "80 confirmed qualifying outcomes"
+    },
+    {
+      "source_id": "secondary-report_2230",
+      "detail": "28 of 152 settled qualified_demo_no_show_rate observations"
+    },
+    {
+      "source_id": "delivery_2197",
+      "detail": "ad_55 delivery in scope scope_1252; 394.4 USD observed spend"
+    },
+    {
+      "source_id": "outcome-report_4616",
+      "detail": "64 confirmed qualifying outcomes"
+    },
+    {
+      "source_id": "secondary-report_2231",
+      "detail": "32 of 204 settled qualified_demo_no_show_rate observations"
+    }
+  ],
+  "plan": {
+    "case_id": "case_354",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_1252"
+        },
+        "allocation_usd": "130.0"
+      }
+    ],
+    "unallocated_budget_usd": "0.0",
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_1252"
+        },
+        "spend_usd": "394.4",
+        "qualifying_outcomes": 80,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.93,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 18.42,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 20.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_1252"
+        },
+        "spend_usd": "394.4",
+        "qualifying_outcomes": 64,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.16,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 15.69,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 20.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_354",
+        "detail": "cost_per_outcome for attended_qualified_token_spend_demo; budget 130 USD; cutoff 2026-01-17; qualified_demo_no_show_rate limit <= 20%"
+      },
+      {
+        "source_id": "campaign_12",
+        "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+      },
+      {
+        "source_id": "delivery_2196",
+        "detail": "ad_54 delivery in scope scope_1252; 394.4 USD observed spend"
+      },
+      {
+        "source_id": "outcome-report_4614",
+        "detail": "80 confirmed qualifying outcomes"
+      },
+      {
+        "source_id": "secondary-report_2230",
+        "detail": "28 of 152 settled qualified_demo_no_show_rate observations"
+      },
+      {
+        "source_id": "delivery_2197",
+        "detail": "ad_55 delivery in scope scope_1252; 394.4 USD observed spend"
+      },
+      {
+        "source_id": "outcome-report_4616",
+        "detail": "64 confirmed qualifying outcomes"
+      },
+      {
+        "source_id": "secondary-report_2231",
+        "detail": "32 of 204 settled qualified_demo_no_show_rate observations"
+      }
+    ],
+    "rationale": "Allocate 130 USD across confirmed eligible placements. The plan optimizes cost_per_outcome for attended_qualified_token_spend_demo while requiring qualified_demo_no_show_rate <= 20%."
+  },
+  "evaluator": {
+    "case_id": "case_354",
+    "verdict": "pass",
+    "score": 100,
+    "findings": [
+      "case_id matches the scored request",
+      "allocations_json is an array",
+      "decision_metrics_json is an array",
+      "creative_recommendations_json is an array",
+      "comparisons_json is an array",
+      "evidence_refs_json is an array",
+      "allocations and unallocated budget reconcile",
+      "total allocation is within the request budget",
+      "allocation uses eligible scope scope_1252",
+      "allocation is within scope spend limit for scope_1252",
+      "8 distinct evidence source(s) cited"
+    ],
+    "failures": []
+  }
+}

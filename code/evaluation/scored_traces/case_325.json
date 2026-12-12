@@ -1,0 +1,245 @@
+{
+  "request": {
+    "case_id": "case_325",
+    "campaign_id": "campaign_10",
+    "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for unique confirmed AI factory guide downloads? Use delivery_2180 as the reference extract for this review. Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.",
+    "as_of": "2026-08-23",
+    "decision_deadline": "2026-08-26",
+    "budget_usd": "120",
+    "objective": "cost_per_outcome",
+    "success_event": "unique_confirmed_ai_factory_guide_download",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "failed_guide_delivery_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "8"
+  },
+  "decision_metadata": {
+    "campaign_id": "campaign_10",
+    "as_of": "2026-08-23",
+    "objective": "cost_per_outcome",
+    "success_event": "unique_confirmed_ai_factory_guide_download",
+    "budget_usd": "120",
+    "secondary_metric": "failed_guide_delivery_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "8",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_1238"
+        },
+        "allocation_usd": "120.0"
+      }
+    ],
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_1238"
+        },
+        "spend_usd": "291.36",
+        "qualifying_outcomes": 60,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.86,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 4.08,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_1238"
+        },
+        "spend_usd": "291.36",
+        "qualifying_outcomes": 48,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.07,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 6.12,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "comparisons": []
+  },
+  "evidence_references": [
+    {
+      "source_id": "case_325",
+      "detail": "cost_per_outcome for unique_confirmed_ai_factory_guide_download; budget 120 USD; cutoff 2026-08-23; failed_guide_delivery_rate limit <= 8%"
+    },
+    {
+      "source_id": "campaign_10",
+      "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+    },
+    {
+      "source_id": "delivery_2177",
+      "detail": "ad_46 delivery in scope scope_1238; 291.36 USD observed spend"
+    },
+    {
+      "source_id": "outcome-report_4573",
+      "detail": "60 confirmed qualifying outcomes"
+    },
+    {
+      "source_id": "secondary-report_2215",
+      "detail": "4 of 98 settled failed_guide_delivery_rate observations"
+    },
+    {
+      "source_id": "delivery_2178",
+      "detail": "ad_47 delivery in scope scope_1238; 291.36 USD observed spend"
+    },
+    {
+      "source_id": "outcome-report_4575",
+      "detail": "48 confirmed qualifying outcomes"
+    },
+    {
+      "source_id": "secondary-report_2216",
+      "detail": "9 of 147 settled failed_guide_delivery_rate observations"
+    }
+  ],
+  "plan": {
+    "case_id": "case_325",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_1238"
+        },
+        "allocation_usd": "120.0"
+      }
+    ],
+    "unallocated_budget_usd": "0.0",
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_1238"
+        },
+        "spend_usd": "291.36",
+        "qualifying_outcomes": 60,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.86,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 4.08,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_1238"
+        },
+        "spend_usd": "291.36",
+        "qualifying_outcomes": 48,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.07,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 6.12,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_46",
+        "element": "headline or copy",
+        "proposed_change": "Keep the currently supported ad creative; test only one isolated change before expanding spend.",
+        "reference": "Planning an AI factory? Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices you’ll need to make.",
+        "reason": "Recommendation is limited to evidence available by the cutoff.",
+        "source_id": "ad_46"
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_325",
+        "detail": "cost_per_outcome for unique_confirmed_ai_factory_guide_download; budget 120 USD; cutoff 2026-08-23; failed_guide_delivery_rate limit <= 8%"
+      },
+      {
+        "source_id": "campaign_10",
+        "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+      },
+      {
+        "source_id": "delivery_2177",
+        "detail": "ad_46 delivery in scope scope_1238; 291.36 USD observed spend"
+      },
+      {
+        "source_id": "outcome-report_4573",
+        "detail": "60 confirmed qualifying outcomes"
+      },
+      {
+        "source_id": "secondary-report_2215",
+        "detail": "4 of 98 settled failed_guide_delivery_rate observations"
+      },
+      {
+        "source_id": "delivery_2178",
+        "detail": "ad_47 delivery in scope scope_1238; 291.36 USD observed spend"
+      },
+      {
+        "source_id": "outcome-report_4575",
+        "detail": "48 confirmed qualifying outcomes"
+      },
+      {
+        "source_id": "secondary-report_2216",
+        "detail": "9 of 147 settled failed_guide_delivery_rate observations"
+      }
+    ],
+    "rationale": "Allocate 120 USD across confirmed eligible placements. The plan optimizes cost_per_outcome for unique_confirmed_ai_factory_guide_download while requiring failed_guide_delivery_rate <= 8%."
+  },
+  "evaluator": {
+    "case_id": "case_325",
+    "verdict": "pass",
+    "score": 100,
+    "findings": [
+      "case_id matches the scored request",
+      "allocations_json is an array",
+      "decision_metrics_json is an array",
+      "creative_recommendations_json is an array",
+      "comparisons_json is an array",
+      "evidence_refs_json is an array",
+      "allocations and unallocated budget reconcile",
+      "total allocation is within the request budget",
+      "allocation uses eligible scope scope_1238",
+      "allocation is within scope spend limit for scope_1238",
+      "8 distinct evidence source(s) cited"
+    ],
+    "failures": []
+  }
+}

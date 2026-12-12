@@ -1,0 +1,287 @@
+{
+  "request": {
+    "case_id": "case_359",
+    "campaign_id": "campaign_25",
+    "question": "Can we use Anker soundcore to set an engagement target for the next creative test? Which client spend still makes sense for retained Soundgear Clips orders? Use delivery_2203 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. Count paid, fulfilled Soundgear Clips orders that customers keep through the return window.",
+    "as_of": "2026-07-18",
+    "decision_deadline": "2026-07-21",
+    "budget_usd": "150",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_soundgear_clips_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "eligible_soundgear_clips_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+  },
+  "decision_metadata": {
+    "campaign_id": "campaign_25",
+    "as_of": "2026-07-18",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_soundgear_clips_order",
+    "budget_usd": "150",
+    "secondary_metric": "eligible_soundgear_clips_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_117",
+        "scope": {
+          "scope_id": "scope_1255"
+        },
+        "allocation_usd": "150.0"
+      }
+    ],
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_117",
+        "scope": {
+          "scope_id": "scope_1255"
+        },
+        "spend_usd": "779.13",
+        "qualifying_outcomes": 165,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.72,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 8.33,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_118",
+        "scope": {
+          "scope_id": "scope_1255"
+        },
+        "spend_usd": "779.13",
+        "qualifying_outcomes": 121,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.44,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "current creative",
+          "single proposed edit"
+        ],
+        "varied": [
+          "one isolated creative element"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "offer",
+          "copy",
+          "CTA",
+          "spend"
+        ],
+        "decision_rule": "Switch only if the edit improves retained_eligible_soundgear_clips_order and eligible_soundgear_clips_return_rate meets <= 10%."
+      }
+    ]
+  },
+  "evidence_references": [
+    {
+      "source_id": "case_359",
+      "detail": "cost_per_outcome for retained_eligible_soundgear_clips_order; budget 150 USD; cutoff 2026-07-18; eligible_soundgear_clips_return_rate limit <= 10%"
+    },
+    {
+      "source_id": "campaign_25",
+      "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+    },
+    {
+      "source_id": "delivery_2200",
+      "detail": "ad_117 delivery in scope scope_1255; 779.13 USD observed spend"
+    },
+    {
+      "source_id": "outcome-report_4622",
+      "detail": "165 confirmed qualifying outcomes"
+    },
+    {
+      "source_id": "secondary-report_2233",
+      "detail": "33 of 396 settled eligible_soundgear_clips_return_rate observations"
+    },
+    {
+      "source_id": "delivery_2201",
+      "detail": "ad_118 delivery in scope scope_1255; 779.13 USD observed spend"
+    },
+    {
+      "source_id": "outcome-report_4624",
+      "detail": "121 confirmed qualifying outcomes"
+    },
+    {
+      "source_id": "secondary-report_2234",
+      "detail": "30 of 420 settled eligible_soundgear_clips_return_rate observations"
+    }
+  ],
+  "plan": {
+    "case_id": "case_359",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_117",
+        "scope": {
+          "scope_id": "scope_1255"
+        },
+        "allocation_usd": "150.0"
+      }
+    ],
+    "unallocated_budget_usd": "0.0",
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_117",
+        "scope": {
+          "scope_id": "scope_1255"
+        },
+        "spend_usd": "779.13",
+        "qualifying_outcomes": 165,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.72,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 8.33,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_118",
+        "scope": {
+          "scope_id": "scope_1255"
+        },
+        "spend_usd": "779.13",
+        "qualifying_outcomes": 121,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.44,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_117",
+        "element": "video opening",
+        "proposed_change": "Keep the currently supported ad creative; test only one isolated change before expanding spend.",
+        "reference": "Curious what open-ear clips look like on? Take a closer look at the fit of JBL Soundgear Clips.",
+        "reason": "Recommendation is limited to evidence available by the cutoff.",
+        "source_id": "ad_117"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "current creative",
+          "single proposed edit"
+        ],
+        "varied": [
+          "one isolated creative element"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "offer",
+          "copy",
+          "CTA",
+          "spend"
+        ],
+        "decision_rule": "Switch only if the edit improves retained_eligible_soundgear_clips_order and eligible_soundgear_clips_return_rate meets <= 10%."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_359",
+        "detail": "cost_per_outcome for retained_eligible_soundgear_clips_order; budget 150 USD; cutoff 2026-07-18; eligible_soundgear_clips_return_rate limit <= 10%"
+      },
+      {
+        "source_id": "campaign_25",
+        "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+      },
+      {
+        "source_id": "delivery_2200",
+        "detail": "ad_117 delivery in scope scope_1255; 779.13 USD observed spend"
+      },
+      {
+        "source_id": "outcome-report_4622",
+        "detail": "165 confirmed qualifying outcomes"
+      },
+      {
+        "source_id": "secondary-report_2233",
+        "detail": "33 of 396 settled eligible_soundgear_clips_return_rate observations"
+      },
+      {
+        "source_id": "delivery_2201",
+        "detail": "ad_118 delivery in scope scope_1255; 779.13 USD observed spend"
+      },
+      {
+        "source_id": "outcome-report_4624",
+        "detail": "121 confirmed qualifying outcomes"
+      },
+      {
+        "source_id": "secondary-report_2234",
+        "detail": "30 of 420 settled eligible_soundgear_clips_return_rate observations"
+      }
+    ],
+    "rationale": "Allocate 150 USD across confirmed eligible placements. The plan optimizes cost_per_outcome for retained_eligible_soundgear_clips_order while requiring eligible_soundgear_clips_return_rate <= 10%."
+  },
+  "evaluator": {
+    "case_id": "case_359",
+    "verdict": "pass",
+    "score": 100,
+    "findings": [
+      "case_id matches the scored request",
+      "allocations_json is an array",
+      "decision_metrics_json is an array",
+      "creative_recommendations_json is an array",
+      "comparisons_json is an array",
+      "evidence_refs_json is an array",
+      "allocations and unallocated budget reconcile",
+      "total allocation is within the request budget",
+      "allocation uses eligible scope scope_1255",
+      "allocation is within scope spend limit for scope_1255",
+      "8 distinct evidence source(s) cited"
+    ],
+    "failures": []
+  }
+}

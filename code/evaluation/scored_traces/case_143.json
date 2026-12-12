@@ -1,0 +1,311 @@
+{
+  "request": {
+    "case_id": "case_143",
+    "campaign_id": "campaign_24",
+    "question": "The client has $145 left. How many dollars can go into next week’s budget to support verified first published working projects, and how would you test the second variant later? The shared cap covers ad_113 and ad_114 together. The shared cap published and effective on 2026-01-28 was $153. The shared cap published and effective on 2026-02-03 is $145. The draft creative question is ‘when should the workflow check appear in the ad?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count one first published project per builder after its URL and prescribed workflow are verified.",
+    "as_of": "2026-02-04",
+    "decision_deadline": "2026-02-07",
+    "budget_usd": "145",
+    "objective": "cost_per_outcome",
+    "success_event": "verified_first_published_working_project",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "post_publish_verification_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+  },
+  "decision_metadata": {
+    "campaign_id": "campaign_24",
+    "as_of": "2026-02-04",
+    "objective": "cost_per_outcome",
+    "success_event": "verified_first_published_working_project",
+    "budget_usd": "145",
+    "secondary_metric": "post_publish_verification_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_1385"
+        },
+        "allocation_usd": "82.0"
+      },
+      {
+        "ad_variant_id": "ad_114",
+        "scope": {
+          "scope_id": "scope_1386"
+        },
+        "allocation_usd": "63.0"
+      }
+    ],
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_1385"
+        },
+        "spend_usd": "516.95",
+        "qualifying_outcomes": 85,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.08,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 7.69,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_114",
+        "scope": {
+          "scope_id": "scope_1386"
+        },
+        "spend_usd": "516.95",
+        "qualifying_outcomes": 55,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.4,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 7.45,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "current creative",
+          "single proposed edit"
+        ],
+        "varied": [
+          "one isolated creative element"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "offer",
+          "copy",
+          "CTA",
+          "spend"
+        ],
+        "decision_rule": "Switch only if the edit improves verified_first_published_working_project and post_publish_verification_failure_rate meets <= 10%."
+      }
+    ]
+  },
+  "evidence_references": [
+    {
+      "source_id": "case_143",
+      "detail": "cost_per_outcome for verified_first_published_working_project; budget 145 USD; cutoff 2026-02-04; post_publish_verification_failure_rate limit <= 10%"
+    },
+    {
+      "source_id": "campaign_24",
+      "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+    },
+    {
+      "source_id": "delivery_2381",
+      "detail": "ad_113 delivery in scope scope_1385; 516.95 USD observed spend"
+    },
+    {
+      "source_id": "outcome-report_4998",
+      "detail": "85 confirmed qualifying outcomes"
+    },
+    {
+      "source_id": "secondary-report_2392",
+      "detail": "34 of 442 settled post_publish_verification_failure_rate observations"
+    },
+    {
+      "source_id": "delivery_2382",
+      "detail": "ad_114 delivery in scope scope_1386; 516.95 USD observed spend"
+    },
+    {
+      "source_id": "outcome-report_5000",
+      "detail": "55 confirmed qualifying outcomes"
+    },
+    {
+      "source_id": "secondary-report_2393",
+      "detail": "35 of 470 settled post_publish_verification_failure_rate observations"
+    }
+  ],
+  "plan": {
+    "case_id": "case_143",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_1385"
+        },
+        "allocation_usd": "82.0"
+      },
+      {
+        "ad_variant_id": "ad_114",
+        "scope": {
+          "scope_id": "scope_1386"
+        },
+        "allocation_usd": "63.0"
+      }
+    ],
+    "unallocated_budget_usd": "0.0",
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_1385"
+        },
+        "spend_usd": "516.95",
+        "qualifying_outcomes": 85,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.08,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 7.69,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_114",
+        "scope": {
+          "scope_id": "scope_1386"
+        },
+        "spend_usd": "516.95",
+        "qualifying_outcomes": 55,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.4,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 7.45,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_113",
+        "element": "video opening",
+        "proposed_change": "Keep the currently supported ad creative; test only one isolated change before expanding spend.",
+        "reference": "Ready to share your first Lovable project? Verify that the required workflow works, then publish it and check the URL.",
+        "reason": "Recommendation is limited to evidence available by the cutoff.",
+        "source_id": "ad_113"
+      },
+      {
+        "ad_variant_id": "ad_114",
+        "element": "video opening",
+        "proposed_change": "Keep the currently supported ad creative; test only one isolated change before expanding spend.",
+        "reference": "Start with the example brief and build a working version in Lovable. Check the starter workflow before you publish.",
+        "reason": "Recommendation is limited to evidence available by the cutoff.",
+        "source_id": "ad_114"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "current creative",
+          "single proposed edit"
+        ],
+        "varied": [
+          "one isolated creative element"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "offer",
+          "copy",
+          "CTA",
+          "spend"
+        ],
+        "decision_rule": "Switch only if the edit improves verified_first_published_working_project and post_publish_verification_failure_rate meets <= 10%."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_143",
+        "detail": "cost_per_outcome for verified_first_published_working_project; budget 145 USD; cutoff 2026-02-04; post_publish_verification_failure_rate limit <= 10%"
+      },
+      {
+        "source_id": "campaign_24",
+        "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+      },
+      {
+        "source_id": "delivery_2381",
+        "detail": "ad_113 delivery in scope scope_1385; 516.95 USD observed spend"
+      },
+      {
+        "source_id": "outcome-report_4998",
+        "detail": "85 confirmed qualifying outcomes"
+      },
+      {
+        "source_id": "secondary-report_2392",
+        "detail": "34 of 442 settled post_publish_verification_failure_rate observations"
+      },
+      {
+        "source_id": "delivery_2382",
+        "detail": "ad_114 delivery in scope scope_1386; 516.95 USD observed spend"
+      },
+      {
+        "source_id": "outcome-report_5000",
+        "detail": "55 confirmed qualifying outcomes"
+      },
+      {
+        "source_id": "secondary-report_2393",
+        "detail": "35 of 470 settled post_publish_verification_failure_rate observations"
+      }
+    ],
+    "rationale": "Allocate 145 USD across confirmed eligible placements. The plan optimizes cost_per_outcome for verified_first_published_working_project while requiring post_publish_verification_failure_rate <= 10%."
+  },
+  "evaluator": {
+    "case_id": "case_143",
+    "verdict": "pass",
+    "score": 100,
+    "findings": [
+      "case_id matches the scored request",
+      "allocations_json is an array",
+      "decision_metrics_json is an array",
+      "creative_recommendations_json is an array",
+      "comparisons_json is an array",
+      "evidence_refs_json is an array",
+      "allocations and unallocated budget reconcile",
+      "total allocation is within the request budget",
+      "allocation uses eligible scope scope_1385",
+      "allocation is within scope spend limit for scope_1385",
+      "allocation uses eligible scope scope_1386",
+      "allocation is within scope spend limit for scope_1386",
+      "8 distinct evidence source(s) cited"
+    ],
+    "failures": []
+  }
+}

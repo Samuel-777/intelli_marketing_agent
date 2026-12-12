@@ -1,0 +1,236 @@
+{
+  "request": {
+    "case_id": "case_155",
+    "campaign_id": "campaign_26",
+    "question": "The client asks why featured Coastal Collection orders placed and the final result disagree. Where should the next $155 go? Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.",
+    "as_of": "2026-06-19",
+    "decision_deadline": "2026-06-22",
+    "budget_usd": "155",
+    "objective": "net_value",
+    "success_event": "retained_eligible_coastal_collection_order",
+    "outcome_value_usd": "42.0",
+    "incentive_cost_usd": "",
+    "secondary_metric": "coastal_collection_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "8"
+  },
+  "decision_metadata": {
+    "campaign_id": "campaign_26",
+    "as_of": "2026-06-19",
+    "objective": "net_value",
+    "success_event": "retained_eligible_coastal_collection_order",
+    "budget_usd": "155",
+    "secondary_metric": "coastal_collection_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "8",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_398"
+        },
+        "allocation_usd": "155.0"
+      }
+    ],
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_398"
+        },
+        "spend_usd": "856.88",
+        "qualifying_outcomes": 160,
+        "primary": {
+          "name": "net_value_per_historical_ad_dollar",
+          "value": 5.36,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 5.74,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_398"
+        },
+        "spend_usd": "856.88",
+        "qualifying_outcomes": 112,
+        "primary": {
+          "name": "net_value_per_historical_ad_dollar",
+          "value": 7.65,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 6.32,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "comparisons": []
+  },
+  "evidence_references": [
+    {
+      "source_id": "case_155",
+      "detail": "net_value for retained_eligible_coastal_collection_order; budget 155 USD; cutoff 2026-06-19; coastal_collection_return_rate limit <= 8%"
+    },
+    {
+      "source_id": "campaign_26",
+      "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+    },
+    {
+      "source_id": "delivery_920",
+      "detail": "ad_123 delivery in scope scope_398; 856.88 USD observed spend"
+    },
+    {
+      "source_id": "outcome-report_1872",
+      "detail": "160 confirmed qualifying outcomes"
+    },
+    {
+      "source_id": "secondary-report_989",
+      "detail": "28 of 488 settled coastal_collection_return_rate observations"
+    },
+    {
+      "source_id": "delivery_921",
+      "detail": "ad_124 delivery in scope scope_398; 856.88 USD observed spend"
+    },
+    {
+      "source_id": "outcome-report_1874",
+      "detail": "112 confirmed qualifying outcomes"
+    },
+    {
+      "source_id": "secondary-report_990",
+      "detail": "12 of 190 settled coastal_collection_return_rate observations"
+    }
+  ],
+  "plan": {
+    "case_id": "case_155",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_398"
+        },
+        "allocation_usd": "155.0"
+      }
+    ],
+    "unallocated_budget_usd": "0.0",
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_398"
+        },
+        "spend_usd": "856.88",
+        "qualifying_outcomes": 160,
+        "primary": {
+          "name": "net_value_per_historical_ad_dollar",
+          "value": 5.36,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 5.74,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_398"
+        },
+        "spend_usd": "856.88",
+        "qualifying_outcomes": 112,
+        "primary": {
+          "name": "net_value_per_historical_ad_dollar",
+          "value": 7.65,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 6.32,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_155",
+        "detail": "net_value for retained_eligible_coastal_collection_order; budget 155 USD; cutoff 2026-06-19; coastal_collection_return_rate limit <= 8%"
+      },
+      {
+        "source_id": "campaign_26",
+        "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+      },
+      {
+        "source_id": "delivery_920",
+        "detail": "ad_123 delivery in scope scope_398; 856.88 USD observed spend"
+      },
+      {
+        "source_id": "outcome-report_1872",
+        "detail": "160 confirmed qualifying outcomes"
+      },
+      {
+        "source_id": "secondary-report_989",
+        "detail": "28 of 488 settled coastal_collection_return_rate observations"
+      },
+      {
+        "source_id": "delivery_921",
+        "detail": "ad_124 delivery in scope scope_398; 856.88 USD observed spend"
+      },
+      {
+        "source_id": "outcome-report_1874",
+        "detail": "112 confirmed qualifying outcomes"
+      },
+      {
+        "source_id": "secondary-report_990",
+        "detail": "12 of 190 settled coastal_collection_return_rate observations"
+      }
+    ],
+    "rationale": "Allocate 155 USD across confirmed eligible placements. The plan optimizes net_value for retained_eligible_coastal_collection_order while requiring coastal_collection_return_rate <= 8%."
+  },
+  "evaluator": {
+    "case_id": "case_155",
+    "verdict": "pass",
+    "score": 100,
+    "findings": [
+      "case_id matches the scored request",
+      "allocations_json is an array",
+      "decision_metrics_json is an array",
+      "creative_recommendations_json is an array",
+      "comparisons_json is an array",
+      "evidence_refs_json is an array",
+      "allocations and unallocated budget reconcile",
+      "total allocation is within the request budget",
+      "allocation uses eligible scope scope_398",
+      "allocation is within scope spend limit for scope_398",
+      "8 distinct evidence source(s) cited"
+    ],
+    "failures": []
+  }
+}

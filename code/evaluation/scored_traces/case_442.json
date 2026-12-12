@@ -1,0 +1,322 @@
+{
+  "request": {
+    "case_id": "case_442",
+    "campaign_id": "campaign_03",
+    "question": "Build tomorrow’s Starbucks rollout to maximize expected first fulfilled app orders with $120 available. The signed media plan offers three fixed booking options. Seattle video: spend $60 on ad_13 in Seattle for 12 qualifying orders from 20 installs with 3 expected uninstalls. Boston text: spend $60 on ad_12 in Boston for 8 qualifying orders from 20 installs with 1 expected uninstall. Two-market bundle: spend $42 on Seattle ad_13 for 10 qualifying orders and $58 on Boston ad_12 for 7. The bundle projects 1 uninstall from 12 Seattle installs and 1 from 18 Boston installs. Buy each option at most once. The bundle overlaps both standalone buys. The booking options and projected counts are fixed and cannot be prorated. Use the SQLite scope and current ad caps. Apply the 10% secondary limit to the rollout using its combined projected uninstall and install counts. There is also a 12% uninstall cap in every funded market. State the planned counts and which option you would book. Count one first paid app order per new customer after an ad-attributed install, once a participating store fulfills it.",
+    "as_of": "2026-06-02",
+    "decision_deadline": "2026-06-04",
+    "budget_usd": "120",
+    "objective": "max_confirmed_outcomes",
+    "success_event": "first_fulfilled_attributed_app_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "seven_day_uninstall_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+  },
+  "decision_metadata": {
+    "campaign_id": "campaign_03",
+    "as_of": "2026-06-02",
+    "objective": "max_confirmed_outcomes",
+    "success_event": "first_fulfilled_attributed_app_order",
+    "budget_usd": "120",
+    "secondary_metric": "seven_day_uninstall_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_293"
+        },
+        "allocation_usd": "62.0"
+      },
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_294"
+        },
+        "allocation_usd": "58.0"
+      }
+    ],
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_293"
+        },
+        "spend_usd": "105.0",
+        "qualifying_outcomes": 23,
+        "primary": {
+          "name": "confirmed_outcomes",
+          "value": 23.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_293"
+        },
+        "spend_usd": "105.0",
+        "qualifying_outcomes": 30,
+        "primary": {
+          "name": "confirmed_outcomes",
+          "value": 30.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 12.07,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_294"
+        },
+        "spend_usd": "105.0",
+        "qualifying_outcomes": 18,
+        "primary": {
+          "name": "confirmed_outcomes",
+          "value": 18.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 8.33,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "comparisons": []
+  },
+  "evidence_references": [
+    {
+      "source_id": "case_442",
+      "detail": "max_confirmed_outcomes for first_fulfilled_attributed_app_order; budget 120 USD; cutoff 2026-06-02; seven_day_uninstall_rate limit <= 10%"
+    },
+    {
+      "source_id": "campaign_03",
+      "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+    },
+    {
+      "source_id": "delivery_759",
+      "detail": "ad_13 delivery in scope scope_293; 105 USD observed spend"
+    },
+    {
+      "source_id": "outcome-report_1517",
+      "detail": "23 confirmed qualifying outcomes"
+    },
+    {
+      "source_id": "secondary-report_828",
+      "detail": "4 of 50 settled seven_day_uninstall_rate observations"
+    },
+    {
+      "source_id": "delivery_761",
+      "detail": "ad_12 delivery in scope scope_293; 105 USD observed spend"
+    },
+    {
+      "source_id": "outcome-report_1521",
+      "detail": "30 confirmed qualifying outcomes"
+    },
+    {
+      "source_id": "secondary-report_830",
+      "detail": "7 of 58 settled seven_day_uninstall_rate observations"
+    },
+    {
+      "source_id": "delivery_760",
+      "detail": "ad_12 delivery in scope scope_294; 105 USD observed spend"
+    },
+    {
+      "source_id": "outcome-report_1519",
+      "detail": "18 confirmed qualifying outcomes"
+    },
+    {
+      "source_id": "secondary-report_829",
+      "detail": "4 of 48 settled seven_day_uninstall_rate observations"
+    }
+  ],
+  "plan": {
+    "case_id": "case_442",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_293"
+        },
+        "allocation_usd": "62.0"
+      },
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_294"
+        },
+        "allocation_usd": "58.0"
+      }
+    ],
+    "unallocated_budget_usd": "0.0",
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_293"
+        },
+        "spend_usd": "105.0",
+        "qualifying_outcomes": 23,
+        "primary": {
+          "name": "confirmed_outcomes",
+          "value": 23.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_293"
+        },
+        "spend_usd": "105.0",
+        "qualifying_outcomes": 30,
+        "primary": {
+          "name": "confirmed_outcomes",
+          "value": 30.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 12.07,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_294"
+        },
+        "spend_usd": "105.0",
+        "qualifying_outcomes": 18,
+        "primary": {
+          "name": "confirmed_outcomes",
+          "value": 18.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 8.33,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_442",
+        "detail": "max_confirmed_outcomes for first_fulfilled_attributed_app_order; budget 120 USD; cutoff 2026-06-02; seven_day_uninstall_rate limit <= 10%"
+      },
+      {
+        "source_id": "campaign_03",
+        "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+      },
+      {
+        "source_id": "delivery_759",
+        "detail": "ad_13 delivery in scope scope_293; 105 USD observed spend"
+      },
+      {
+        "source_id": "outcome-report_1517",
+        "detail": "23 confirmed qualifying outcomes"
+      },
+      {
+        "source_id": "secondary-report_828",
+        "detail": "4 of 50 settled seven_day_uninstall_rate observations"
+      },
+      {
+        "source_id": "delivery_761",
+        "detail": "ad_12 delivery in scope scope_293; 105 USD observed spend"
+      },
+      {
+        "source_id": "outcome-report_1521",
+        "detail": "30 confirmed qualifying outcomes"
+      },
+      {
+        "source_id": "secondary-report_830",
+        "detail": "7 of 58 settled seven_day_uninstall_rate observations"
+      },
+      {
+        "source_id": "delivery_760",
+        "detail": "ad_12 delivery in scope scope_294; 105 USD observed spend"
+      },
+      {
+        "source_id": "outcome-report_1519",
+        "detail": "18 confirmed qualifying outcomes"
+      },
+      {
+        "source_id": "secondary-report_829",
+        "detail": "4 of 48 settled seven_day_uninstall_rate observations"
+      }
+    ],
+    "rationale": "Allocate 120 USD across confirmed eligible placements. The plan optimizes max_confirmed_outcomes for first_fulfilled_attributed_app_order while requiring seven_day_uninstall_rate <= 10%."
+  },
+  "evaluator": {
+    "case_id": "case_442",
+    "verdict": "pass",
+    "score": 100,
+    "findings": [
+      "case_id matches the scored request",
+      "allocations_json is an array",
+      "decision_metrics_json is an array",
+      "creative_recommendations_json is an array",
+      "comparisons_json is an array",
+      "evidence_refs_json is an array",
+      "allocations and unallocated budget reconcile",
+      "total allocation is within the request budget",
+      "allocation uses eligible scope scope_293",
+      "allocation is within scope spend limit for scope_293",
+      "allocation uses eligible scope scope_294",
+      "allocation is within scope spend limit for scope_294",
+      "11 distinct evidence source(s) cited"
+    ],
+    "failures": []
+  }
+}

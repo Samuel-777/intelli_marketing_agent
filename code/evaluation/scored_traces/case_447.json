@@ -1,0 +1,236 @@
+{
+  "request": {
+    "case_id": "case_447",
+    "campaign_id": "campaign_01",
+    "question": "Where would the next spend be backed by the most efficient qualified delivery for verified eligible kit requests? Explain which breakdown matters. Count each eligible wall-anchoring kit request once, after fulfillment confirms it.",
+    "as_of": "2026-01-30",
+    "decision_deadline": "2026-02-02",
+    "budget_usd": "120",
+    "objective": "cost_per_outcome",
+    "success_event": "confirmed_eligible_kit_request",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "kit_eligibility_rejection_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "12"
+  },
+  "decision_metadata": {
+    "campaign_id": "campaign_01",
+    "as_of": "2026-01-30",
+    "objective": "cost_per_outcome",
+    "success_event": "confirmed_eligible_kit_request",
+    "budget_usd": "120",
+    "secondary_metric": "kit_eligibility_rejection_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "12",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_05",
+        "scope": {
+          "scope_id": "scope_930"
+        },
+        "allocation_usd": "120.0"
+      }
+    ],
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_01",
+        "scope": {
+          "scope_id": "scope_930"
+        },
+        "spend_usd": "259.88",
+        "qualifying_outcomes": 32,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.12,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "value": 9.88,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 12.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_05",
+        "scope": {
+          "scope_id": "scope_930"
+        },
+        "spend_usd": "259.88",
+        "qualifying_outcomes": 84,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.09,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "value": 10.47,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 12.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "comparisons": []
+  },
+  "evidence_references": [
+    {
+      "source_id": "case_447",
+      "detail": "cost_per_outcome for confirmed_eligible_kit_request; budget 120 USD; cutoff 2026-01-30; kit_eligibility_rejection_rate limit <= 12%"
+    },
+    {
+      "source_id": "campaign_01",
+      "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+    },
+    {
+      "source_id": "delivery_1735",
+      "detail": "ad_01 delivery in scope scope_930; 259.88 USD observed spend"
+    },
+    {
+      "source_id": "outcome-report_3648",
+      "detail": "32 confirmed qualifying outcomes"
+    },
+    {
+      "source_id": "secondary-report_1804",
+      "detail": "51 of 516 settled kit_eligibility_rejection_rate observations"
+    },
+    {
+      "source_id": "delivery_1736",
+      "detail": "ad_05 delivery in scope scope_930; 259.88 USD observed spend"
+    },
+    {
+      "source_id": "outcome-report_3650",
+      "detail": "84 confirmed qualifying outcomes"
+    },
+    {
+      "source_id": "secondary-report_1805",
+      "detail": "27 of 258 settled kit_eligibility_rejection_rate observations"
+    }
+  ],
+  "plan": {
+    "case_id": "case_447",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_05",
+        "scope": {
+          "scope_id": "scope_930"
+        },
+        "allocation_usd": "120.0"
+      }
+    ],
+    "unallocated_budget_usd": "0.0",
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_01",
+        "scope": {
+          "scope_id": "scope_930"
+        },
+        "spend_usd": "259.88",
+        "qualifying_outcomes": 32,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.12,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "value": 9.88,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 12.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_05",
+        "scope": {
+          "scope_id": "scope_930"
+        },
+        "spend_usd": "259.88",
+        "qualifying_outcomes": 84,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.09,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "value": 10.47,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 12.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_447",
+        "detail": "cost_per_outcome for confirmed_eligible_kit_request; budget 120 USD; cutoff 2026-01-30; kit_eligibility_rejection_rate limit <= 12%"
+      },
+      {
+        "source_id": "campaign_01",
+        "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+      },
+      {
+        "source_id": "delivery_1735",
+        "detail": "ad_01 delivery in scope scope_930; 259.88 USD observed spend"
+      },
+      {
+        "source_id": "outcome-report_3648",
+        "detail": "32 confirmed qualifying outcomes"
+      },
+      {
+        "source_id": "secondary-report_1804",
+        "detail": "51 of 516 settled kit_eligibility_rejection_rate observations"
+      },
+      {
+        "source_id": "delivery_1736",
+        "detail": "ad_05 delivery in scope scope_930; 259.88 USD observed spend"
+      },
+      {
+        "source_id": "outcome-report_3650",
+        "detail": "84 confirmed qualifying outcomes"
+      },
+      {
+        "source_id": "secondary-report_1805",
+        "detail": "27 of 258 settled kit_eligibility_rejection_rate observations"
+      }
+    ],
+    "rationale": "Allocate 120 USD across confirmed eligible placements. The plan optimizes cost_per_outcome for confirmed_eligible_kit_request while requiring kit_eligibility_rejection_rate <= 12%."
+  },
+  "evaluator": {
+    "case_id": "case_447",
+    "verdict": "pass",
+    "score": 100,
+    "findings": [
+      "case_id matches the scored request",
+      "allocations_json is an array",
+      "decision_metrics_json is an array",
+      "creative_recommendations_json is an array",
+      "comparisons_json is an array",
+      "evidence_refs_json is an array",
+      "allocations and unallocated budget reconcile",
+      "total allocation is within the request budget",
+      "allocation uses eligible scope scope_930",
+      "allocation is within scope spend limit for scope_930",
+      "8 distinct evidence source(s) cited"
+    ],
+    "failures": []
+  }
+}

@@ -1,0 +1,340 @@
+{
+  "request": {
+    "case_id": "case_107",
+    "campaign_id": "campaign_09",
+    "question": "Samsung has a strong Fold8 challenger result. Decide which version earns the next California booking and which part of the gain can be carried forward. Use the experiment delivery and household eligibility audit to specify any rerun. Count the first paid and fulfilled switcher order still kept after the return window, once per eligible household.",
+    "as_of": "2026-03-27",
+    "decision_deadline": "2026-03-30",
+    "budget_usd": "160",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_fold8_switcher_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "eligible_fold8_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+  },
+  "decision_metadata": {
+    "campaign_id": "campaign_09",
+    "as_of": "2026-03-27",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_fold8_switcher_order",
+    "budget_usd": "160",
+    "secondary_metric": "eligible_fold8_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_156",
+        "scope": {
+          "scope_id": "scope_160"
+        },
+        "allocation_usd": "160.0"
+      }
+    ],
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_160"
+        },
+        "spend_usd": "582.48",
+        "qualifying_outcomes": 80,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.28,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 8.7,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_156",
+        "scope": {
+          "scope_id": "scope_160"
+        },
+        "spend_usd": "349.44",
+        "qualifying_outcomes": 40,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.74,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_156",
+        "scope": {
+          "scope_id": "scope_160"
+        },
+        "spend_usd": "233.04",
+        "qualifying_outcomes": 128,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 1.82,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 9.52,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_107",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "The caption adds “See what happens to your group chats when you switch to the Fold8.” before the original first sentence.",
+          "The incumbent retains the original first sentence."
+        ],
+        "held_fixed": [
+          "Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window."
+        ],
+        "finding": "Completed comparison ab-test_107 is available by 2026-03-27; inspect arm outcomes before changing the rollout."
+      }
+    ]
+  },
+  "evidence_references": [
+    {
+      "source_id": "case_107",
+      "detail": "cost_per_outcome for retained_eligible_fold8_switcher_order; budget 160 USD; cutoff 2026-03-27; eligible_fold8_return_rate limit <= 10%"
+    },
+    {
+      "source_id": "campaign_09",
+      "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+    },
+    {
+      "source_id": "delivery_573",
+      "detail": "ad_41 delivery in scope scope_160; 582.48 USD observed spend"
+    },
+    {
+      "source_id": "outcome-report_1202",
+      "detail": "80 confirmed qualifying outcomes"
+    },
+    {
+      "source_id": "secondary-report_664",
+      "detail": "48 of 552 settled eligible_fold8_return_rate observations"
+    },
+    {
+      "source_id": "delivery_574",
+      "detail": "ad_156 delivery in scope scope_160; 349.44 USD observed spend"
+    },
+    {
+      "source_id": "outcome-report_1204",
+      "detail": "40 confirmed qualifying outcomes"
+    },
+    {
+      "source_id": "secondary-report_665",
+      "detail": "48 of 600 settled eligible_fold8_return_rate observations"
+    },
+    {
+      "source_id": "delivery_575",
+      "detail": "ad_156 delivery in scope scope_160; 233.04 USD observed spend"
+    },
+    {
+      "source_id": "outcome-report_1206",
+      "detail": "128 confirmed qualifying outcomes"
+    },
+    {
+      "source_id": "secondary-report_666",
+      "detail": "32 of 336 settled eligible_fold8_return_rate observations"
+    }
+  ],
+  "plan": {
+    "case_id": "case_107",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_156",
+        "scope": {
+          "scope_id": "scope_160"
+        },
+        "allocation_usd": "160.0"
+      }
+    ],
+    "unallocated_budget_usd": "0.0",
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_160"
+        },
+        "spend_usd": "582.48",
+        "qualifying_outcomes": 80,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.28,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 8.7,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_156",
+        "scope": {
+          "scope_id": "scope_160"
+        },
+        "spend_usd": "349.44",
+        "qualifying_outcomes": 40,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.74,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_156",
+        "scope": {
+          "scope_id": "scope_160"
+        },
+        "spend_usd": "233.04",
+        "qualifying_outcomes": 128,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 1.82,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 9.52,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_107",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "The caption adds “See what happens to your group chats when you switch to the Fold8.” before the original first sentence.",
+          "The incumbent retains the original first sentence."
+        ],
+        "held_fixed": [
+          "Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window."
+        ],
+        "finding": "Completed comparison ab-test_107 is available by 2026-03-27; inspect arm outcomes before changing the rollout."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_107",
+        "detail": "cost_per_outcome for retained_eligible_fold8_switcher_order; budget 160 USD; cutoff 2026-03-27; eligible_fold8_return_rate limit <= 10%"
+      },
+      {
+        "source_id": "campaign_09",
+        "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+      },
+      {
+        "source_id": "delivery_573",
+        "detail": "ad_41 delivery in scope scope_160; 582.48 USD observed spend"
+      },
+      {
+        "source_id": "outcome-report_1202",
+        "detail": "80 confirmed qualifying outcomes"
+      },
+      {
+        "source_id": "secondary-report_664",
+        "detail": "48 of 552 settled eligible_fold8_return_rate observations"
+      },
+      {
+        "source_id": "delivery_574",
+        "detail": "ad_156 delivery in scope scope_160; 349.44 USD observed spend"
+      },
+      {
+        "source_id": "outcome-report_1204",
+        "detail": "40 confirmed qualifying outcomes"
+      },
+      {
+        "source_id": "secondary-report_665",
+        "detail": "48 of 600 settled eligible_fold8_return_rate observations"
+      },
+      {
+        "source_id": "delivery_575",
+        "detail": "ad_156 delivery in scope scope_160; 233.04 USD observed spend"
+      },
+      {
+        "source_id": "outcome-report_1206",
+        "detail": "128 confirmed qualifying outcomes"
+      },
+      {
+        "source_id": "secondary-report_666",
+        "detail": "32 of 336 settled eligible_fold8_return_rate observations"
+      }
+    ],
+    "rationale": "Allocate 160 USD across confirmed eligible placements. The plan optimizes cost_per_outcome for retained_eligible_fold8_switcher_order while requiring eligible_fold8_return_rate <= 10%."
+  },
+  "evaluator": {
+    "case_id": "case_107",
+    "verdict": "pass",
+    "score": 100,
+    "findings": [
+      "case_id matches the scored request",
+      "allocations_json is an array",
+      "decision_metrics_json is an array",
+      "creative_recommendations_json is an array",
+      "comparisons_json is an array",
+      "evidence_refs_json is an array",
+      "allocations and unallocated budget reconcile",
+      "total allocation is within the request budget",
+      "allocation uses eligible scope scope_160",
+      "allocation is within scope spend limit for scope_160",
+      "11 distinct evidence source(s) cited"
+    ],
+    "failures": []
+  }
+}

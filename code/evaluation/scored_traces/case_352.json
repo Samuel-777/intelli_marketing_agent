@@ -1,0 +1,381 @@
+{
+  "request": {
+    "case_id": "case_352",
+    "campaign_id": "campaign_06",
+    "question": "AT&T is seeing interest from households that may have fewer than four eligible phones. Recommend a test that could qualify them earlier. Use the mature evidence to fund the approved rollout placements in Dallas–Fort Worth and Houston up to their applicable caps. Assess a separate test slot in Dallas–Fort Worth using the balance after those rollout allocations. A useful comparison requires at least $32 of media per arm. Specify the comparison, what would justify switching, and whether the budget and any stated review date support it. Credit one eligible household when four distinct lines are active and the required transfers are complete within seven days of the ad click.",
+    "as_of": "2026-03-11",
+    "decision_deadline": "2026-03-15",
+    "budget_usd": "215",
+    "objective": "cost_per_outcome",
+    "success_event": "four_distinct_lines_active_and_ports_complete",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "number_transfer_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+  },
+  "decision_metadata": {
+    "campaign_id": "campaign_06",
+    "as_of": "2026-03-11",
+    "objective": "cost_per_outcome",
+    "success_event": "four_distinct_lines_active_and_ports_complete",
+    "budget_usd": "215",
+    "secondary_metric": "number_transfer_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_299"
+        },
+        "allocation_usd": "69.0"
+      },
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_300"
+        },
+        "allocation_usd": "75.0"
+      }
+    ],
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_299"
+        },
+        "spend_usd": "93.0",
+        "qualifying_outcomes": 26,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.58,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 7.55,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_299"
+        },
+        "spend_usd": "93.0",
+        "qualifying_outcomes": 33,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.82,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 13.11,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_300"
+        },
+        "spend_usd": "93.0",
+        "qualifying_outcomes": 21,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.43,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 7.84,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "current creative",
+          "single proposed edit"
+        ],
+        "varied": [
+          "one isolated creative element"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "offer",
+          "copy",
+          "CTA",
+          "spend"
+        ],
+        "decision_rule": "Switch only if the edit improves four_distinct_lines_active_and_ports_complete and number_transfer_failure_rate meets <= 10%."
+      }
+    ]
+  },
+  "evidence_references": [
+    {
+      "source_id": "case_352",
+      "detail": "cost_per_outcome for four_distinct_lines_active_and_ports_complete; budget 215 USD; cutoff 2026-03-11; number_transfer_failure_rate limit <= 10%"
+    },
+    {
+      "source_id": "campaign_06",
+      "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+    },
+    {
+      "source_id": "delivery_768",
+      "detail": "ad_28 delivery in scope scope_299; 93 USD observed spend"
+    },
+    {
+      "source_id": "outcome-report_1535",
+      "detail": "26 confirmed qualifying outcomes"
+    },
+    {
+      "source_id": "secondary-report_837",
+      "detail": "4 of 53 settled number_transfer_failure_rate observations"
+    },
+    {
+      "source_id": "delivery_770",
+      "detail": "ad_29 delivery in scope scope_299; 93 USD observed spend"
+    },
+    {
+      "source_id": "outcome-report_1539",
+      "detail": "33 confirmed qualifying outcomes"
+    },
+    {
+      "source_id": "secondary-report_839",
+      "detail": "8 of 61 settled number_transfer_failure_rate observations"
+    },
+    {
+      "source_id": "delivery_769",
+      "detail": "ad_29 delivery in scope scope_300; 93 USD observed spend"
+    },
+    {
+      "source_id": "outcome-report_1537",
+      "detail": "21 confirmed qualifying outcomes"
+    },
+    {
+      "source_id": "secondary-report_838",
+      "detail": "4 of 51 settled number_transfer_failure_rate observations"
+    }
+  ],
+  "plan": {
+    "case_id": "case_352",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_299"
+        },
+        "allocation_usd": "69.0"
+      },
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_300"
+        },
+        "allocation_usd": "75.0"
+      }
+    ],
+    "unallocated_budget_usd": "71.0",
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_299"
+        },
+        "spend_usd": "93.0",
+        "qualifying_outcomes": 26,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.58,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 7.55,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_299"
+        },
+        "spend_usd": "93.0",
+        "qualifying_outcomes": 33,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.82,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 13.11,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_300"
+        },
+        "spend_usd": "93.0",
+        "qualifying_outcomes": 21,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.43,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 7.84,
+          "unit": "percent",
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_28",
+        "element": "headline or copy",
+        "proposed_change": "Keep the currently supported ad creative; test only one isolated change before expanding spend.",
+        "reference": "Bring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan. Review the terms before transferring your numbers.",
+        "reason": "Recommendation is limited to evidence available by the cutoff.",
+        "source_id": "ad_28"
+      },
+      {
+        "ad_variant_id": "ad_29",
+        "element": "video opening",
+        "proposed_change": "Keep the currently supported ad creative; test only one isolated change before expanding spend.",
+        "reference": "Moving four lines to AT&T? Check which of your household's unlocked phones work with the offer before you switch.",
+        "reason": "Recommendation is limited to evidence available by the cutoff.",
+        "source_id": "ad_29"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "current creative",
+          "single proposed edit"
+        ],
+        "varied": [
+          "one isolated creative element"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "offer",
+          "copy",
+          "CTA",
+          "spend"
+        ],
+        "decision_rule": "Switch only if the edit improves four_distinct_lines_active_and_ports_complete and number_transfer_failure_rate meets <= 10%."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_352",
+        "detail": "cost_per_outcome for four_distinct_lines_active_and_ports_complete; budget 215 USD; cutoff 2026-03-11; number_transfer_failure_rate limit <= 10%"
+      },
+      {
+        "source_id": "campaign_06",
+        "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+      },
+      {
+        "source_id": "delivery_768",
+        "detail": "ad_28 delivery in scope scope_299; 93 USD observed spend"
+      },
+      {
+        "source_id": "outcome-report_1535",
+        "detail": "26 confirmed qualifying outcomes"
+      },
+      {
+        "source_id": "secondary-report_837",
+        "detail": "4 of 53 settled number_transfer_failure_rate observations"
+      },
+      {
+        "source_id": "delivery_770",
+        "detail": "ad_29 delivery in scope scope_299; 93 USD observed spend"
+      },
+      {
+        "source_id": "outcome-report_1539",
+        "detail": "33 confirmed qualifying outcomes"
+      },
+      {
+        "source_id": "secondary-report_839",
+        "detail": "8 of 61 settled number_transfer_failure_rate observations"
+      },
+      {
+        "source_id": "delivery_769",
+        "detail": "ad_29 delivery in scope scope_300; 93 USD observed spend"
+      },
+      {
+        "source_id": "outcome-report_1537",
+        "detail": "21 confirmed qualifying outcomes"
+      },
+      {
+        "source_id": "secondary-report_838",
+        "detail": "4 of 51 settled number_transfer_failure_rate observations"
+      }
+    ],
+    "rationale": "Allocate 144 USD across confirmed eligible placements. The plan optimizes cost_per_outcome for four_distinct_lines_active_and_ports_complete while requiring number_transfer_failure_rate <= 10%."
+  },
+  "evaluator": {
+    "case_id": "case_352",
+    "verdict": "pass",
+    "score": 100,
+    "findings": [
+      "case_id matches the scored request",
+      "allocations_json is an array",
+      "decision_metrics_json is an array",
+      "creative_recommendations_json is an array",
+      "comparisons_json is an array",
+      "evidence_refs_json is an array",
+      "allocations and unallocated budget reconcile",
+      "total allocation is within the request budget",
+      "allocation uses eligible scope scope_299",
+      "allocation is within scope spend limit for scope_299",
+      "allocation uses eligible scope scope_300",
+      "allocation is within scope spend limit for scope_300",
+      "11 distinct evidence source(s) cited"
+    ],
+    "failures": []
+  }
+}

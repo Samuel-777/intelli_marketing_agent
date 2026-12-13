@@ -131,3 +131,31 @@ Repo Root: C:\Users\Sanand Samuel\Documents\Knowledge_Cave\AIML\Agents\hackerran
 Branch: main
 Worktree: main
 Parent Agent: main
+
+## [2026-12-13T16:09:15+05:30] Hardening SQLite evidence retrieval
+
+User Prompt:
+"I want you to review and improve code/tools.py for my HackerRank Orchestrate December 2026 campaign-planning challenge." Additional requirements summarized: verify schemas and callers; fix connection closure, cache key/mutation, cutoff, numeric/status, ad-limit, comparison, video, brief, and input validation behavior; add isolated tests; run the full project and refresh the package.
+
+Agent Response Summary:
+Reworked DataTools around read-only, reliably closed SQLite connections; validated IDs, ISO dates, counts and caps; made cached public results defensive; and aligned report selection with the database’s revision and cutoff fields. Added focused SQLite tests and completed the full scored run and package verification.
+
+Actions:
+- Inspected challenge/submission/logging instructions, agent and evaluator call sites, models, metric and comparison consumers, existing tests, and all relevant database schemas and stored date values.
+- Confirmed database reporting dates are ISO `YYYY-MM-DD`; outcome and secondary report `reported_on` fields are non-null, while `settles_on` is nullable; AB assignment `reported_on` is non-null in the released schema; 45 case-scope rows are peer rows with NULL `case_id`.
+- Implemented read-only connections with guaranteed close/transaction handling, explicit missing-file errors, strict ID/date/numeric validation, and defensive cached return values.
+- Canonicalized iterable comparison IDs, added safe query batching and duplicate-assignment checks, and consistently excluded assignments with NULL or post-cutoff reporting dates.
+- Selected the latest applicable ad-limit record and kept its Decimal cap aligned with its source evidence; selected the latest cutoff-valid video-segment revision; indexed campaign briefs by their embedded campaign IDs.
+- Added `code/tests/test_tools.py` for connection closure, failures, list/tuple caching, mutation isolation, cutoffs, statuses, decimal rates, historical limits, comparison batching, NULL report dates, segment revisions, briefs, and validation.
+- Ran `.venv\Scripts\python.exe -m pytest code\tests -q`: 31 passed.
+- Ran `.venv\Scripts\python.exe code\main.py`: processed 500 requests; 500 evaluator passes and 0 failures.
+- Independently verified exact output header and case coverage, JSON arrays, budget reconciliation, and 500 trace files.
+- Rebuilt and checked code.zip; CRC and extraction passed, 500 trace files were present, and no dataset, `.env`, virtual environment, cache, or nested archive was included.
+
+Context:
+tool=Copilot SDK in VS Code
+model identifier unavailable in runtime metadata
+Repo Root: C:\Users\Sanand Samuel\Documents\Knowledge_Cave\AIML\Agents\hackerrank-orchestrate-december26
+Branch: main
+Worktree: main
+Parent Agent: main

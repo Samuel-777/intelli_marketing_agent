@@ -29,14 +29,14 @@
         "scope": {
           "scope_id": "scope_1015"
         },
-        "allocation_usd": "72.0"
+        "allocation_usd": "72.00"
       },
       {
         "ad_variant_id": "ad_29",
         "scope": {
           "scope_id": "scope_1016"
         },
-        "allocation_usd": "35.0"
+        "allocation_usd": "35.00"
       }
     ],
     "decision_metrics": [
@@ -47,20 +47,25 @@
         },
         "spend_usd": "369.32",
         "qualifying_outcomes": 88,
+        "delivery_ids": [
+          "delivery_1861"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 4.2,
+          "value": "4.20",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "number_transfer_failure_rate",
-          "value": 8.06,
+          "value": "8.06",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 10.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "10",
+          "meets_limit": true,
+          "numerator": 20,
+          "denominator": 248
         }
       },
       {
@@ -70,20 +75,25 @@
         },
         "spend_usd": "369.32",
         "qualifying_outcomes": 64,
+        "delivery_ids": [
+          "delivery_1862"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 5.77,
+          "value": "5.77",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "number_transfer_failure_rate",
-          "value": 8.51,
+          "value": "8.51",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 10.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "10",
+          "meets_limit": true,
+          "numerator": 12,
+          "denominator": 141
         }
       },
       {
@@ -93,90 +103,86 @@
         },
         "spend_usd": "392.44",
         "qualifying_outcomes": 52,
+        "delivery_ids": [
+          "delivery_1863"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 7.55,
+          "value": "7.55",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "number_transfer_failure_rate",
-          "value": 5.88,
+          "value": "5.88",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 10.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "10",
+          "meets_limit": true,
+          "numerator": 9,
+          "denominator": 153
         }
       }
     ],
-    "comparisons": [
-      {
-        "status": "proposed",
-        "comparison_id": null,
-        "arms": [
-          "current creative",
-          "single proposed edit"
-        ],
-        "varied": [
-          "one isolated creative element"
-        ],
-        "held_fixed": [
-          "audience",
-          "placement",
-          "offer",
-          "copy",
-          "CTA",
-          "spend"
-        ],
-        "decision_rule": "Switch only if the edit improves four_distinct_lines_active_and_ports_complete and number_transfer_failure_rate meets <= 10%."
-      }
-    ]
+    "comparisons": []
   },
   "evidence_references": [
     {
-      "source_id": "case_556",
-      "detail": "cost_per_outcome for four_distinct_lines_active_and_ports_complete; budget 145 USD; cutoff 2026-03-12; number_transfer_failure_rate limit <= 10%"
+      "source_id": "ad-limit_426",
+      "detail": "Effective ad/scope cap for ad_28 in scope_1015: 72.0 USD; Placement approval for this variant and segment."
     },
     {
-      "source_id": "campaign_06",
-      "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+      "source_id": "ad-limit_427",
+      "detail": "Effective ad/scope cap for ad_29 in scope_1015: 72.0 USD; Placement approval for this variant and segment."
+    },
+    {
+      "source_id": "ad_28",
+      "detail": "Creative catalog record for ad_28: ad copy and CTA; asset=media/att/bring-your-phone-still-1448495016928983.jpg."
+    },
+    {
+      "source_id": "ad_29",
+      "detail": "Creative catalog record for ad_29: ad copy and CTA; asset=media/att/bring-your-phone-video-1001434886017838.mp4."
+    },
+    {
+      "source_id": "case_556",
+      "detail": "Request objective=cost_per_outcome; budget=145; cutoff=2026-03-12; secondary constraint=number_transfer_failure_rate <= 10."
     },
     {
       "source_id": "delivery_1861",
-      "detail": "ad_28 delivery in scope scope_1015; 369.32 USD observed spend"
-    },
-    {
-      "source_id": "outcome-report_3912",
-      "detail": "88 confirmed qualifying outcomes"
-    },
-    {
-      "source_id": "secondary-report_1930",
-      "detail": "20 of 248 settled number_transfer_failure_rate observations"
+      "detail": "ad_28 delivered in scope_1015 on 2025-05-18; spend=369.32 USD, clicks=1318, impressions=40986."
     },
     {
       "source_id": "delivery_1862",
-      "detail": "ad_29 delivery in scope scope_1015; 369.32 USD observed spend"
-    },
-    {
-      "source_id": "outcome-report_3914",
-      "detail": "64 confirmed qualifying outcomes"
-    },
-    {
-      "source_id": "secondary-report_1931",
-      "detail": "12 of 141 settled number_transfer_failure_rate observations"
+      "detail": "ad_29 delivered in scope_1015 on 2025-05-18; spend=369.32 USD, clicks=612, impressions=19402."
     },
     {
       "source_id": "delivery_1863",
-      "detail": "ad_29 delivery in scope scope_1016; 392.44 USD observed spend"
+      "detail": "ad_29 delivered in scope_1016 on 2025-05-18; spend=392.44 USD, clicks=822, impressions=20914."
+    },
+    {
+      "source_id": "outcome-report_3912",
+      "detail": "Latest outcome record for ad_28 in scope_1015 as of 2026-03-12; aggregate qualifying outcomes=88, status=confirmed."
+    },
+    {
+      "source_id": "outcome-report_3914",
+      "detail": "Latest outcome record for ad_29 in scope_1015 as of 2026-03-12; aggregate qualifying outcomes=64, status=confirmed."
     },
     {
       "source_id": "outcome-report_3916",
-      "detail": "52 confirmed qualifying outcomes"
+      "detail": "Latest outcome record for ad_29 in scope_1016 as of 2026-03-12; aggregate qualifying outcomes=52, status=confirmed."
+    },
+    {
+      "source_id": "secondary-report_1930",
+      "detail": "Latest number_transfer_failure_rate record for ad_28 in scope_1015; counts=20/248, status=confirmed."
+    },
+    {
+      "source_id": "secondary-report_1931",
+      "detail": "Latest number_transfer_failure_rate record for ad_29 in scope_1015; counts=12/141, status=confirmed."
     },
     {
       "source_id": "secondary-report_1932",
-      "detail": "9 of 153 settled number_transfer_failure_rate observations"
+      "detail": "Latest number_transfer_failure_rate record for ad_29 in scope_1016; counts=9/153, status=confirmed."
     }
   ],
   "plan": {
@@ -187,17 +193,17 @@
         "scope": {
           "scope_id": "scope_1015"
         },
-        "allocation_usd": "72.0"
+        "allocation_usd": "72.00"
       },
       {
         "ad_variant_id": "ad_29",
         "scope": {
           "scope_id": "scope_1016"
         },
-        "allocation_usd": "35.0"
+        "allocation_usd": "35.00"
       }
     ],
-    "unallocated_budget_usd": "38.0",
+    "unallocated_budget_usd": "38.00",
     "decision_metrics_json": [
       {
         "ad_variant_id": "ad_28",
@@ -206,20 +212,25 @@
         },
         "spend_usd": "369.32",
         "qualifying_outcomes": 88,
+        "delivery_ids": [
+          "delivery_1861"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 4.2,
+          "value": "4.20",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "number_transfer_failure_rate",
-          "value": 8.06,
+          "value": "8.06",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 10.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "10",
+          "meets_limit": true,
+          "numerator": 20,
+          "denominator": 248
         }
       },
       {
@@ -229,20 +240,25 @@
         },
         "spend_usd": "369.32",
         "qualifying_outcomes": 64,
+        "delivery_ids": [
+          "delivery_1862"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 5.77,
+          "value": "5.77",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "number_transfer_failure_rate",
-          "value": 8.51,
+          "value": "8.51",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 10.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "10",
+          "meets_limit": true,
+          "numerator": 12,
+          "denominator": 141
         }
       },
       {
@@ -252,110 +268,125 @@
         },
         "spend_usd": "392.44",
         "qualifying_outcomes": 52,
+        "delivery_ids": [
+          "delivery_1863"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 7.55,
+          "value": "7.55",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "number_transfer_failure_rate",
-          "value": 5.88,
+          "value": "5.88",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 10.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "10",
+          "meets_limit": true,
+          "numerator": 9,
+          "denominator": 153
         }
       }
     ],
-    "creative_recommendations_json": [
-      {
-        "ad_variant_id": "ad_28",
-        "element": "headline or copy",
-        "proposed_change": "Keep the currently supported ad creative; test only one isolated change before expanding spend.",
-        "reference": "Bring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan. Review the terms before transferring your numbers.",
-        "reason": "Recommendation is limited to evidence available by the cutoff.",
-        "source_id": "ad_28"
-      },
-      {
-        "ad_variant_id": "ad_29",
-        "element": "video opening",
-        "proposed_change": "Keep the currently supported ad creative; test only one isolated change before expanding spend.",
-        "reference": "Moving four lines to AT&T? Check which of your household's unlocked phones work with the offer before you switch.",
-        "reason": "Recommendation is limited to evidence available by the cutoff.",
-        "source_id": "ad_29"
-      }
-    ],
-    "comparisons_json": [
-      {
-        "status": "proposed",
-        "comparison_id": null,
-        "arms": [
-          "current creative",
-          "single proposed edit"
-        ],
-        "varied": [
-          "one isolated creative element"
-        ],
-        "held_fixed": [
-          "audience",
-          "placement",
-          "offer",
-          "copy",
-          "CTA",
-          "spend"
-        ],
-        "decision_rule": "Switch only if the edit improves four_distinct_lines_active_and_ports_complete and number_transfer_failure_rate meets <= 10%."
-      }
-    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
     "evidence_refs_json": [
       {
-        "source_id": "case_556",
-        "detail": "cost_per_outcome for four_distinct_lines_active_and_ports_complete; budget 145 USD; cutoff 2026-03-12; number_transfer_failure_rate limit <= 10%"
+        "source_id": "ad-limit_426",
+        "detail": "Effective ad/scope cap for ad_28 in scope_1015: 72.0 USD; Placement approval for this variant and segment."
       },
       {
-        "source_id": "campaign_06",
-        "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+        "source_id": "ad-limit_427",
+        "detail": "Effective ad/scope cap for ad_29 in scope_1015: 72.0 USD; Placement approval for this variant and segment."
+      },
+      {
+        "source_id": "ad_28",
+        "detail": "Creative catalog record for ad_28: ad copy and CTA; asset=media/att/bring-your-phone-still-1448495016928983.jpg."
+      },
+      {
+        "source_id": "ad_29",
+        "detail": "Creative catalog record for ad_29: ad copy and CTA; asset=media/att/bring-your-phone-video-1001434886017838.mp4."
+      },
+      {
+        "source_id": "case_556",
+        "detail": "Request objective=cost_per_outcome; budget=145; cutoff=2026-03-12; secondary constraint=number_transfer_failure_rate <= 10."
       },
       {
         "source_id": "delivery_1861",
-        "detail": "ad_28 delivery in scope scope_1015; 369.32 USD observed spend"
-      },
-      {
-        "source_id": "outcome-report_3912",
-        "detail": "88 confirmed qualifying outcomes"
-      },
-      {
-        "source_id": "secondary-report_1930",
-        "detail": "20 of 248 settled number_transfer_failure_rate observations"
+        "detail": "ad_28 delivered in scope_1015 on 2025-05-18; spend=369.32 USD, clicks=1318, impressions=40986."
       },
       {
         "source_id": "delivery_1862",
-        "detail": "ad_29 delivery in scope scope_1015; 369.32 USD observed spend"
-      },
-      {
-        "source_id": "outcome-report_3914",
-        "detail": "64 confirmed qualifying outcomes"
-      },
-      {
-        "source_id": "secondary-report_1931",
-        "detail": "12 of 141 settled number_transfer_failure_rate observations"
+        "detail": "ad_29 delivered in scope_1015 on 2025-05-18; spend=369.32 USD, clicks=612, impressions=19402."
       },
       {
         "source_id": "delivery_1863",
-        "detail": "ad_29 delivery in scope scope_1016; 392.44 USD observed spend"
+        "detail": "ad_29 delivered in scope_1016 on 2025-05-18; spend=392.44 USD, clicks=822, impressions=20914."
+      },
+      {
+        "source_id": "outcome-report_3912",
+        "detail": "Latest outcome record for ad_28 in scope_1015 as of 2026-03-12; aggregate qualifying outcomes=88, status=confirmed."
+      },
+      {
+        "source_id": "outcome-report_3914",
+        "detail": "Latest outcome record for ad_29 in scope_1015 as of 2026-03-12; aggregate qualifying outcomes=64, status=confirmed."
       },
       {
         "source_id": "outcome-report_3916",
-        "detail": "52 confirmed qualifying outcomes"
+        "detail": "Latest outcome record for ad_29 in scope_1016 as of 2026-03-12; aggregate qualifying outcomes=52, status=confirmed."
+      },
+      {
+        "source_id": "secondary-report_1930",
+        "detail": "Latest number_transfer_failure_rate record for ad_28 in scope_1015; counts=20/248, status=confirmed."
+      },
+      {
+        "source_id": "secondary-report_1931",
+        "detail": "Latest number_transfer_failure_rate record for ad_29 in scope_1015; counts=12/141, status=confirmed."
       },
       {
         "source_id": "secondary-report_1932",
-        "detail": "9 of 153 settled number_transfer_failure_rate observations"
+        "detail": "Latest number_transfer_failure_rate record for ad_29 in scope_1016; counts=9/153, status=confirmed."
       }
     ],
-    "rationale": "Allocate 107 USD across confirmed eligible placements. The plan optimizes cost_per_outcome for four_distinct_lines_active_and_ports_complete while requiring number_transfer_failure_rate <= 10%."
+    "rationale": "Funded ad_28 in scope_1015 for $72.00, ad_29 in scope_1016 for $35.00. Candidate review: selected: confirmed outcome, passing secondary constraint, and supported primary metric; no remaining budget under the applicable scope/ad caps. The plan optimizes cost_per_outcome for four_distinct_lines_active_and_ports_complete, applies the number_transfer_failure_rate <= 10% constraint, allocates $107.00, and leaves $38.00 unallocated.",
+    "_trace": {
+      "interpretation": {
+        "minimum_confirmed_outcomes": null,
+        "requires_full_block": false,
+        "max_placements": null,
+        "project_block_outcomes": false,
+        "unit_value_by_ad": {},
+        "interpretation_evidence": {}
+      },
+      "candidate_reasons": {
+        "ad_28@scope_1015": "selected: confirmed outcome, passing secondary constraint, and supported primary metric",
+        "ad_29@scope_1015": "no remaining budget under the applicable scope/ad caps",
+        "ad_29@scope_1016": "selected: confirmed outcome, passing secondary constraint, and supported primary metric"
+      },
+      "candidate_delivery_ids": {
+        "ad_28@scope_1015": [
+          "delivery_1861"
+        ],
+        "ad_29@scope_1015": [
+          "delivery_1862"
+        ],
+        "ad_29@scope_1016": [
+          "delivery_1863"
+        ]
+      },
+      "media_analysis": {},
+      "llm_usage": {
+        "provider": null,
+        "model": null,
+        "model_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": null,
+        "status": "disabled by configuration"
+      }
+    }
   },
   "evaluator": {
     "case_id": "case_556",
@@ -374,7 +405,7 @@
       "allocation is within scope spend limit for scope_1015",
       "allocation uses eligible scope scope_1016",
       "allocation is within scope spend limit for scope_1016",
-      "11 distinct evidence source(s) cited"
+      "14 distinct evidence source(s) cited"
     ],
     "failures": []
   }

@@ -29,7 +29,7 @@
         "scope": {
           "scope_id": "scope_517"
         },
-        "allocation_usd": "72.0"
+        "allocation_usd": "72.00"
       }
     ],
     "decision_metrics": [
@@ -38,22 +38,27 @@
         "scope": {
           "scope_id": "scope_517"
         },
-        "spend_usd": "518.6",
-        "qualifying_outcomes": 0,
+        "spend_usd": "518.60",
+        "qualifying_outcomes": null,
+        "delivery_ids": [
+          "delivery_1101"
+        ],
         "primary": {
           "name": "cost_per_outcome",
           "value": null,
           "unit": "USD",
-          "status": "confirmed"
+          "status": "pending"
         },
         "secondary": {
           "name": "number_transfer_failure_rate",
-          "value": 7.87,
+          "value": "7.87",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 10.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "10",
+          "meets_limit": true,
+          "numerator": 50,
+          "denominator": 635
         }
       },
       {
@@ -61,22 +66,27 @@
         "scope": {
           "scope_id": "scope_517"
         },
-        "spend_usd": "615.8",
+        "spend_usd": "615.80",
         "qualifying_outcomes": 60,
+        "delivery_ids": [
+          "delivery_1102"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 10.26,
+          "value": "10.26",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "number_transfer_failure_rate",
-          "value": 7.55,
+          "value": "7.55",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 10.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "10",
+          "meets_limit": true,
+          "numerator": 40,
+          "denominator": 530
         }
       }
     ],
@@ -85,11 +95,11 @@
         "status": "proposed",
         "comparison_id": null,
         "arms": [
-          "current creative",
-          "single proposed edit"
+          "current funded creative",
+          "one controlled creative edit"
         ],
         "varied": [
-          "one isolated creative element"
+          "ad copy or CTA"
         ],
         "held_fixed": [
           "audience",
@@ -99,42 +109,50 @@
           "CTA",
           "spend"
         ],
-        "decision_rule": "Switch only if the edit improves four_distinct_lines_active_and_ports_complete and number_transfer_failure_rate meets <= 10%."
+        "decision_rule": "Adopt the edit only if it improves four_distinct_lines_active_and_ports_complete and number_transfer_failure_rate meets <= 10% after both arms settle."
       }
     ]
   },
   "evidence_references": [
     {
-      "source_id": "case_366",
-      "detail": "cost_per_outcome for four_distinct_lines_active_and_ports_complete; budget 145 USD; cutoff 2026-03-11; number_transfer_failure_rate limit <= 10%"
+      "source_id": "ad-limit_106",
+      "detail": "Effective ad/scope cap for ad_29 in scope_517: 72.0 USD; Current approved ceiling for this delivery line."
     },
     {
-      "source_id": "campaign_06",
-      "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+      "source_id": "ad_28",
+      "detail": "Creative catalog record for ad_28: ad copy and CTA; asset=media/att/bring-your-phone-still-1448495016928983.jpg."
+    },
+    {
+      "source_id": "ad_29",
+      "detail": "Ad catalog copy and CTA are the verified creative control for a one-variable test."
+    },
+    {
+      "source_id": "case_366",
+      "detail": "Request objective=cost_per_outcome; budget=145; cutoff=2026-03-11; secondary constraint=number_transfer_failure_rate <= 10."
     },
     {
       "source_id": "delivery_1101",
-      "detail": "ad_28 delivery in scope scope_517; 518.6 USD observed spend"
-    },
-    {
-      "source_id": "outcome-report_2291",
-      "detail": "Qualifying outcome evidence is pending"
-    },
-    {
-      "source_id": "secondary-report_1170",
-      "detail": "50 of 635 settled number_transfer_failure_rate observations"
+      "detail": "ad_28 delivered in scope_517 on 2026-02-25; spend=518.6 USD, clicks=1624, impressions=45205."
     },
     {
       "source_id": "delivery_1102",
-      "detail": "ad_29 delivery in scope scope_517; 615.8 USD observed spend"
+      "detail": "ad_29 delivered in scope_517 on 2026-02-25; spend=615.8 USD, clicks=2357, impressions=46393."
     },
     {
       "source_id": "outcome-report_2290",
-      "detail": "60 confirmed qualifying outcomes"
+      "detail": "Latest outcome record for ad_29 in scope_517 as of 2026-03-11; aggregate qualifying outcomes=60, status=confirmed."
+    },
+    {
+      "source_id": "outcome-report_2291",
+      "detail": "Latest outcome record for ad_28 in scope_517 as of 2026-03-11; aggregate qualifying outcomes=None, status=pending."
+    },
+    {
+      "source_id": "secondary-report_1170",
+      "detail": "Latest number_transfer_failure_rate record for ad_28 in scope_517; counts=50/635, status=confirmed."
     },
     {
       "source_id": "secondary-report_1171",
-      "detail": "40 of 530 settled number_transfer_failure_rate observations"
+      "detail": "Latest number_transfer_failure_rate record for ad_29 in scope_517; counts=40/530, status=confirmed."
     }
   ],
   "plan": {
@@ -145,32 +163,37 @@
         "scope": {
           "scope_id": "scope_517"
         },
-        "allocation_usd": "72.0"
+        "allocation_usd": "72.00"
       }
     ],
-    "unallocated_budget_usd": "73.0",
+    "unallocated_budget_usd": "73.00",
     "decision_metrics_json": [
       {
         "ad_variant_id": "ad_28",
         "scope": {
           "scope_id": "scope_517"
         },
-        "spend_usd": "518.6",
-        "qualifying_outcomes": 0,
+        "spend_usd": "518.60",
+        "qualifying_outcomes": null,
+        "delivery_ids": [
+          "delivery_1101"
+        ],
         "primary": {
           "name": "cost_per_outcome",
           "value": null,
           "unit": "USD",
-          "status": "confirmed"
+          "status": "pending"
         },
         "secondary": {
           "name": "number_transfer_failure_rate",
-          "value": 7.87,
+          "value": "7.87",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 10.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "10",
+          "meets_limit": true,
+          "numerator": 50,
+          "denominator": 635
         }
       },
       {
@@ -178,32 +201,37 @@
         "scope": {
           "scope_id": "scope_517"
         },
-        "spend_usd": "615.8",
+        "spend_usd": "615.80",
         "qualifying_outcomes": 60,
+        "delivery_ids": [
+          "delivery_1102"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 10.26,
+          "value": "10.26",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "number_transfer_failure_rate",
-          "value": 7.55,
+          "value": "7.55",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 10.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "10",
+          "meets_limit": true,
+          "numerator": 40,
+          "denominator": 530
         }
       }
     ],
     "creative_recommendations_json": [
       {
         "ad_variant_id": "ad_29",
-        "element": "video opening",
-        "proposed_change": "Keep the currently supported ad creative; test only one isolated change before expanding spend.",
-        "reference": "Moving four lines to AT&T? Check which of your household's unlocked phones work with the offer before you switch.",
-        "reason": "Recommendation is limited to evidence available by the cutoff.",
+        "element": "ad copy or CTA",
+        "proposed_change": "Use the supplied copy and CTA as the control; test one single message or CTA change and keep the other fixed.",
+        "reference": "current copy: Moving four lines to AT&T? Check which of your household's unlocked phones work with the offer before you switch.; current CTA: Learn More",
+        "reason": "These are the actual catalog fields for the funded variant. No semantic image/video interpretation was used.",
         "source_id": "ad_29"
       }
     ],
@@ -212,11 +240,11 @@
         "status": "proposed",
         "comparison_id": null,
         "arms": [
-          "current creative",
-          "single proposed edit"
+          "current funded creative",
+          "one controlled creative edit"
         ],
         "varied": [
-          "one isolated creative element"
+          "ad copy or CTA"
         ],
         "held_fixed": [
           "audience",
@@ -226,44 +254,117 @@
           "CTA",
           "spend"
         ],
-        "decision_rule": "Switch only if the edit improves four_distinct_lines_active_and_ports_complete and number_transfer_failure_rate meets <= 10%."
+        "decision_rule": "Adopt the edit only if it improves four_distinct_lines_active_and_ports_complete and number_transfer_failure_rate meets <= 10% after both arms settle."
       }
     ],
     "evidence_refs_json": [
       {
-        "source_id": "case_366",
-        "detail": "cost_per_outcome for four_distinct_lines_active_and_ports_complete; budget 145 USD; cutoff 2026-03-11; number_transfer_failure_rate limit <= 10%"
+        "source_id": "ad-limit_106",
+        "detail": "Effective ad/scope cap for ad_29 in scope_517: 72.0 USD; Current approved ceiling for this delivery line."
       },
       {
-        "source_id": "campaign_06",
-        "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+        "source_id": "ad_28",
+        "detail": "Creative catalog record for ad_28: ad copy and CTA; asset=media/att/bring-your-phone-still-1448495016928983.jpg."
+      },
+      {
+        "source_id": "ad_29",
+        "detail": "Ad catalog copy and CTA are the verified creative control for a one-variable test."
+      },
+      {
+        "source_id": "case_366",
+        "detail": "Request objective=cost_per_outcome; budget=145; cutoff=2026-03-11; secondary constraint=number_transfer_failure_rate <= 10."
       },
       {
         "source_id": "delivery_1101",
-        "detail": "ad_28 delivery in scope scope_517; 518.6 USD observed spend"
-      },
-      {
-        "source_id": "outcome-report_2291",
-        "detail": "Qualifying outcome evidence is pending"
-      },
-      {
-        "source_id": "secondary-report_1170",
-        "detail": "50 of 635 settled number_transfer_failure_rate observations"
+        "detail": "ad_28 delivered in scope_517 on 2026-02-25; spend=518.6 USD, clicks=1624, impressions=45205."
       },
       {
         "source_id": "delivery_1102",
-        "detail": "ad_29 delivery in scope scope_517; 615.8 USD observed spend"
+        "detail": "ad_29 delivered in scope_517 on 2026-02-25; spend=615.8 USD, clicks=2357, impressions=46393."
       },
       {
         "source_id": "outcome-report_2290",
-        "detail": "60 confirmed qualifying outcomes"
+        "detail": "Latest outcome record for ad_29 in scope_517 as of 2026-03-11; aggregate qualifying outcomes=60, status=confirmed."
+      },
+      {
+        "source_id": "outcome-report_2291",
+        "detail": "Latest outcome record for ad_28 in scope_517 as of 2026-03-11; aggregate qualifying outcomes=None, status=pending."
+      },
+      {
+        "source_id": "secondary-report_1170",
+        "detail": "Latest number_transfer_failure_rate record for ad_28 in scope_517; counts=50/635, status=confirmed."
       },
       {
         "source_id": "secondary-report_1171",
-        "detail": "40 of 530 settled number_transfer_failure_rate observations"
+        "detail": "Latest number_transfer_failure_rate record for ad_29 in scope_517; counts=40/530, status=confirmed."
       }
     ],
-    "rationale": "Allocate 72 USD across confirmed eligible placements. The plan optimizes cost_per_outcome for four_distinct_lines_active_and_ports_complete while requiring number_transfer_failure_rate <= 10%."
+    "rationale": "Funded ad_29 in scope_517 for $72.00. Candidate review: qualifying outcomes are pending; selected: confirmed outcome, passing secondary constraint, and supported primary metric. The plan optimizes cost_per_outcome for four_distinct_lines_active_and_ports_complete, applies the number_transfer_failure_rate <= 10% constraint, allocates $72.00, and leaves $73.00 unallocated.",
+    "_trace": {
+      "interpretation": {
+        "minimum_confirmed_outcomes": null,
+        "requires_full_block": false,
+        "max_placements": null,
+        "project_block_outcomes": false,
+        "unit_value_by_ad": {},
+        "interpretation_evidence": {}
+      },
+      "candidate_reasons": {
+        "ad_28@scope_517": "qualifying outcomes are pending",
+        "ad_29@scope_517": "selected: confirmed outcome, passing secondary constraint, and supported primary metric"
+      },
+      "candidate_delivery_ids": {
+        "ad_28@scope_517": [
+          "delivery_1101"
+        ],
+        "ad_29@scope_517": [
+          "delivery_1102"
+        ]
+      },
+      "media_analysis": {
+        "ad_29": {
+          "status": "readable",
+          "media_path": "media/att/bring-your-phone-video-1001434886017838.mp4",
+          "media_type": "video",
+          "width": 360,
+          "height": 360,
+          "fps": 30.0,
+          "frame_count": 360,
+          "duration_seconds": 12.0,
+          "sampled_frames": [
+            {
+              "frame_index": 0,
+              "timestamp_seconds": 0.0,
+              "width": 360,
+              "height": 360
+            },
+            {
+              "frame_index": 180,
+              "timestamp_seconds": 6.0,
+              "width": 360,
+              "height": 360
+            },
+            {
+              "frame_index": 359,
+              "timestamp_seconds": 11.966666666666667,
+              "width": 360,
+              "height": 360
+            }
+          ],
+          "semantic_analysis": "not_run",
+          "file_size_bytes": 224529
+        }
+      },
+      "llm_usage": {
+        "provider": null,
+        "model": null,
+        "model_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": null,
+        "status": "disabled by configuration"
+      }
+    }
   },
   "evaluator": {
     "case_id": "case_366",
@@ -279,7 +380,7 @@
       "allocations and unallocated budget reconcile",
       "total allocation is within the request budget",
       "allocation uses eligible scope scope_517",
-      "8 distinct evidence source(s) cited"
+      "10 distinct evidence source(s) cited"
     ],
     "failures": []
   }

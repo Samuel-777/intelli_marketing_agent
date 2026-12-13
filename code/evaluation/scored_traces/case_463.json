@@ -29,14 +29,14 @@
         "scope": {
           "scope_id": "scope_940"
         },
-        "allocation_usd": "62.0"
+        "allocation_usd": "62.00"
       },
       {
         "ad_variant_id": "ad_93",
         "scope": {
           "scope_id": "scope_941"
         },
-        "allocation_usd": "35.0"
+        "allocation_usd": "35.00"
       }
     ],
     "decision_metrics": [
@@ -45,22 +45,27 @@
         "scope": {
           "scope_id": "scope_940"
         },
-        "spend_usd": "662.3",
+        "spend_usd": "662.30",
         "qualifying_outcomes": 200,
+        "delivery_ids": [
+          "delivery_1753"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 3.31,
+          "value": "3.31",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "eligible_air_monarch_iv_return_rate",
-          "value": 6.67,
+          "value": "6.67",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 10.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "10",
+          "meets_limit": true,
+          "numerator": 16,
+          "denominator": 240
         }
       },
       {
@@ -68,22 +73,27 @@
         "scope": {
           "scope_id": "scope_940"
         },
-        "spend_usd": "662.3",
+        "spend_usd": "662.30",
         "qualifying_outcomes": 140,
+        "delivery_ids": [
+          "delivery_1754"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 4.73,
+          "value": "4.73",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "eligible_air_monarch_iv_return_rate",
-          "value": 7.5,
+          "value": "7.50",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 10.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "10",
+          "meets_limit": true,
+          "numerator": 33,
+          "denominator": 440
         }
       },
       {
@@ -91,92 +101,88 @@
         "scope": {
           "scope_id": "scope_941"
         },
-        "spend_usd": "703.7",
+        "spend_usd": "703.70",
         "qualifying_outcomes": 110,
+        "delivery_ids": [
+          "delivery_1755"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 6.4,
+          "value": "6.40",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "eligible_air_monarch_iv_return_rate",
-          "value": 4.76,
+          "value": "4.76",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 10.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "10",
+          "meets_limit": true,
+          "numerator": 9,
+          "denominator": 189
         }
       }
     ],
-    "comparisons": [
-      {
-        "status": "proposed",
-        "comparison_id": null,
-        "arms": [
-          "current creative",
-          "single proposed edit"
-        ],
-        "varied": [
-          "one isolated creative element"
-        ],
-        "held_fixed": [
-          "audience",
-          "placement",
-          "offer",
-          "copy",
-          "CTA",
-          "spend"
-        ],
-        "decision_rule": "Switch only if the edit improves retained_eligible_air_monarch_iv_order and eligible_air_monarch_iv_return_rate meets <= 10%."
-      }
-    ]
+    "comparisons": []
   },
   "evidence_references": [
     {
-      "source_id": "case_463",
-      "detail": "cost_per_outcome for retained_eligible_air_monarch_iv_order; budget 125 USD; cutoff 2026-09-24; eligible_air_monarch_iv_return_rate limit <= 10%"
+      "source_id": "ad-limit_358",
+      "detail": "Effective ad/scope cap for ad_92 in scope_940: 62.0 USD; Placement approval for this variant and segment."
     },
     {
-      "source_id": "campaign_20",
-      "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+      "source_id": "ad-limit_359",
+      "detail": "Effective ad/scope cap for ad_93 in scope_940: 62.0 USD; Placement approval for this variant and segment."
+    },
+    {
+      "source_id": "ad_92",
+      "detail": "Creative catalog record for ad_92: ad copy and CTA; asset=media/nike/air-monarch-on-and-off-field-1362780035846833.jpg."
+    },
+    {
+      "source_id": "ad_93",
+      "detail": "Creative catalog record for ad_93: ad copy and CTA; asset=media/nike/air-monarch-work-3422506447952881.jpg."
+    },
+    {
+      "source_id": "case_463",
+      "detail": "Request objective=cost_per_outcome; budget=125; cutoff=2026-09-24; secondary constraint=eligible_air_monarch_iv_return_rate <= 10."
     },
     {
       "source_id": "delivery_1753",
-      "detail": "ad_92 delivery in scope scope_940; 662.3 USD observed spend"
-    },
-    {
-      "source_id": "outcome-report_3684",
-      "detail": "200 confirmed qualifying outcomes"
-    },
-    {
-      "source_id": "secondary-report_1822",
-      "detail": "16 of 240 settled eligible_air_monarch_iv_return_rate observations"
+      "detail": "ad_92 delivered in scope_940 on 2025-12-16; spend=662.3 USD, clicks=1177, impressions=54212."
     },
     {
       "source_id": "delivery_1754",
-      "detail": "ad_93 delivery in scope scope_940; 662.3 USD observed spend"
-    },
-    {
-      "source_id": "outcome-report_3686",
-      "detail": "140 confirmed qualifying outcomes"
-    },
-    {
-      "source_id": "secondary-report_1823",
-      "detail": "33 of 440 settled eligible_air_monarch_iv_return_rate observations"
+      "detail": "ad_93 delivered in scope_940 on 2025-12-16; spend=662.3 USD, clicks=2027, impressions=59823."
     },
     {
       "source_id": "delivery_1755",
-      "detail": "ad_93 delivery in scope scope_941; 703.7 USD observed spend"
+      "detail": "ad_93 delivered in scope_941 on 2025-12-16; spend=703.7 USD, clicks=1030, impressions=55711."
+    },
+    {
+      "source_id": "outcome-report_3684",
+      "detail": "Latest outcome record for ad_92 in scope_940 as of 2026-09-24; aggregate qualifying outcomes=200, status=confirmed."
+    },
+    {
+      "source_id": "outcome-report_3686",
+      "detail": "Latest outcome record for ad_93 in scope_940 as of 2026-09-24; aggregate qualifying outcomes=140, status=confirmed."
     },
     {
       "source_id": "outcome-report_3688",
-      "detail": "110 confirmed qualifying outcomes"
+      "detail": "Latest outcome record for ad_93 in scope_941 as of 2026-09-24; aggregate qualifying outcomes=110, status=confirmed."
+    },
+    {
+      "source_id": "secondary-report_1822",
+      "detail": "Latest eligible_air_monarch_iv_return_rate record for ad_92 in scope_940; counts=16/240, status=confirmed."
+    },
+    {
+      "source_id": "secondary-report_1823",
+      "detail": "Latest eligible_air_monarch_iv_return_rate record for ad_93 in scope_940; counts=33/440, status=confirmed."
     },
     {
       "source_id": "secondary-report_1824",
-      "detail": "9 of 189 settled eligible_air_monarch_iv_return_rate observations"
+      "detail": "Latest eligible_air_monarch_iv_return_rate record for ad_93 in scope_941; counts=9/189, status=confirmed."
     }
   ],
   "plan": {
@@ -187,39 +193,44 @@
         "scope": {
           "scope_id": "scope_940"
         },
-        "allocation_usd": "62.0"
+        "allocation_usd": "62.00"
       },
       {
         "ad_variant_id": "ad_93",
         "scope": {
           "scope_id": "scope_941"
         },
-        "allocation_usd": "35.0"
+        "allocation_usd": "35.00"
       }
     ],
-    "unallocated_budget_usd": "28.0",
+    "unallocated_budget_usd": "28.00",
     "decision_metrics_json": [
       {
         "ad_variant_id": "ad_92",
         "scope": {
           "scope_id": "scope_940"
         },
-        "spend_usd": "662.3",
+        "spend_usd": "662.30",
         "qualifying_outcomes": 200,
+        "delivery_ids": [
+          "delivery_1753"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 3.31,
+          "value": "3.31",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "eligible_air_monarch_iv_return_rate",
-          "value": 6.67,
+          "value": "6.67",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 10.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "10",
+          "meets_limit": true,
+          "numerator": 16,
+          "denominator": 240
         }
       },
       {
@@ -227,22 +238,27 @@
         "scope": {
           "scope_id": "scope_940"
         },
-        "spend_usd": "662.3",
+        "spend_usd": "662.30",
         "qualifying_outcomes": 140,
+        "delivery_ids": [
+          "delivery_1754"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 4.73,
+          "value": "4.73",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "eligible_air_monarch_iv_return_rate",
-          "value": 7.5,
+          "value": "7.50",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 10.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "10",
+          "meets_limit": true,
+          "numerator": 33,
+          "denominator": 440
         }
       },
       {
@@ -250,112 +266,127 @@
         "scope": {
           "scope_id": "scope_941"
         },
-        "spend_usd": "703.7",
+        "spend_usd": "703.70",
         "qualifying_outcomes": 110,
+        "delivery_ids": [
+          "delivery_1755"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 6.4,
+          "value": "6.40",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "eligible_air_monarch_iv_return_rate",
-          "value": 4.76,
+          "value": "4.76",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 10.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "10",
+          "meets_limit": true,
+          "numerator": 9,
+          "denominator": 189
         }
       }
     ],
-    "creative_recommendations_json": [
-      {
-        "ad_variant_id": "ad_92",
-        "element": "headline or copy",
-        "proposed_change": "Keep the currently supported ad creative; test only one isolated change before expanding spend.",
-        "reference": "A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.",
-        "reason": "Recommendation is limited to evidence available by the cutoff.",
-        "source_id": "ad_92"
-      },
-      {
-        "ad_variant_id": "ad_93",
-        "element": "headline or copy",
-        "proposed_change": "Keep the currently supported ad creative; test only one isolated change before expanding spend.",
-        "reference": "Get the gear not afraid to put in the work. Nike Air Monarch IV",
-        "reason": "Recommendation is limited to evidence available by the cutoff.",
-        "source_id": "ad_93"
-      }
-    ],
-    "comparisons_json": [
-      {
-        "status": "proposed",
-        "comparison_id": null,
-        "arms": [
-          "current creative",
-          "single proposed edit"
-        ],
-        "varied": [
-          "one isolated creative element"
-        ],
-        "held_fixed": [
-          "audience",
-          "placement",
-          "offer",
-          "copy",
-          "CTA",
-          "spend"
-        ],
-        "decision_rule": "Switch only if the edit improves retained_eligible_air_monarch_iv_order and eligible_air_monarch_iv_return_rate meets <= 10%."
-      }
-    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
     "evidence_refs_json": [
       {
-        "source_id": "case_463",
-        "detail": "cost_per_outcome for retained_eligible_air_monarch_iv_order; budget 125 USD; cutoff 2026-09-24; eligible_air_monarch_iv_return_rate limit <= 10%"
+        "source_id": "ad-limit_358",
+        "detail": "Effective ad/scope cap for ad_92 in scope_940: 62.0 USD; Placement approval for this variant and segment."
       },
       {
-        "source_id": "campaign_20",
-        "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+        "source_id": "ad-limit_359",
+        "detail": "Effective ad/scope cap for ad_93 in scope_940: 62.0 USD; Placement approval for this variant and segment."
+      },
+      {
+        "source_id": "ad_92",
+        "detail": "Creative catalog record for ad_92: ad copy and CTA; asset=media/nike/air-monarch-on-and-off-field-1362780035846833.jpg."
+      },
+      {
+        "source_id": "ad_93",
+        "detail": "Creative catalog record for ad_93: ad copy and CTA; asset=media/nike/air-monarch-work-3422506447952881.jpg."
+      },
+      {
+        "source_id": "case_463",
+        "detail": "Request objective=cost_per_outcome; budget=125; cutoff=2026-09-24; secondary constraint=eligible_air_monarch_iv_return_rate <= 10."
       },
       {
         "source_id": "delivery_1753",
-        "detail": "ad_92 delivery in scope scope_940; 662.3 USD observed spend"
-      },
-      {
-        "source_id": "outcome-report_3684",
-        "detail": "200 confirmed qualifying outcomes"
-      },
-      {
-        "source_id": "secondary-report_1822",
-        "detail": "16 of 240 settled eligible_air_monarch_iv_return_rate observations"
+        "detail": "ad_92 delivered in scope_940 on 2025-12-16; spend=662.3 USD, clicks=1177, impressions=54212."
       },
       {
         "source_id": "delivery_1754",
-        "detail": "ad_93 delivery in scope scope_940; 662.3 USD observed spend"
-      },
-      {
-        "source_id": "outcome-report_3686",
-        "detail": "140 confirmed qualifying outcomes"
-      },
-      {
-        "source_id": "secondary-report_1823",
-        "detail": "33 of 440 settled eligible_air_monarch_iv_return_rate observations"
+        "detail": "ad_93 delivered in scope_940 on 2025-12-16; spend=662.3 USD, clicks=2027, impressions=59823."
       },
       {
         "source_id": "delivery_1755",
-        "detail": "ad_93 delivery in scope scope_941; 703.7 USD observed spend"
+        "detail": "ad_93 delivered in scope_941 on 2025-12-16; spend=703.7 USD, clicks=1030, impressions=55711."
+      },
+      {
+        "source_id": "outcome-report_3684",
+        "detail": "Latest outcome record for ad_92 in scope_940 as of 2026-09-24; aggregate qualifying outcomes=200, status=confirmed."
+      },
+      {
+        "source_id": "outcome-report_3686",
+        "detail": "Latest outcome record for ad_93 in scope_940 as of 2026-09-24; aggregate qualifying outcomes=140, status=confirmed."
       },
       {
         "source_id": "outcome-report_3688",
-        "detail": "110 confirmed qualifying outcomes"
+        "detail": "Latest outcome record for ad_93 in scope_941 as of 2026-09-24; aggregate qualifying outcomes=110, status=confirmed."
+      },
+      {
+        "source_id": "secondary-report_1822",
+        "detail": "Latest eligible_air_monarch_iv_return_rate record for ad_92 in scope_940; counts=16/240, status=confirmed."
+      },
+      {
+        "source_id": "secondary-report_1823",
+        "detail": "Latest eligible_air_monarch_iv_return_rate record for ad_93 in scope_940; counts=33/440, status=confirmed."
       },
       {
         "source_id": "secondary-report_1824",
-        "detail": "9 of 189 settled eligible_air_monarch_iv_return_rate observations"
+        "detail": "Latest eligible_air_monarch_iv_return_rate record for ad_93 in scope_941; counts=9/189, status=confirmed."
       }
     ],
-    "rationale": "Allocate 97 USD across confirmed eligible placements. The plan optimizes cost_per_outcome for retained_eligible_air_monarch_iv_order while requiring eligible_air_monarch_iv_return_rate <= 10%."
+    "rationale": "Funded ad_92 in scope_940 for $62.00, ad_93 in scope_941 for $35.00. Candidate review: selected: confirmed outcome, passing secondary constraint, and supported primary metric; no remaining budget under the applicable scope/ad caps. The plan optimizes cost_per_outcome for retained_eligible_air_monarch_iv_order, applies the eligible_air_monarch_iv_return_rate <= 10% constraint, allocates $97.00, and leaves $28.00 unallocated.",
+    "_trace": {
+      "interpretation": {
+        "minimum_confirmed_outcomes": null,
+        "requires_full_block": false,
+        "max_placements": null,
+        "project_block_outcomes": false,
+        "unit_value_by_ad": {},
+        "interpretation_evidence": {}
+      },
+      "candidate_reasons": {
+        "ad_92@scope_940": "selected: confirmed outcome, passing secondary constraint, and supported primary metric",
+        "ad_93@scope_940": "no remaining budget under the applicable scope/ad caps",
+        "ad_93@scope_941": "selected: confirmed outcome, passing secondary constraint, and supported primary metric"
+      },
+      "candidate_delivery_ids": {
+        "ad_92@scope_940": [
+          "delivery_1753"
+        ],
+        "ad_93@scope_940": [
+          "delivery_1754"
+        ],
+        "ad_93@scope_941": [
+          "delivery_1755"
+        ]
+      },
+      "media_analysis": {},
+      "llm_usage": {
+        "provider": null,
+        "model": null,
+        "model_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": null,
+        "status": "disabled by configuration"
+      }
+    }
   },
   "evaluator": {
     "case_id": "case_463",
@@ -374,7 +405,7 @@
       "allocation is within scope spend limit for scope_940",
       "allocation uses eligible scope scope_941",
       "allocation is within scope spend limit for scope_941",
-      "11 distinct evidence source(s) cited"
+      "14 distinct evidence source(s) cited"
     ],
     "failures": []
   }

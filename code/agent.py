@@ -1,377 +1,467 @@
-import math
-import re
-from typing import Dict, List, Optional, Tuple
+"""Campaign planning facade: retrieve evidence, calculate, constrain, and explain."""
 
-from models import Candidate
+from __future__ import annotations
+
+from decimal import Decimal
+from pathlib import Path
+from typing import Any, Dict, List, Mapping, Optional, Tuple
+
+from budget_optimizer import allocate_budget
+from comparison_analyzer import analyze_comparisons
+from llm_client import LLMClient
+from media_analyzer import MediaAnalyzer
+from metrics import aggregate_candidates
+from models import Candidate, RequestConstraints
+from request_interpreter import RequestInterpreter
 from tools import DataTools
 
 
+def _rounded(value: Optional[Decimal], places: str = "0.01") -> Optional[Decimal]:
+    return value.quantize(Decimal(places)) if value is not None else None
+
+
+def _timecode(milliseconds: int) -> str:
+    seconds = max(0, int(milliseconds)) // 1000
+    return f"{seconds // 60:02d}:{seconds % 60:02d}"
+
+
 class CampaignAgent:
+    """Public campaign agent facade. `plan(request)` returns one output-contract row."""
+
     def __init__(self, root: str):
-        self.tools = DataTools(root)
-
-    @staticmethod
-    def _meets_limit(value: Optional[float], operator: str, limit: float) -> Optional[bool]:
-        if value is None:
-            return None
-        if operator == "<=":
-            return value <= limit
-        if operator == ">=":
-            return value >= limit
-        if operator == "<":
-            return value < limit
-        if operator == ">":
-            return value > limit
-        return None
-
-    @staticmethod
-    def _float(value) -> Optional[float]:
-        try:
-            if value is None or str(value).strip() == "":
-                return None
-            return float(value)
-        except (TypeError, ValueError):
-            return None
-
-    def _ad_signed_value(self, request: Dict, ad_id: str) -> Optional[float]:
-        patterns = [
-            rf"{re.escape(ad_id)}[^$]*?\$\s*(\d+(?:\.\d+)?)",
-            rf"\$\s*(\d+(?:\.\d+)?)\s+per[^.]*\b{re.escape(ad_id)}\b",
-            rf"\b{re.escape(ad_id)}\b[^$]*\$\s*(\d+(?:\.\d+)?)",
-        ]
-        question = str(request.get("question", ""))
-        for pattern in patterns:
-            match = re.search(pattern, question, flags=re.IGNORECASE)
-            if match:
-                return float(match.group(1))
-        return None
-
-    def candidates(self, request: Dict) -> Tuple[List[Candidate], List[Dict]]:
-        case_id = request["case_id"]
-        campaign_id = request["campaign_id"]
-        as_of = request["as_of"]
-        success_event = request["success_event"]
-        secondary_metric = request["secondary_metric"]
-        secondary_limit = self._float(request["secondary_limit_pct"])
-        operator = request["secondary_operator"]
-
-        scopes = self.tools.case_scopes(case_id)
-        client_ads = {row["ad_id"]: row for row in self.tools.campaign_ads(campaign_id)}
-        candidates: List[Candidate] = []
-        evidence: List[Dict] = []
-
-        for scope in scopes:
-            if not scope.get("eligible"):
-                continue
-            scope_id = scope["scope_id"]
-            scope_cap = self._float(scope["max_spend_usd"])
-            if scope_cap is None:
-                scope_cap = float("inf")
-            for delivery in self.tools.deliveries_for_scope(scope_id, as_of):
-                ad_id = delivery["ad_id"]
-                if ad_id not in client_ads:
-                    continue
-                outcome = self.tools.outcome_for_delivery(
-                    delivery["delivery_id"], success_event, as_of
-                )
-                secondary = self.tools.secondary_for_delivery(
-                    delivery["delivery_id"], secondary_metric, as_of
-                )
-                meets = self._meets_limit(
-                    secondary["value"], operator, secondary_limit
-                ) if secondary_limit is not None else None
-                ad_cap = self.tools.ad_limit(scope_id, ad_id, as_of)
-                spend = float(delivery["spend_usd"] or 0)
-                outcomes = outcome["count"]
-                if outcome["status"] == "confirmed" and outcomes is not None:
-                    primary = spend / outcomes if outcomes > 0 else None
-                else:
-                    primary = None
-                if request["objective"] == "net_value":
-                    unit_value = self._ad_signed_value(request, ad_id)
-                    if unit_value is not None and outcomes is not None:
-                        incentive = self._float(request["incentive_cost_usd"])
-                        incentive = incentive or 0.0
-                        primary = (
-                            outcomes * (unit_value - incentive) - spend
-                        ) / spend if spend > 0 else None
-                if request["objective"] == "max_confirmed_outcomes":
-                    primary = float(outcomes) if outcomes is not None else None
-
-                candidates.append(Candidate(
-                    ad_variant_id=ad_id,
-                    scope_id=scope_id,
-                    delivery_id=delivery["delivery_id"],
-                    historical_spend=spend,
-                    qualifying_outcomes=int(outcomes) if outcomes is not None else 0,
-                    primary_value=primary,
-                    secondary_value=secondary["value"],
-                    secondary_status=secondary["status"],
-                    secondary_meets_limit=meets,
-                    scope_cap=scope_cap,
-                    ad_cap=ad_cap,
-                ))
-                evidence.append({
-                    "delivery": delivery,
-                    "outcome": outcome,
-                    "secondary": secondary,
-                    "scope": scope,
-                    "ad": client_ads[ad_id],
-                })
-        return candidates, evidence
-
-    def _candidate_sort_key(self, request: Dict, candidate: Candidate) -> Tuple:
-        if request["objective"] == "max_confirmed_outcomes":
-            return (-1 * (candidate.primary_value or -1), candidate.primary_value is None)
-        if request["objective"] == "net_value":
-            return (-1 * (candidate.primary_value or -float("inf")), candidate.primary_value is None)
-        return (candidate.primary_value if candidate.primary_value is not None else float("inf"),
-                candidate.primary_value is None)
-
-    def allocate(self, request: Dict, candidates: List[Candidate]) -> List[Dict]:
-        budget = float(request["budget_usd"])
-        if budget <= 0:
-            return []
-        eligible = [
-            c for c in candidates
-            if c.secondary_meets_limit is True
-            and c.qualifying_outcomes > 0
-            and c.primary_value is not None
-        ]
-        # Minimum proven outcome rules are honored when stated explicitly.
-        minimum_match = re.search(
-            r"(?:Require|requires?) at least (\d+) confirmed outcomes",
-            str(request["question"]),
-            flags=re.IGNORECASE,
+        self.root = Path(root).resolve()
+        self.tools = DataTools(str(self.root))
+        self.llm_client = LLMClient()
+        self.interpreter = RequestInterpreter(self.llm_client)
+        self.media_analyzer = MediaAnalyzer(
+            str(self.root / "dataset"),
+            self.llm_client if self.llm_client.vision_enabled else None,
         )
-        if minimum_match:
-            minimum = int(minimum_match.group(1))
-            eligible = [
-                c for c in eligible if c.qualifying_outcomes >= minimum
-            ]
-        eligible.sort(key=lambda c: self._candidate_sort_key(request, c))
+        self._constraints: Dict[str, RequestConstraints] = {}
 
-        allocations: List[Dict] = []
-        remaining = budget
-        scope_remaining: Dict[str, float] = {}
-        ad_scope_remaining: Dict[Tuple[str, str], float] = {}
-        used: set = set()
+    @property
+    def usage_report(self) -> Dict[str, Any]:
+        """Return observed API usage for the current agent instance."""
+        return self.llm_client.usage_report
 
-        for candidate in eligible:
-            if remaining <= 0:
-                break
-            key = (candidate.ad_variant_id, candidate.scope_id)
-            if key in used:
-                continue
-            scope_left = scope_remaining.setdefault(
-                candidate.scope_id, candidate.scope_cap
-            )
-            ad_left = ad_scope_remaining.setdefault(key, candidate.ad_cap)
-            available = min(remaining, scope_left, ad_left)
-            if not math.isfinite(available) or available <= 0:
-                available = min(remaining, scope_left)
-            if available <= 0:
-                continue
+    def _interpret(self, request: Mapping[str, Any]) -> RequestConstraints:
+        campaign_ads = self.tools.campaign_ads(str(request.get("campaign_id", "")))
+        constraints = self.interpreter.interpret(
+            request,
+            known_ad_ids=[str(ad["ad_id"]) for ad in campaign_ads],
+        )
+        self._constraints[str(request["case_id"])] = constraints
+        return constraints
 
-            question = str(request["question"]).lower()
-            no_partial = "no partial blocks" in question
-            if no_partial:
-                block = candidate.ad_cap
-                if math.isfinite(block) and block > 0:
-                    available = min(block, remaining, scope_left)
-                    if available + 1e-9 < block:
-                        continue
+    def candidates(
+        self, request: Dict[str, Any]
+    ) -> Tuple[List[Candidate], List[Dict[str, Any]]]:
+        """Return aggregated ad/scope candidates and their underlying evidence rows."""
+        constraints = self._constraints.get(str(request.get("case_id")))
+        if constraints is None:
+            constraints = self._interpret(request)
+        return aggregate_candidates(request, constraints, self.tools)
 
-            allocation = round(available, 2)
-            if allocation <= 0:
-                continue
-            allocations.append({
-                "ad_variant_id": candidate.ad_variant_id,
-                "scope": {"scope_id": candidate.scope_id},
-                "allocation_usd": allocation,
-            })
-            remaining = round(remaining - allocation, 2)
-            scope_remaining[candidate.scope_id] = round(scope_left - allocation, 2)
-            ad_scope_remaining[key] = round(ad_left - allocation, 2)
-            used.add(key)
+    def _candidate_sort_key(
+        self, request: Mapping[str, Any], candidate: Candidate
+    ) -> Tuple[int, Decimal]:
+        """Expose the objective-aware ordering used by the budget optimizer."""
+        value = candidate.primary_value
+        if value is None:
+            return (1, Decimal("0"))
+        objective = str(request["objective"])
+        if objective == "cost_per_outcome":
+            return (0, value)
+        if objective in {"net_value", "max_confirmed_outcomes"}:
+            return (0, -value)
+        raise ValueError(f"{request.get('case_id')}: unsupported objective {objective!r}")
+
+    def allocate(
+        self, request: Dict[str, Any], candidates: List[Candidate]
+    ) -> List[Dict[str, Any]]:
+        """Allocate budget through the deterministic hard-constraint optimizer."""
+        constraints = self._constraints.get(str(request.get("case_id")))
+        if constraints is None:
+            constraints = self._interpret(request)
+        allocations, _ = allocate_budget(constraints, candidates)
         return allocations
 
-    def plan(self, request: Dict) -> Dict:
-        candidates, evidence = self.candidates(request)
-        allocations = self.allocate(request, candidates)
-        budget = float(request["budget_usd"])
-        allocated = round(sum(row["allocation_usd"] for row in allocations), 2)
-
-        limit = self._float(request["secondary_limit_pct"])
-        decision_metrics: List[Dict] = []
-        for candidate in candidates:
-            if request["objective"] == "net_value":
-                primary_name = "net_value_per_historical_ad_dollar"
-            elif request["objective"] == "max_confirmed_outcomes":
-                primary_name = "confirmed_outcomes"
-            else:
-                primary_name = "cost_per_outcome"
-            primary_status = "confirmed" if candidate.primary_value is not None else "unavailable"
-            if candidate.secondary_status == "pending":
-                primary_status = "confirmed"
-            decision_metrics.append({
-                "ad_variant_id": candidate.ad_variant_id,
-                "scope": {"scope_id": candidate.scope_id},
-                "spend_usd": round(candidate.historical_spend, 2),
-                "qualifying_outcomes": candidate.qualifying_outcomes,
-                "primary": {
-                    "name": primary_name,
-                    "value": round(candidate.primary_value, 2) if candidate.primary_value is not None else None,
-                    "unit": "USD" if primary_name in (
-                        "cost_per_outcome", "net_value_per_historical_ad_dollar"
-                    ) else "count",
-                    "status": "confirmed" if candidate.primary_value is not None else candidate.secondary_status,
-                },
-                "secondary": {
-                    "name": request["secondary_metric"],
-                    "value": round(candidate.secondary_value, 2) if candidate.secondary_value is not None else None,
-                    "unit": "percent",
-                    "status": candidate.secondary_status,
-                    "limit": limit,
-                    "operator": request["secondary_operator"],
-                    "meets_limit": candidate.secondary_meets_limit,
-                },
-            })
-
-        evidence_refs: List[Dict] = [{
-            "source_id": request["case_id"],
-            "detail": (
-                f"{request['objective']} for {request['success_event']}; "
-                f"budget {budget:g} USD; cutoff {request['as_of']}; "
-                f"{request['secondary_metric']} limit "
-                f"{request['secondary_operator']} {limit:g}%"
-            ),
-        }, {
-            "source_id": request["campaign_id"],
-            "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint.",
-        }]
-        delivery_ids = set()
-        for item in evidence:
-            delivery = item["delivery"]
-            delivery_ids.add(delivery["delivery_id"])
-            evidence_refs.append({
-                "source_id": delivery["delivery_id"],
-                "detail": (
-                    f"ad_{delivery['ad_id'].replace('ad_', '')} delivery in "
-                    f"scope {delivery['scope_id']}; "
-                    f"{delivery['spend_usd']:g} USD observed spend"
-                ),
-            })
-            outcome = item["outcome"]
-            if outcome["report_id"]:
-                evidence_refs.append({
-                    "source_id": outcome["report_id"],
-                    "detail": (
-                        f"{outcome['count']} confirmed qualifying outcomes"
-                        if outcome["status"] == "confirmed"
-                        else "Qualifying outcome evidence is pending"
-                    ),
-                })
-            secondary = item["secondary"]
-            if secondary["report_id"]:
-                detail = (
-                    f"{secondary['numerator']} of {secondary['denominator']} "
-                    f"settled {request['secondary_metric']} observations"
-                    if secondary["status"] == "confirmed"
-                    else f"{request['secondary_metric']} is pending"
-                )
-                evidence_refs.append({
-                    "source_id": secondary["report_id"],
-                    "detail": detail,
-                })
-
-        creative_recommendations: List[Dict] = []
-        comparisons: List[Dict] = []
-        ab_rows = self.tools.comparisons(delivery_ids, request["as_of"])
-        if ab_rows:
-            grouped: Dict[str, List[Dict]] = {}
-            for row in ab_rows:
-                grouped.setdefault(row["comparison_id"], []).append(row)
-            for comparison_id, arms in grouped.items():
-                arm_ids = sorted({row["arm_id"] for row in arms})
-                changed = sorted({
-                    row["changed_element"] for row in arms
-                    if row["changed_element"]
-                })
-                fixed = sorted({
-                    value
-                    for row in arms
-                    if row["held_fixed"]
-                    for value in str(row["held_fixed"]).split("|")
-                    if value
-                })
-                comparisons.append({
-                    "status": "analyzed",
-                    "comparison_id": comparison_id,
-                    "arms": arm_ids,
-                    "varied": changed,
-                    "held_fixed": fixed,
-                    "finding": (
-                        f"Completed comparison {comparison_id} is available by "
-                        f"{request['as_of']}; inspect arm outcomes before changing the rollout."
-                    ),
-                })
-
-        question = str(request["question"]).lower()
-        if any(word in question for word in ("edit", "creative", "opening", "test", "new creative")):
-            for candidate in allocations:
-                ad = self.tools.ad_info(candidate["ad_variant_id"])
-                if ad:
-                    changed = "creative"
-                    if ad.get("media_path") and str(ad["media_path"]).endswith(".mp4"):
-                        changed = "video opening"
-                    elif ad.get("ad_copy"):
-                        changed = "headline or copy"
-                    creative_recommendations.append({
-                        "ad_variant_id": candidate["ad_variant_id"],
-                        "element": changed,
-                        "proposed_change": "Keep the currently supported ad creative; test only one isolated change before expanding spend.",
-                        "reference": ad.get("ad_copy") or ad.get("media_path") or "",
-                        "reason": "Recommendation is limited to evidence available by the cutoff.",
-                        "source_id": candidate["ad_variant_id"],
-                    })
-        if any(word in question for word in ("test", "a/b", "ab ")) and not comparisons:
-            comparisons.append({
-                "status": "proposed",
-                "comparison_id": None,
-                "arms": ["current creative", "single proposed edit"],
-                "varied": ["one isolated creative element"],
-                "held_fixed": ["audience", "placement", "offer", "copy", "CTA", "spend"],
-                "decision_rule": (
-                    f"Switch only if the edit improves {request['success_event']} "
-                    f"and {request['secondary_metric']} meets "
-                    f"{request['secondary_operator']} {limit:g}%."
-                ),
-            })
-
-        qualified = [c for c in candidates if c.secondary_meets_limit is True]
-        if allocations:
-            rationale = (
-                f"Allocate {allocated:g} USD across confirmed eligible placements. "
-                f"The plan optimizes {request['objective']} for "
-                f"{request['success_event']} while requiring "
-                f"{request['secondary_metric']} {request['secondary_operator']} "
-                f"{limit:g}%."
+    def _metrics_output(
+        self, candidate: Candidate, constraints: RequestConstraints
+    ) -> Dict[str, Any]:
+        """Build the published primary/secondary metric records for one placement."""
+        if constraints.objective == "cost_per_outcome":
+            primary_name, primary_unit = "cost_per_outcome", "USD"
+        elif constraints.objective == "max_confirmed_outcomes":
+            primary_name = (
+                "projected_confirmed_outcomes"
+                if candidate.primary_status == "projected"
+                else "confirmed_outcomes"
             )
+            primary_unit = "count"
         else:
-            rationale = (
-                f"Leave the budget unallocated because no eligible placement has "
-                f"confirmed qualifying outcomes within the "
-                f"{request['secondary_metric']} limit."
+            primary_name = (
+                "projected_net_value"
+                if candidate.primary_status == "projected"
+                else "net_value_per_historical_ad_dollar"
             )
+            primary_unit = "USD" if candidate.primary_status == "projected" else "USD per USD"
 
-        return {
-            "case_id": request["case_id"],
+        result = {
+            "ad_variant_id": candidate.ad_variant_id,
+            "scope": {"scope_id": candidate.scope_id},
+            "spend_usd": _rounded(candidate.historical_spend),
+            "qualifying_outcomes": candidate.qualifying_outcomes,
+            "delivery_ids": candidate.delivery_ids,
+            "primary": {
+                "name": primary_name,
+                "value": _rounded(candidate.primary_value),
+                "unit": primary_unit,
+                "status": candidate.primary_status,
+            },
+            "secondary": {
+                "name": constraints.secondary_metric,
+                "value": _rounded(candidate.secondary_value),
+                "unit": "percent",
+                "status": candidate.secondary_status,
+                "operator": constraints.secondary_operator,
+                "limit": constraints.secondary_limit,
+                "meets_limit": candidate.secondary_meets_limit,
+                "numerator": candidate.secondary_numerator,
+                "denominator": candidate.secondary_denominator,
+            },
+        }
+        if candidate.projected_outcomes is not None:
+            result["projected_outcomes"] = candidate.projected_outcomes
+            result["projection_block_usd"] = candidate.ad_cap
+        return result
+
+    def _creative_recommendations(
+        self,
+        request: Mapping[str, Any],
+        constraints: RequestConstraints,
+        allocations: List[Dict[str, Any]],
+        candidates: List[Candidate],
+    ) -> Tuple[List[Dict[str, Any]], Dict[str, Any], List[Dict[str, str]]]:
+        """Ground any requested test idea in actual ad copy, media, or segment metrics."""
+        recommendations: List[Dict[str, Any]] = []
+        media_trace: Dict[str, Any] = {}
+        evidence_refs: List[Dict[str, str]] = []
+        if not constraints.requests_followup_test:
+            return recommendations, media_trace, evidence_refs
+
+        candidate_by_key = {
+            (candidate.ad_variant_id, candidate.scope_id): candidate
+            for candidate in candidates
+        }
+        for allocation in allocations[:1]:
+            ad_id = allocation["ad_variant_id"]
+            scope_id = allocation["scope"]["scope_id"]
+            candidate = candidate_by_key[(ad_id, scope_id)]
+            ad = self.tools.ad_info(ad_id)
+            media = self.media_analyzer.analyze_ad(ad) if ad else {
+                "status": "missing_ad_record",
+                "semantic_analysis": "not_run",
+            }
+            media_trace[ad_id] = media
+            segments = []
+            for delivery_id in candidate.delivery_ids:
+                segments.extend(
+                    self.tools.video_segments(delivery_id, str(request["as_of"]))
+                )
+            strongest_segment = max(
+                segments,
+                key=lambda row: (
+                    int(row.get("cta_clicks") or 0),
+                    int(row.get("playbacks_at_end") or 0),
+                ),
+                default=None,
+            )
+            if strongest_segment is not None:
+                start = _timecode(int(strongest_segment["segment_start_ms"]))
+                end = _timecode(int(strongest_segment["segment_end_ms"]))
+                reference = f"{start}–{end}"
+                cta_clicks = int(strongest_segment.get("cta_clicks") or 0)
+                recommendations.append({
+                    "ad_variant_id": ad_id,
+                    "element": "video opening",
+                    "proposed_change": (
+                        f"Test opening with the existing video segment at {reference}; "
+                        f"it recorded {cta_clicks} CTA clicks in the supplied segment report. "
+                        "Keep audience, placement, offer, copy, and CTA fixed."
+                    ),
+                    "reference": reference,
+                    "reason": (
+                        "The recommendation uses observed segment engagement; "
+                        "local metadata inspection does not establish semantic scene content."
+                    ),
+                    "source_id": strongest_segment["segment_report_id"],
+                })
+                evidence_refs.append({
+                    "source_id": strongest_segment["segment_report_id"],
+                    "detail": (
+                        f"Video segment {reference} has {cta_clicks} CTA clicks; "
+                        "supports a controlled opening-position test, not a claim about scene meaning."
+                    ),
+                })
+            elif ad:
+                copy = str(ad.get("ad_copy") or "").strip()
+                cta = str(ad.get("cta") or "").strip()
+                if copy or cta:
+                    references = []
+                    if copy:
+                        references.append(f"current copy: {copy}")
+                    if cta:
+                        references.append(f"current CTA: {cta}")
+                    recommendations.append({
+                        "ad_variant_id": ad_id,
+                        "element": "ad copy or CTA",
+                        "proposed_change": (
+                            "Use the supplied copy and CTA as the control; test one "
+                            "single message or CTA change and keep the other fixed."
+                        ),
+                        "reference": "; ".join(references),
+                        "reason": (
+                            "These are the actual catalog fields for the funded variant. "
+                            "No semantic image/video interpretation was used."
+                        ),
+                        "source_id": ad_id,
+                    })
+                    evidence_refs.append({
+                        "source_id": ad_id,
+                        "detail": "Ad catalog copy and CTA are the verified creative control for a one-variable test.",
+                    })
+                else:
+                    recommendations.append({
+                        "ad_variant_id": ad_id,
+                        "element": "creative asset",
+                        "proposed_change": (
+                            "Keep the current asset as the control and test one "
+                            "client-approved visual change; no semantic visual claim is made."
+                        ),
+                        "reference": media.get("media_path"),
+                        "reason": (
+                            f"Local media inspection status: {media.get('status')}; "
+                            f"semantic analysis: {media.get('semantic_analysis', 'not_run')}."
+                        ),
+                        "source_id": ad_id,
+                    })
+                    evidence_refs.append({
+                        "source_id": ad_id,
+                        "detail": "Ad catalog identifies the creative asset; local inspection did not establish its semantic content.",
+                    })
+        return recommendations, media_trace, evidence_refs
+
+    def _evidence(
+        self,
+        request: Mapping[str, Any],
+        constraints: RequestConstraints,
+        candidates: List[Candidate],
+        raw_evidence: List[Dict[str, Any]],
+        comparison_results: List[Dict[str, Any]],
+        comparison_report_ids: List[str],
+        creative_refs: List[Dict[str, str]],
+    ) -> List[Dict[str, str]]:
+        """Deduplicate source citations and tie each to the claim it can support."""
+        result: Dict[str, str] = {
+            str(request["case_id"]): (
+                f"Request objective={constraints.objective}; budget={constraints.budget_usd}; "
+                f"cutoff={request['as_of']}; secondary constraint="
+                f"{constraints.secondary_metric} {constraints.secondary_operator} "
+                f"{constraints.secondary_limit}."
+            )
+        }
+        for ad_id, quote in constraints.interpretation_evidence.items():
+            result[str(request["case_id"])] += (
+                f" Interpreted signed unit value for {ad_id} from request text: "
+                f"{quote}"
+            )
+        for candidate in candidates:
+            ad_id, scope_id = candidate.ad_variant_id, candidate.scope_id
+            for delivery_id in candidate.delivery_ids:
+                delivery = self.tools.delivery_by_id(delivery_id)
+                result[delivery_id] = (
+                    f"{ad_id} delivered in {scope_id} on {delivery.get('delivery_date')}; "
+                    f"spend={delivery.get('spend_usd')} USD, clicks={delivery.get('clicks')}, "
+                    f"impressions={delivery.get('impressions')}."
+                )
+            for report_id in candidate.outcome_report_ids:
+                result[report_id] = (
+                    f"Latest outcome record for {ad_id} in {scope_id} as of "
+                    f"{request['as_of']}; aggregate qualifying outcomes="
+                    f"{candidate.qualifying_outcomes}, status={candidate.outcome_status}."
+                )
+            for report_id in candidate.secondary_report_ids:
+                result[report_id] = (
+                    f"Latest {constraints.secondary_metric} record for {ad_id} in "
+                    f"{scope_id}; counts={candidate.secondary_numerator}/"
+                    f"{candidate.secondary_denominator}, status={candidate.secondary_status}."
+                )
+            for limit in self.tools.ad_limit_records(
+                scope_id, ad_id, str(request["as_of"])
+            ):
+                result[limit["limit_id"]] = (
+                    f"Effective ad/scope cap for {ad_id} in {scope_id}: "
+                    f"{limit['max_spend_usd']} USD; {limit['reason']}"
+                )
+            if candidate.unit_value_source_id:
+                for limit in self.tools.ad_limit_records(
+                    scope_id, ad_id, str(request["as_of"])
+                ):
+                    if limit["limit_id"] == candidate.unit_value_source_id:
+                        result[limit["limit_id"]] = (
+                            f"Signed contribution term for {ad_id}: {limit['reason']}"
+                        )
+            result[ad_id] = (
+                f"Creative catalog record for {ad_id}: ad copy and CTA; "
+                f"asset={self.tools.ad_info(ad_id).get('media_path') or 'not attached'}."
+            )
+        for comparison in comparison_results:
+            comparison_id = comparison.get("comparison_id")
+            if comparison_id:
+                result[str(comparison_id)] = (
+                    f"Completed comparison assignments and analysis status "
+                    f"{comparison.get('status')} as of {request['as_of']}."
+                )
+        for row in comparison_report_ids:
+            result.setdefault(
+                row,
+                f"Outcome or secondary report used in the cutoff-aware comparison analysis.",
+            )
+        for reference in creative_refs:
+            result[reference["source_id"]] = reference["detail"]
+        return [
+            {"source_id": source_id, "detail": detail}
+            for source_id, detail in sorted(result.items())
+        ]
+
+    def _rationale(
+        self,
+        request: Mapping[str, Any],
+        constraints: RequestConstraints,
+        allocations: List[Dict[str, Any]],
+        reasons: Mapping[str, str],
+    ) -> str:
+        """Summarize actual funding and rejection causes without inventing evidence."""
+        allocated = sum(
+            (Decimal(str(row["allocation_usd"])) for row in allocations),
+            start=Decimal("0"),
+        )
+        remaining = constraints.budget_usd - allocated
+        if allocations:
+            funded = ", ".join(
+                f"{row['ad_variant_id']} in {row['scope']['scope_id']} "
+                f"for ${row['allocation_usd']}"
+                for row in allocations
+            )
+            explanation = f"Funded {funded}."
+        else:
+            explanation = "No placement met the evidence and constraint requirements for funding."
+        common_reasons = list(dict.fromkeys(reasons.values()))
+        if common_reasons:
+            explanation += " Candidate review: " + "; ".join(common_reasons[:4]) + "."
+        return (
+            f"{explanation} The plan optimizes {constraints.objective} for "
+            f"{request['success_event']}, applies the {constraints.secondary_metric} "
+            f"{constraints.secondary_operator} {constraints.secondary_limit}% constraint, "
+            f"allocates ${allocated}, and leaves ${remaining} unallocated."
+        )
+
+    def plan(self, request: Dict[str, Any]) -> Dict[str, Any]:
+        """Create a cutoff-aware plan with evidence, computed metrics, and test analysis."""
+        constraints = self._interpret(request)
+        candidates, raw_evidence = aggregate_candidates(
+            request, constraints, self.tools
+        )
+        allocations, candidate_reasons = allocate_budget(constraints, candidates)
+        linked_deliveries = [
+            delivery_id
+            for candidate in candidates
+            for delivery_id in candidate.delivery_ids
+        ]
+        comparisons, comparison_report_ids = analyze_comparisons(
+            request, constraints, linked_deliveries, self.tools
+        )
+
+        if constraints.requests_followup_test and allocations:
+            recommendations, media_trace, creative_refs = self._creative_recommendations(
+                request, constraints, allocations, candidates
+            )
+            selected = allocations[0]
+            ad_id = selected["ad_variant_id"]
+            selected_scope = selected["scope"]["scope_id"]
+            if not any(item.get("status") == "proposed" for item in comparisons):
+                comparisons.append({
+                    "status": "proposed",
+                    "comparison_id": None,
+                    "arms": ["current funded creative", "one controlled creative edit"],
+                    "varied": [
+                        recommendations[0]["element"]
+                        if recommendations else "one client-specified creative element"
+                    ],
+                    "held_fixed": [
+                        "audience",
+                        "placement",
+                        "offer",
+                        "copy",
+                        "CTA",
+                        "spend",
+                    ],
+                    "decision_rule": (
+                        f"Adopt the edit only if it improves {request['success_event']} "
+                        f"and {constraints.secondary_metric} meets "
+                        f"{constraints.secondary_operator} {constraints.secondary_limit}% "
+                        "after both arms settle."
+                    ),
+                })
+        else:
+            recommendations, media_trace, creative_refs = [], {}, []
+
+        decision_metrics = [
+            self._metrics_output(candidate, constraints)
+            for candidate in candidates
+        ]
+        evidence_refs = self._evidence(
+            request,
+            constraints,
+            candidates,
+            raw_evidence,
+            comparisons,
+            comparison_report_ids,
+            creative_refs,
+        )
+        rationale = self._rationale(
+            request, constraints, allocations, candidate_reasons
+        )
+        allocated = sum(
+            (Decimal(str(row["allocation_usd"])) for row in allocations),
+            start=Decimal("0"),
+        )
+        plan = {
+            "case_id": str(request["case_id"]),
             "allocations_json": allocations,
-            "unallocated_budget_usd": round(max(0.0, budget - allocated), 2),
+            "unallocated_budget_usd": constraints.budget_usd - allocated,
             "decision_metrics_json": decision_metrics,
-            "creative_recommendations_json": creative_recommendations,
+            "creative_recommendations_json": recommendations,
             "comparisons_json": comparisons,
             "evidence_refs_json": evidence_refs,
             "rationale": rationale,
+            "_trace": {
+                "interpretation": {
+                    "minimum_confirmed_outcomes": constraints.minimum_confirmed_outcomes,
+                    "requires_full_block": constraints.requires_full_block,
+                    "max_placements": constraints.max_placements,
+                    "project_block_outcomes": constraints.project_block_outcomes,
+                    "unit_value_by_ad": constraints.unit_value_by_ad,
+                    "interpretation_evidence": constraints.interpretation_evidence,
+                },
+                "candidate_reasons": candidate_reasons,
+                "candidate_delivery_ids": {
+                    f"{candidate.ad_variant_id}@{candidate.scope_id}": candidate.delivery_ids
+                    for candidate in candidates
+                },
+                "media_analysis": media_trace,
+                "llm_usage": self.usage_report,
+            },
         }
+        return plan

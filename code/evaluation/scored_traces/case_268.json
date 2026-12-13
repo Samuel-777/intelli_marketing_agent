@@ -29,7 +29,7 @@
         "scope": {
           "scope_id": "scope_1196"
         },
-        "allocation_usd": "130.0"
+        "allocation_usd": "130.00"
       }
     ],
     "decision_metrics": [
@@ -39,21 +39,26 @@
           "scope_id": "scope_1196"
         },
         "spend_usd": "419.46",
-        "qualifying_outcomes": 113,
+        "qualifying_outcomes": 47,
+        "delivery_ids": [
+          "delivery_2122"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 3.71,
+          "value": "8.92",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "workflow_verification_failure_rate",
-          "value": 8.2,
+          "value": "8.20",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 12.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "12",
+          "meets_limit": true,
+          "numerator": 25,
+          "denominator": 305
         }
       },
       {
@@ -62,27 +67,31 @@
           "scope_id": "scope_1196"
         },
         "spend_usd": "419.46",
-        "qualifying_outcomes": 130,
+        "qualifying_outcomes": 64,
+        "delivery_ids": [
+          "delivery_2123"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 3.23,
+          "value": "6.55",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "workflow_verification_failure_rate",
-          "value": 8.16,
+          "value": "8.16",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 12.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "12",
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 294
         }
       }
     ],
     "comparisons": [
       {
-        "status": "analyzed",
         "comparison_id": "ab-test_268",
         "arms": [
           "arm_01",
@@ -94,42 +103,154 @@
         "held_fixed": [
           "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed."
         ],
-        "finding": "Completed comparison ab-test_268 is available by 2026-11-13; inspect arm outcomes before changing the rollout."
+        "arm_results": [
+          {
+            "arm_id": "arm_01",
+            "delivery_ids": [
+              "delivery_2123"
+            ],
+            "status": "ready",
+            "outcome_status": "confirmed",
+            "secondary_status": "confirmed",
+            "qualifying_outcomes": 64,
+            "clicks": 1002,
+            "impressions": 32470,
+            "spend_usd": "419.46",
+            "cost_per_outcome_usd": "6.5540625",
+            "outcome_rate": 0.06387225548902195,
+            "secondary_numerator": 24,
+            "secondary_denominator": 294,
+            "secondary_rate_pct": "8.163265306122448979591836735",
+            "secondary_meets_limit": true,
+            "report_ids": [
+              "outcome-report_5239",
+              "secondary-report_2171"
+            ],
+            "outcome_rate_ci_95": [
+              0.05033489334243623,
+              0.08074089167767279
+            ]
+          },
+          {
+            "arm_id": "arm_02",
+            "delivery_ids": [
+              "delivery_2122"
+            ],
+            "status": "ready",
+            "outcome_status": "confirmed",
+            "secondary_status": "confirmed",
+            "qualifying_outcomes": 47,
+            "clicks": 897,
+            "impressions": 28952,
+            "spend_usd": "419.46",
+            "cost_per_outcome_usd": "8.924680851063829787234042553",
+            "outcome_rate": 0.05239687848383501,
+            "secondary_numerator": 25,
+            "secondary_denominator": 305,
+            "secondary_rate_pct": "8.196721311475409836065573770",
+            "secondary_meets_limit": true,
+            "report_ids": [
+              "outcome-report_5238",
+              "secondary-report_2170"
+            ],
+            "outcome_rate_ci_95": [
+              0.039630038871993185,
+              0.06898114666200737
+            ]
+          }
+        ],
+        "status": "analyzed",
+        "sample_adequacy": {
+          "adequate": true,
+          "minimum_clicks_per_arm": 30,
+          "observed_minimum_clicks": 897
+        },
+        "absolute_lift": -0.011475377005186943,
+        "absolute_lift_ci_95": [
+          -0.03263059103245583,
+          0.00993252165146202
+        ],
+        "relative_lift": -0.1796613712374581,
+        "p_value_two_sided": 0.32732712079707404,
+        "statistically_significant_at_0_05": false,
+        "significance_test": "two-sided Fisher exact test",
+        "difference_interval": "95% Newcombe-Wilson interval",
+        "finding": "Outcome rate per click was 0.0639 for arm_01 and 0.0524 for arm_02; absolute lift (second minus first) -0.0115, 95% CI [-0.0326, 0.0099], two-sided p=0.3273. The data do not establish a statistically significant difference; the exact test and difference interval are both considered."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "current funded creative",
+          "one controlled creative edit"
+        ],
+        "varied": [
+          "video opening"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "offer",
+          "copy",
+          "CTA",
+          "spend"
+        ],
+        "decision_rule": "Adopt the edit only if it improves first_verified_assigned_workflow_after_install and workflow_verification_failure_rate meets <= 12% after both arms settle."
       }
     ]
   },
   "evidence_references": [
     {
-      "source_id": "case_268",
-      "detail": "cost_per_outcome for first_verified_assigned_workflow_after_install; budget 130 USD; cutoff 2026-11-13; workflow_verification_failure_rate limit <= 12%"
+      "source_id": "ab-test_268",
+      "detail": "Completed comparison assignments and analysis status analyzed as of 2026-11-13."
     },
     {
-      "source_id": "campaign_30",
-      "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+      "source_id": "ad-limit_831",
+      "detail": "Effective ad/scope cap for ad_202 in scope_1196: 130.0 USD; Signed trafficking handoff for both trial variants in this placement. The onboarding slot needs the actual automation setup dialog and its trigger fields. Showing generated notes alone cannot fill it. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
+    },
+    {
+      "source_id": "ad-limit_832",
+      "detail": "Effective ad/scope cap for ad_203 in scope_1196: 130.0 USD; Signed trafficking handoff for both trial variants in this placement. The onboarding slot needs the actual automation setup dialog and its trigger fields. Showing generated notes alone cannot fill it. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
+    },
+    {
+      "source_id": "ad_202",
+      "detail": "Creative catalog record for ad_202: ad copy and CTA; asset=media/github/automate-release-notes-1123269653856922.mp4."
+    },
+    {
+      "source_id": "ad_203",
+      "detail": "Creative catalog record for ad_203: ad copy and CTA; asset=media/github/automate-release-notes-1123269653856922.mp4."
+    },
+    {
+      "source_id": "case_268",
+      "detail": "Request objective=cost_per_outcome; budget=130; cutoff=2026-11-13; secondary constraint=workflow_verification_failure_rate <= 12."
     },
     {
       "source_id": "delivery_2122",
-      "detail": "ad_202 delivery in scope scope_1196; 419.46 USD observed spend"
-    },
-    {
-      "source_id": "outcome-report_5238",
-      "detail": "113 confirmed qualifying outcomes"
-    },
-    {
-      "source_id": "secondary-report_2170",
-      "detail": "25 of 305 settled workflow_verification_failure_rate observations"
+      "detail": "ad_202 delivered in scope_1196 on 2026-10-27; spend=419.46 USD, clicks=897, impressions=28952."
     },
     {
       "source_id": "delivery_2123",
-      "detail": "ad_203 delivery in scope scope_1196; 419.46 USD observed spend"
+      "detail": "ad_203 delivered in scope_1196 on 2026-10-27; spend=419.46 USD, clicks=1002, impressions=32470."
+    },
+    {
+      "source_id": "outcome-report_5238",
+      "detail": "Latest outcome record for ad_202 in scope_1196 as of 2026-11-13; aggregate qualifying outcomes=47, status=confirmed."
     },
     {
       "source_id": "outcome-report_5239",
-      "detail": "130 confirmed qualifying outcomes"
+      "detail": "Latest outcome record for ad_203 in scope_1196 as of 2026-11-13; aggregate qualifying outcomes=64, status=confirmed."
+    },
+    {
+      "source_id": "secondary-report_2170",
+      "detail": "Latest workflow_verification_failure_rate record for ad_202 in scope_1196; counts=25/305, status=confirmed."
     },
     {
       "source_id": "secondary-report_2171",
-      "detail": "24 of 294 settled workflow_verification_failure_rate observations"
+      "detail": "Latest workflow_verification_failure_rate record for ad_203 in scope_1196; counts=24/294, status=confirmed."
+    },
+    {
+      "source_id": "video-segment_568",
+      "detail": "Video segment 00:09–00:10 has 50 CTA clicks; supports a controlled opening-position test, not a claim about scene meaning."
     }
   ],
   "plan": {
@@ -140,10 +261,10 @@
         "scope": {
           "scope_id": "scope_1196"
         },
-        "allocation_usd": "130.0"
+        "allocation_usd": "130.00"
       }
     ],
-    "unallocated_budget_usd": "0.0",
+    "unallocated_budget_usd": "0.00",
     "decision_metrics_json": [
       {
         "ad_variant_id": "ad_202",
@@ -151,21 +272,26 @@
           "scope_id": "scope_1196"
         },
         "spend_usd": "419.46",
-        "qualifying_outcomes": 113,
+        "qualifying_outcomes": 47,
+        "delivery_ids": [
+          "delivery_2122"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 3.71,
+          "value": "8.92",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "workflow_verification_failure_rate",
-          "value": 8.2,
+          "value": "8.20",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 12.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "12",
+          "meets_limit": true,
+          "numerator": 25,
+          "denominator": 305
         }
       },
       {
@@ -174,21 +300,26 @@
           "scope_id": "scope_1196"
         },
         "spend_usd": "419.46",
-        "qualifying_outcomes": 130,
+        "qualifying_outcomes": 64,
+        "delivery_ids": [
+          "delivery_2123"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 3.23,
+          "value": "6.55",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "workflow_verification_failure_rate",
-          "value": 8.16,
+          "value": "8.16",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 12.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "12",
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 294
         }
       }
     ],
@@ -196,15 +327,14 @@
       {
         "ad_variant_id": "ad_203",
         "element": "video opening",
-        "proposed_change": "Keep the currently supported ad creative; test only one isolated change before expanding spend.",
-        "reference": "Run the assigned GitHub Copilot release-notes workflow and verify the result in your practice organization.",
-        "reason": "Recommendation is limited to evidence available by the cutoff.",
-        "source_id": "ad_203"
+        "proposed_change": "Test opening with the existing video segment at 00:09–00:10; it recorded 50 CTA clicks in the supplied segment report. Keep audience, placement, offer, copy, and CTA fixed.",
+        "reference": "00:09–00:10",
+        "reason": "The recommendation uses observed segment engagement; local metadata inspection does not establish semantic scene content.",
+        "source_id": "video-segment_568"
       }
     ],
     "comparisons_json": [
       {
-        "status": "analyzed",
         "comparison_id": "ab-test_268",
         "arms": [
           "arm_01",
@@ -216,44 +346,220 @@
         "held_fixed": [
           "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed."
         ],
-        "finding": "Completed comparison ab-test_268 is available by 2026-11-13; inspect arm outcomes before changing the rollout."
+        "arm_results": [
+          {
+            "arm_id": "arm_01",
+            "delivery_ids": [
+              "delivery_2123"
+            ],
+            "status": "ready",
+            "outcome_status": "confirmed",
+            "secondary_status": "confirmed",
+            "qualifying_outcomes": 64,
+            "clicks": 1002,
+            "impressions": 32470,
+            "spend_usd": "419.46",
+            "cost_per_outcome_usd": "6.5540625",
+            "outcome_rate": 0.06387225548902195,
+            "secondary_numerator": 24,
+            "secondary_denominator": 294,
+            "secondary_rate_pct": "8.163265306122448979591836735",
+            "secondary_meets_limit": true,
+            "report_ids": [
+              "outcome-report_5239",
+              "secondary-report_2171"
+            ],
+            "outcome_rate_ci_95": [
+              0.05033489334243623,
+              0.08074089167767279
+            ]
+          },
+          {
+            "arm_id": "arm_02",
+            "delivery_ids": [
+              "delivery_2122"
+            ],
+            "status": "ready",
+            "outcome_status": "confirmed",
+            "secondary_status": "confirmed",
+            "qualifying_outcomes": 47,
+            "clicks": 897,
+            "impressions": 28952,
+            "spend_usd": "419.46",
+            "cost_per_outcome_usd": "8.924680851063829787234042553",
+            "outcome_rate": 0.05239687848383501,
+            "secondary_numerator": 25,
+            "secondary_denominator": 305,
+            "secondary_rate_pct": "8.196721311475409836065573770",
+            "secondary_meets_limit": true,
+            "report_ids": [
+              "outcome-report_5238",
+              "secondary-report_2170"
+            ],
+            "outcome_rate_ci_95": [
+              0.039630038871993185,
+              0.06898114666200737
+            ]
+          }
+        ],
+        "status": "analyzed",
+        "sample_adequacy": {
+          "adequate": true,
+          "minimum_clicks_per_arm": 30,
+          "observed_minimum_clicks": 897
+        },
+        "absolute_lift": -0.011475377005186943,
+        "absolute_lift_ci_95": [
+          -0.03263059103245583,
+          0.00993252165146202
+        ],
+        "relative_lift": -0.1796613712374581,
+        "p_value_two_sided": 0.32732712079707404,
+        "statistically_significant_at_0_05": false,
+        "significance_test": "two-sided Fisher exact test",
+        "difference_interval": "95% Newcombe-Wilson interval",
+        "finding": "Outcome rate per click was 0.0639 for arm_01 and 0.0524 for arm_02; absolute lift (second minus first) -0.0115, 95% CI [-0.0326, 0.0099], two-sided p=0.3273. The data do not establish a statistically significant difference; the exact test and difference interval are both considered."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "current funded creative",
+          "one controlled creative edit"
+        ],
+        "varied": [
+          "video opening"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "offer",
+          "copy",
+          "CTA",
+          "spend"
+        ],
+        "decision_rule": "Adopt the edit only if it improves first_verified_assigned_workflow_after_install and workflow_verification_failure_rate meets <= 12% after both arms settle."
       }
     ],
     "evidence_refs_json": [
       {
-        "source_id": "case_268",
-        "detail": "cost_per_outcome for first_verified_assigned_workflow_after_install; budget 130 USD; cutoff 2026-11-13; workflow_verification_failure_rate limit <= 12%"
+        "source_id": "ab-test_268",
+        "detail": "Completed comparison assignments and analysis status analyzed as of 2026-11-13."
       },
       {
-        "source_id": "campaign_30",
-        "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+        "source_id": "ad-limit_831",
+        "detail": "Effective ad/scope cap for ad_202 in scope_1196: 130.0 USD; Signed trafficking handoff for both trial variants in this placement. The onboarding slot needs the actual automation setup dialog and its trigger fields. Showing generated notes alone cannot fill it. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
+      },
+      {
+        "source_id": "ad-limit_832",
+        "detail": "Effective ad/scope cap for ad_203 in scope_1196: 130.0 USD; Signed trafficking handoff for both trial variants in this placement. The onboarding slot needs the actual automation setup dialog and its trigger fields. Showing generated notes alone cannot fill it. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
+      },
+      {
+        "source_id": "ad_202",
+        "detail": "Creative catalog record for ad_202: ad copy and CTA; asset=media/github/automate-release-notes-1123269653856922.mp4."
+      },
+      {
+        "source_id": "ad_203",
+        "detail": "Creative catalog record for ad_203: ad copy and CTA; asset=media/github/automate-release-notes-1123269653856922.mp4."
+      },
+      {
+        "source_id": "case_268",
+        "detail": "Request objective=cost_per_outcome; budget=130; cutoff=2026-11-13; secondary constraint=workflow_verification_failure_rate <= 12."
       },
       {
         "source_id": "delivery_2122",
-        "detail": "ad_202 delivery in scope scope_1196; 419.46 USD observed spend"
-      },
-      {
-        "source_id": "outcome-report_5238",
-        "detail": "113 confirmed qualifying outcomes"
-      },
-      {
-        "source_id": "secondary-report_2170",
-        "detail": "25 of 305 settled workflow_verification_failure_rate observations"
+        "detail": "ad_202 delivered in scope_1196 on 2026-10-27; spend=419.46 USD, clicks=897, impressions=28952."
       },
       {
         "source_id": "delivery_2123",
-        "detail": "ad_203 delivery in scope scope_1196; 419.46 USD observed spend"
+        "detail": "ad_203 delivered in scope_1196 on 2026-10-27; spend=419.46 USD, clicks=1002, impressions=32470."
+      },
+      {
+        "source_id": "outcome-report_5238",
+        "detail": "Latest outcome record for ad_202 in scope_1196 as of 2026-11-13; aggregate qualifying outcomes=47, status=confirmed."
       },
       {
         "source_id": "outcome-report_5239",
-        "detail": "130 confirmed qualifying outcomes"
+        "detail": "Latest outcome record for ad_203 in scope_1196 as of 2026-11-13; aggregate qualifying outcomes=64, status=confirmed."
+      },
+      {
+        "source_id": "secondary-report_2170",
+        "detail": "Latest workflow_verification_failure_rate record for ad_202 in scope_1196; counts=25/305, status=confirmed."
       },
       {
         "source_id": "secondary-report_2171",
-        "detail": "24 of 294 settled workflow_verification_failure_rate observations"
+        "detail": "Latest workflow_verification_failure_rate record for ad_203 in scope_1196; counts=24/294, status=confirmed."
+      },
+      {
+        "source_id": "video-segment_568",
+        "detail": "Video segment 00:09–00:10 has 50 CTA clicks; supports a controlled opening-position test, not a claim about scene meaning."
       }
     ],
-    "rationale": "Allocate 130 USD across confirmed eligible placements. The plan optimizes cost_per_outcome for first_verified_assigned_workflow_after_install while requiring workflow_verification_failure_rate <= 12%."
+    "rationale": "Funded ad_203 in scope_1196 for $130.00. Candidate review: selected: confirmed outcome, passing secondary constraint, and supported primary metric. The plan optimizes cost_per_outcome for first_verified_assigned_workflow_after_install, applies the workflow_verification_failure_rate <= 12% constraint, allocates $130.00, and leaves $0.00 unallocated.",
+    "_trace": {
+      "interpretation": {
+        "minimum_confirmed_outcomes": null,
+        "requires_full_block": false,
+        "max_placements": null,
+        "project_block_outcomes": false,
+        "unit_value_by_ad": {},
+        "interpretation_evidence": {}
+      },
+      "candidate_reasons": {
+        "ad_203@scope_1196": "selected: confirmed outcome, passing secondary constraint, and supported primary metric"
+      },
+      "candidate_delivery_ids": {
+        "ad_202@scope_1196": [
+          "delivery_2122"
+        ],
+        "ad_203@scope_1196": [
+          "delivery_2123"
+        ]
+      },
+      "media_analysis": {
+        "ad_203": {
+          "status": "readable",
+          "media_path": "media/github/automate-release-notes-1123269653856922.mp4",
+          "media_type": "video",
+          "width": 360,
+          "height": 360,
+          "fps": 30.0,
+          "frame_count": 359,
+          "duration_seconds": 11.966666666666667,
+          "sampled_frames": [
+            {
+              "frame_index": 0,
+              "timestamp_seconds": 0.0,
+              "width": 360,
+              "height": 360
+            },
+            {
+              "frame_index": 179,
+              "timestamp_seconds": 5.966666666666667,
+              "width": 360,
+              "height": 360
+            },
+            {
+              "frame_index": 358,
+              "timestamp_seconds": 11.933333333333334,
+              "width": 360,
+              "height": 360
+            }
+          ],
+          "semantic_analysis": "not_run",
+          "file_size_bytes": 206824
+        }
+      },
+      "llm_usage": {
+        "provider": null,
+        "model": null,
+        "model_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": null,
+        "status": "disabled by configuration"
+      }
+    }
   },
   "evaluator": {
     "case_id": "case_268",
@@ -270,7 +576,7 @@
       "total allocation is within the request budget",
       "allocation uses eligible scope scope_1196",
       "allocation is within scope spend limit for scope_1196",
-      "8 distinct evidence source(s) cited"
+      "13 distinct evidence source(s) cited"
     ],
     "failures": []
   }

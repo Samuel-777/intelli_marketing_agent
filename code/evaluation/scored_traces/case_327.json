@@ -29,7 +29,7 @@
         "scope": {
           "scope_id": "scope_492"
         },
-        "allocation_usd": "60.0"
+        "allocation_usd": "60.00"
       }
     ],
     "decision_metrics": [
@@ -39,21 +39,26 @@
           "scope_id": "scope_492"
         },
         "spend_usd": "82.23",
-        "qualifying_outcomes": 0,
+        "qualifying_outcomes": null,
+        "delivery_ids": [
+          "delivery_1064"
+        ],
         "primary": {
           "name": "cost_per_outcome",
           "value": null,
           "unit": "USD",
-          "status": "confirmed"
+          "status": "pending"
         },
         "secondary": {
           "name": "first_order_delivery_failure_rate",
-          "value": 7.08,
+          "value": "7.08",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 10.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "10",
+          "meets_limit": true,
+          "numerator": 8,
+          "denominator": 113
         }
       },
       {
@@ -63,20 +68,25 @@
         },
         "spend_usd": "82.23",
         "qualifying_outcomes": 13,
+        "delivery_ids": [
+          "delivery_1065"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 6.33,
+          "value": "6.33",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "first_order_delivery_failure_rate",
-          "value": 8.22,
+          "value": "8.22",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 10.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "10",
+          "meets_limit": true,
+          "numerator": 6,
+          "denominator": 73
         }
       }
     ],
@@ -84,36 +94,44 @@
   },
   "evidence_references": [
     {
-      "source_id": "case_327",
-      "detail": "cost_per_outcome for first_paid_delivered_eligible_app_order; budget 120 USD; cutoff 2026-11-17; first_order_delivery_failure_rate limit <= 10%"
+      "source_id": "ad-limit_104",
+      "detail": "Effective ad/scope cap for ad_86 in scope_492: 60.0 USD; Current approved ceiling for this delivery line."
     },
     {
-      "source_id": "campaign_19",
-      "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+      "source_id": "ad_85",
+      "detail": "Creative catalog record for ad_85: ad copy and CTA; asset=media/flipkart/apparel-first-order-2747340085716616.jpg."
+    },
+    {
+      "source_id": "ad_86",
+      "detail": "Creative catalog record for ad_86: ad copy and CTA; asset=media/flipkart/pet-accessory-first-order-4829636330599991.jpg."
+    },
+    {
+      "source_id": "case_327",
+      "detail": "Request objective=cost_per_outcome; budget=120; cutoff=2026-11-17; secondary constraint=first_order_delivery_failure_rate <= 10."
     },
     {
       "source_id": "delivery_1064",
-      "detail": "ad_85 delivery in scope scope_492; 82.23 USD observed spend"
-    },
-    {
-      "source_id": "outcome-report_2206",
-      "detail": "Qualifying outcome evidence is pending"
-    },
-    {
-      "source_id": "secondary-report_1133",
-      "detail": "8 of 113 settled first_order_delivery_failure_rate observations"
+      "detail": "ad_85 delivered in scope_492 on 2026-11-06; spend=82.23 USD, clicks=406, impressions=14999."
     },
     {
       "source_id": "delivery_1065",
-      "detail": "ad_86 delivery in scope scope_492; 82.23 USD observed spend"
+      "detail": "ad_86 delivered in scope_492 on 2026-11-06; spend=82.23 USD, clicks=363, impressions=12154."
     },
     {
       "source_id": "outcome-report_2205",
-      "detail": "13 confirmed qualifying outcomes"
+      "detail": "Latest outcome record for ad_86 in scope_492 as of 2026-11-17; aggregate qualifying outcomes=13, status=confirmed."
+    },
+    {
+      "source_id": "outcome-report_2206",
+      "detail": "Latest outcome record for ad_85 in scope_492 as of 2026-11-17; aggregate qualifying outcomes=None, status=pending."
+    },
+    {
+      "source_id": "secondary-report_1133",
+      "detail": "Latest first_order_delivery_failure_rate record for ad_85 in scope_492; counts=8/113, status=confirmed."
     },
     {
       "source_id": "secondary-report_1134",
-      "detail": "6 of 73 settled first_order_delivery_failure_rate observations"
+      "detail": "Latest first_order_delivery_failure_rate record for ad_86 in scope_492; counts=6/73, status=confirmed."
     }
   ],
   "plan": {
@@ -124,10 +142,10 @@
         "scope": {
           "scope_id": "scope_492"
         },
-        "allocation_usd": "60.0"
+        "allocation_usd": "60.00"
       }
     ],
-    "unallocated_budget_usd": "60.0",
+    "unallocated_budget_usd": "60.00",
     "decision_metrics_json": [
       {
         "ad_variant_id": "ad_85",
@@ -135,21 +153,26 @@
           "scope_id": "scope_492"
         },
         "spend_usd": "82.23",
-        "qualifying_outcomes": 0,
+        "qualifying_outcomes": null,
+        "delivery_ids": [
+          "delivery_1064"
+        ],
         "primary": {
           "name": "cost_per_outcome",
           "value": null,
           "unit": "USD",
-          "status": "confirmed"
+          "status": "pending"
         },
         "secondary": {
           "name": "first_order_delivery_failure_rate",
-          "value": 7.08,
+          "value": "7.08",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 10.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "10",
+          "meets_limit": true,
+          "numerator": 8,
+          "denominator": 113
         }
       },
       {
@@ -159,20 +182,25 @@
         },
         "spend_usd": "82.23",
         "qualifying_outcomes": 13,
+        "delivery_ids": [
+          "delivery_1065"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 6.33,
+          "value": "6.33",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "first_order_delivery_failure_rate",
-          "value": 8.22,
+          "value": "8.22",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 10.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "10",
+          "meets_limit": true,
+          "numerator": 6,
+          "denominator": 73
         }
       }
     ],
@@ -180,39 +208,79 @@
     "comparisons_json": [],
     "evidence_refs_json": [
       {
-        "source_id": "case_327",
-        "detail": "cost_per_outcome for first_paid_delivered_eligible_app_order; budget 120 USD; cutoff 2026-11-17; first_order_delivery_failure_rate limit <= 10%"
+        "source_id": "ad-limit_104",
+        "detail": "Effective ad/scope cap for ad_86 in scope_492: 60.0 USD; Current approved ceiling for this delivery line."
       },
       {
-        "source_id": "campaign_19",
-        "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+        "source_id": "ad_85",
+        "detail": "Creative catalog record for ad_85: ad copy and CTA; asset=media/flipkart/apparel-first-order-2747340085716616.jpg."
+      },
+      {
+        "source_id": "ad_86",
+        "detail": "Creative catalog record for ad_86: ad copy and CTA; asset=media/flipkart/pet-accessory-first-order-4829636330599991.jpg."
+      },
+      {
+        "source_id": "case_327",
+        "detail": "Request objective=cost_per_outcome; budget=120; cutoff=2026-11-17; secondary constraint=first_order_delivery_failure_rate <= 10."
       },
       {
         "source_id": "delivery_1064",
-        "detail": "ad_85 delivery in scope scope_492; 82.23 USD observed spend"
-      },
-      {
-        "source_id": "outcome-report_2206",
-        "detail": "Qualifying outcome evidence is pending"
-      },
-      {
-        "source_id": "secondary-report_1133",
-        "detail": "8 of 113 settled first_order_delivery_failure_rate observations"
+        "detail": "ad_85 delivered in scope_492 on 2026-11-06; spend=82.23 USD, clicks=406, impressions=14999."
       },
       {
         "source_id": "delivery_1065",
-        "detail": "ad_86 delivery in scope scope_492; 82.23 USD observed spend"
+        "detail": "ad_86 delivered in scope_492 on 2026-11-06; spend=82.23 USD, clicks=363, impressions=12154."
       },
       {
         "source_id": "outcome-report_2205",
-        "detail": "13 confirmed qualifying outcomes"
+        "detail": "Latest outcome record for ad_86 in scope_492 as of 2026-11-17; aggregate qualifying outcomes=13, status=confirmed."
+      },
+      {
+        "source_id": "outcome-report_2206",
+        "detail": "Latest outcome record for ad_85 in scope_492 as of 2026-11-17; aggregate qualifying outcomes=None, status=pending."
+      },
+      {
+        "source_id": "secondary-report_1133",
+        "detail": "Latest first_order_delivery_failure_rate record for ad_85 in scope_492; counts=8/113, status=confirmed."
       },
       {
         "source_id": "secondary-report_1134",
-        "detail": "6 of 73 settled first_order_delivery_failure_rate observations"
+        "detail": "Latest first_order_delivery_failure_rate record for ad_86 in scope_492; counts=6/73, status=confirmed."
       }
     ],
-    "rationale": "Allocate 60 USD across confirmed eligible placements. The plan optimizes cost_per_outcome for first_paid_delivered_eligible_app_order while requiring first_order_delivery_failure_rate <= 10%."
+    "rationale": "Funded ad_86 in scope_492 for $60.00. Candidate review: qualifying outcomes are pending; selected: confirmed outcome, passing secondary constraint, and supported primary metric. The plan optimizes cost_per_outcome for first_paid_delivered_eligible_app_order, applies the first_order_delivery_failure_rate <= 10% constraint, allocates $60.00, and leaves $60.00 unallocated.",
+    "_trace": {
+      "interpretation": {
+        "minimum_confirmed_outcomes": 11,
+        "requires_full_block": false,
+        "max_placements": null,
+        "project_block_outcomes": false,
+        "unit_value_by_ad": {},
+        "interpretation_evidence": {}
+      },
+      "candidate_reasons": {
+        "ad_85@scope_492": "qualifying outcomes are pending",
+        "ad_86@scope_492": "selected: confirmed outcome, passing secondary constraint, and supported primary metric"
+      },
+      "candidate_delivery_ids": {
+        "ad_85@scope_492": [
+          "delivery_1064"
+        ],
+        "ad_86@scope_492": [
+          "delivery_1065"
+        ]
+      },
+      "media_analysis": {},
+      "llm_usage": {
+        "provider": null,
+        "model": null,
+        "model_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": null,
+        "status": "disabled by configuration"
+      }
+    }
   },
   "evaluator": {
     "case_id": "case_327",
@@ -229,7 +297,7 @@
       "total allocation is within the request budget",
       "allocation uses eligible scope scope_492",
       "allocation is within scope spend limit for scope_492",
-      "8 distinct evidence source(s) cited"
+      "10 distinct evidence source(s) cited"
     ],
     "failures": []
   }

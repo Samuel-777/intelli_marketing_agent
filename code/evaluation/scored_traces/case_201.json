@@ -29,14 +29,14 @@
         "scope": {
           "scope_id": "scope_760"
         },
-        "allocation_usd": "80.0"
+        "allocation_usd": "80.00"
       },
       {
         "ad_variant_id": "ad_42",
         "scope": {
           "scope_id": "scope_761"
         },
-        "allocation_usd": "35.0"
+        "allocation_usd": "35.00"
       }
     ],
     "decision_metrics": [
@@ -47,20 +47,25 @@
         },
         "spend_usd": "1242.56",
         "qualifying_outcomes": 224,
+        "delivery_ids": [
+          "delivery_1476"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 5.55,
+          "value": "5.55",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "eligible_fold8_return_rate",
-          "value": 7.06,
+          "value": "7.06",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 10.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "10",
+          "meets_limit": true,
+          "numerator": 84,
+          "denominator": 1190
         }
       },
       {
@@ -70,20 +75,25 @@
         },
         "spend_usd": "1242.56",
         "qualifying_outcomes": 128,
+        "delivery_ids": [
+          "delivery_1477"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 9.71,
+          "value": "9.71",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "eligible_fold8_return_rate",
-          "value": 6.25,
+          "value": "6.25",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 10.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "10",
+          "meets_limit": true,
+          "numerator": 64,
+          "denominator": 1024
         }
       },
       {
@@ -93,90 +103,86 @@
         },
         "spend_usd": "1320.16",
         "qualifying_outcomes": 80,
+        "delivery_ids": [
+          "delivery_1478"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 16.5,
+          "value": "16.50",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "eligible_fold8_return_rate",
-          "value": 7.25,
+          "value": "7.25",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 10.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "10",
+          "meets_limit": true,
+          "numerator": 75,
+          "denominator": 1035
         }
       }
     ],
-    "comparisons": [
-      {
-        "status": "proposed",
-        "comparison_id": null,
-        "arms": [
-          "current creative",
-          "single proposed edit"
-        ],
-        "varied": [
-          "one isolated creative element"
-        ],
-        "held_fixed": [
-          "audience",
-          "placement",
-          "offer",
-          "copy",
-          "CTA",
-          "spend"
-        ],
-        "decision_rule": "Switch only if the edit improves retained_eligible_fold8_switcher_order and eligible_fold8_return_rate meets <= 10%."
-      }
-    ]
+    "comparisons": []
   },
   "evidence_references": [
     {
-      "source_id": "case_201",
-      "detail": "cost_per_outcome for retained_eligible_fold8_switcher_order; budget 160 USD; cutoff 2026-03-25; eligible_fold8_return_rate limit <= 10%"
+      "source_id": "ad-limit_208",
+      "detail": "Effective ad/scope cap for ad_41 in scope_760: 80.0 USD; Placement approval for this variant and segment."
     },
     {
-      "source_id": "campaign_09",
-      "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+      "source_id": "ad-limit_209",
+      "detail": "Effective ad/scope cap for ad_42 in scope_760: 80.0 USD; Placement approval for this variant and segment."
+    },
+    {
+      "source_id": "ad_41",
+      "detail": "Creative catalog record for ad_41: ad copy and CTA; asset=media/samsung/fold8-keep-group-chats-1127073049896464.mp4."
+    },
+    {
+      "source_id": "ad_42",
+      "detail": "Creative catalog record for ad_42: ad copy and CTA; asset=media/samsung/fold8-quick-share-2640137879781161.mp4."
+    },
+    {
+      "source_id": "case_201",
+      "detail": "Request objective=cost_per_outcome; budget=160; cutoff=2026-03-25; secondary constraint=eligible_fold8_return_rate <= 10."
     },
     {
       "source_id": "delivery_1476",
-      "detail": "ad_41 delivery in scope scope_760; 1242.56 USD observed spend"
-    },
-    {
-      "source_id": "outcome-report_3105",
-      "detail": "224 confirmed qualifying outcomes"
-    },
-    {
-      "source_id": "secondary-report_1545",
-      "detail": "84 of 1190 settled eligible_fold8_return_rate observations"
+      "detail": "ad_41 delivered in scope_760 on 2026-03-11; spend=1242.56 USD, clicks=4467, impressions=82882."
     },
     {
       "source_id": "delivery_1477",
-      "detail": "ad_42 delivery in scope scope_760; 1242.56 USD observed spend"
-    },
-    {
-      "source_id": "outcome-report_3107",
-      "detail": "128 confirmed qualifying outcomes"
-    },
-    {
-      "source_id": "secondary-report_1546",
-      "detail": "64 of 1024 settled eligible_fold8_return_rate observations"
+      "detail": "ad_42 delivered in scope_760 on 2026-03-11; spend=1242.56 USD, clicks=4525, impressions=102656."
     },
     {
       "source_id": "delivery_1478",
-      "detail": "ad_42 delivery in scope scope_761; 1320.16 USD observed spend"
+      "detail": "ad_42 delivered in scope_761 on 2026-03-11; spend=1320.16 USD, clicks=3432, impressions=89092."
+    },
+    {
+      "source_id": "outcome-report_3105",
+      "detail": "Latest outcome record for ad_41 in scope_760 as of 2026-03-25; aggregate qualifying outcomes=224, status=confirmed."
+    },
+    {
+      "source_id": "outcome-report_3107",
+      "detail": "Latest outcome record for ad_42 in scope_760 as of 2026-03-25; aggregate qualifying outcomes=128, status=confirmed."
     },
     {
       "source_id": "outcome-report_3109",
-      "detail": "80 confirmed qualifying outcomes"
+      "detail": "Latest outcome record for ad_42 in scope_761 as of 2026-03-25; aggregate qualifying outcomes=80, status=confirmed."
+    },
+    {
+      "source_id": "secondary-report_1545",
+      "detail": "Latest eligible_fold8_return_rate record for ad_41 in scope_760; counts=84/1190, status=confirmed."
+    },
+    {
+      "source_id": "secondary-report_1546",
+      "detail": "Latest eligible_fold8_return_rate record for ad_42 in scope_760; counts=64/1024, status=confirmed."
     },
     {
       "source_id": "secondary-report_1547",
-      "detail": "75 of 1035 settled eligible_fold8_return_rate observations"
+      "detail": "Latest eligible_fold8_return_rate record for ad_42 in scope_761; counts=75/1035, status=confirmed."
     }
   ],
   "plan": {
@@ -187,17 +193,17 @@
         "scope": {
           "scope_id": "scope_760"
         },
-        "allocation_usd": "80.0"
+        "allocation_usd": "80.00"
       },
       {
         "ad_variant_id": "ad_42",
         "scope": {
           "scope_id": "scope_761"
         },
-        "allocation_usd": "35.0"
+        "allocation_usd": "35.00"
       }
     ],
-    "unallocated_budget_usd": "45.0",
+    "unallocated_budget_usd": "45.00",
     "decision_metrics_json": [
       {
         "ad_variant_id": "ad_41",
@@ -206,20 +212,25 @@
         },
         "spend_usd": "1242.56",
         "qualifying_outcomes": 224,
+        "delivery_ids": [
+          "delivery_1476"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 5.55,
+          "value": "5.55",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "eligible_fold8_return_rate",
-          "value": 7.06,
+          "value": "7.06",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 10.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "10",
+          "meets_limit": true,
+          "numerator": 84,
+          "denominator": 1190
         }
       },
       {
@@ -229,20 +240,25 @@
         },
         "spend_usd": "1242.56",
         "qualifying_outcomes": 128,
+        "delivery_ids": [
+          "delivery_1477"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 9.71,
+          "value": "9.71",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "eligible_fold8_return_rate",
-          "value": 6.25,
+          "value": "6.25",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 10.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "10",
+          "meets_limit": true,
+          "numerator": 64,
+          "denominator": 1024
         }
       },
       {
@@ -252,110 +268,125 @@
         },
         "spend_usd": "1320.16",
         "qualifying_outcomes": 80,
+        "delivery_ids": [
+          "delivery_1478"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 16.5,
+          "value": "16.50",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "eligible_fold8_return_rate",
-          "value": 7.25,
+          "value": "7.25",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 10.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "10",
+          "meets_limit": true,
+          "numerator": 75,
+          "denominator": 1035
         }
       }
     ],
-    "creative_recommendations_json": [
-      {
-        "ad_variant_id": "ad_41",
-        "element": "video opening",
-        "proposed_change": "Keep the currently supported ad creative; test only one isolated change before expanding spend.",
-        "reference": "Curious what happens to your group chats when you switch? See how conversations carry over to the Galaxy Z Fold8.",
-        "reason": "Recommendation is limited to evidence available by the cutoff.",
-        "source_id": "ad_41"
-      },
-      {
-        "ad_variant_id": "ad_42",
-        "element": "video opening",
-        "proposed_change": "Keep the currently supported ad creative; test only one isolated change before expanding spend.",
-        "reference": "Share photos with your friends on different phones. See how Quick Share works on the Galaxy Z Fold8.",
-        "reason": "Recommendation is limited to evidence available by the cutoff.",
-        "source_id": "ad_42"
-      }
-    ],
-    "comparisons_json": [
-      {
-        "status": "proposed",
-        "comparison_id": null,
-        "arms": [
-          "current creative",
-          "single proposed edit"
-        ],
-        "varied": [
-          "one isolated creative element"
-        ],
-        "held_fixed": [
-          "audience",
-          "placement",
-          "offer",
-          "copy",
-          "CTA",
-          "spend"
-        ],
-        "decision_rule": "Switch only if the edit improves retained_eligible_fold8_switcher_order and eligible_fold8_return_rate meets <= 10%."
-      }
-    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
     "evidence_refs_json": [
       {
-        "source_id": "case_201",
-        "detail": "cost_per_outcome for retained_eligible_fold8_switcher_order; budget 160 USD; cutoff 2026-03-25; eligible_fold8_return_rate limit <= 10%"
+        "source_id": "ad-limit_208",
+        "detail": "Effective ad/scope cap for ad_41 in scope_760: 80.0 USD; Placement approval for this variant and segment."
       },
       {
-        "source_id": "campaign_09",
-        "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+        "source_id": "ad-limit_209",
+        "detail": "Effective ad/scope cap for ad_42 in scope_760: 80.0 USD; Placement approval for this variant and segment."
+      },
+      {
+        "source_id": "ad_41",
+        "detail": "Creative catalog record for ad_41: ad copy and CTA; asset=media/samsung/fold8-keep-group-chats-1127073049896464.mp4."
+      },
+      {
+        "source_id": "ad_42",
+        "detail": "Creative catalog record for ad_42: ad copy and CTA; asset=media/samsung/fold8-quick-share-2640137879781161.mp4."
+      },
+      {
+        "source_id": "case_201",
+        "detail": "Request objective=cost_per_outcome; budget=160; cutoff=2026-03-25; secondary constraint=eligible_fold8_return_rate <= 10."
       },
       {
         "source_id": "delivery_1476",
-        "detail": "ad_41 delivery in scope scope_760; 1242.56 USD observed spend"
-      },
-      {
-        "source_id": "outcome-report_3105",
-        "detail": "224 confirmed qualifying outcomes"
-      },
-      {
-        "source_id": "secondary-report_1545",
-        "detail": "84 of 1190 settled eligible_fold8_return_rate observations"
+        "detail": "ad_41 delivered in scope_760 on 2026-03-11; spend=1242.56 USD, clicks=4467, impressions=82882."
       },
       {
         "source_id": "delivery_1477",
-        "detail": "ad_42 delivery in scope scope_760; 1242.56 USD observed spend"
-      },
-      {
-        "source_id": "outcome-report_3107",
-        "detail": "128 confirmed qualifying outcomes"
-      },
-      {
-        "source_id": "secondary-report_1546",
-        "detail": "64 of 1024 settled eligible_fold8_return_rate observations"
+        "detail": "ad_42 delivered in scope_760 on 2026-03-11; spend=1242.56 USD, clicks=4525, impressions=102656."
       },
       {
         "source_id": "delivery_1478",
-        "detail": "ad_42 delivery in scope scope_761; 1320.16 USD observed spend"
+        "detail": "ad_42 delivered in scope_761 on 2026-03-11; spend=1320.16 USD, clicks=3432, impressions=89092."
+      },
+      {
+        "source_id": "outcome-report_3105",
+        "detail": "Latest outcome record for ad_41 in scope_760 as of 2026-03-25; aggregate qualifying outcomes=224, status=confirmed."
+      },
+      {
+        "source_id": "outcome-report_3107",
+        "detail": "Latest outcome record for ad_42 in scope_760 as of 2026-03-25; aggregate qualifying outcomes=128, status=confirmed."
       },
       {
         "source_id": "outcome-report_3109",
-        "detail": "80 confirmed qualifying outcomes"
+        "detail": "Latest outcome record for ad_42 in scope_761 as of 2026-03-25; aggregate qualifying outcomes=80, status=confirmed."
+      },
+      {
+        "source_id": "secondary-report_1545",
+        "detail": "Latest eligible_fold8_return_rate record for ad_41 in scope_760; counts=84/1190, status=confirmed."
+      },
+      {
+        "source_id": "secondary-report_1546",
+        "detail": "Latest eligible_fold8_return_rate record for ad_42 in scope_760; counts=64/1024, status=confirmed."
       },
       {
         "source_id": "secondary-report_1547",
-        "detail": "75 of 1035 settled eligible_fold8_return_rate observations"
+        "detail": "Latest eligible_fold8_return_rate record for ad_42 in scope_761; counts=75/1035, status=confirmed."
       }
     ],
-    "rationale": "Allocate 115 USD across confirmed eligible placements. The plan optimizes cost_per_outcome for retained_eligible_fold8_switcher_order while requiring eligible_fold8_return_rate <= 10%."
+    "rationale": "Funded ad_41 in scope_760 for $80.00, ad_42 in scope_761 for $35.00. Candidate review: selected: confirmed outcome, passing secondary constraint, and supported primary metric; no remaining budget under the applicable scope/ad caps. The plan optimizes cost_per_outcome for retained_eligible_fold8_switcher_order, applies the eligible_fold8_return_rate <= 10% constraint, allocates $115.00, and leaves $45.00 unallocated.",
+    "_trace": {
+      "interpretation": {
+        "minimum_confirmed_outcomes": null,
+        "requires_full_block": false,
+        "max_placements": null,
+        "project_block_outcomes": false,
+        "unit_value_by_ad": {},
+        "interpretation_evidence": {}
+      },
+      "candidate_reasons": {
+        "ad_41@scope_760": "selected: confirmed outcome, passing secondary constraint, and supported primary metric",
+        "ad_42@scope_760": "no remaining budget under the applicable scope/ad caps",
+        "ad_42@scope_761": "selected: confirmed outcome, passing secondary constraint, and supported primary metric"
+      },
+      "candidate_delivery_ids": {
+        "ad_41@scope_760": [
+          "delivery_1476"
+        ],
+        "ad_42@scope_760": [
+          "delivery_1477"
+        ],
+        "ad_42@scope_761": [
+          "delivery_1478"
+        ]
+      },
+      "media_analysis": {},
+      "llm_usage": {
+        "provider": null,
+        "model": null,
+        "model_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": null,
+        "status": "disabled by configuration"
+      }
+    }
   },
   "evaluator": {
     "case_id": "case_201",
@@ -374,7 +405,7 @@
       "allocation is within scope spend limit for scope_760",
       "allocation uses eligible scope scope_761",
       "allocation is within scope spend limit for scope_761",
-      "11 distinct evidence source(s) cited"
+      "14 distinct evidence source(s) cited"
     ],
     "failures": []
   }

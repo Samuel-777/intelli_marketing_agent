@@ -29,10 +29,39 @@
         "scope": {
           "scope_id": "scope_1455"
         },
-        "allocation_usd": "150.0"
+        "allocation_usd": "150.00"
       }
     ],
     "decision_metrics": [
+      {
+        "ad_variant_id": "ad_188",
+        "scope": {
+          "scope_id": "scope_1455"
+        },
+        "spend_usd": "115.62",
+        "qualifying_outcomes": 27,
+        "delivery_ids": [
+          "delivery_2473",
+          "delivery_2475"
+        ],
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": "4.28",
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": "8.41",
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": "10",
+          "meets_limit": true,
+          "numerator": 9,
+          "denominator": 107
+        }
+      },
       {
         "ad_variant_id": "ad_71",
         "scope": {
@@ -40,72 +69,30 @@
         },
         "spend_usd": "115.62",
         "qualifying_outcomes": 16,
+        "delivery_ids": [
+          "delivery_2472"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 7.23,
+          "value": "7.23",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "invalid_campaign_code_rate",
-          "value": 9.17,
+          "value": "9.17",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 10.0,
           "operator": "<=",
-          "meets_limit": true
-        }
-      },
-      {
-        "ad_variant_id": "ad_188",
-        "scope": {
-          "scope_id": "scope_1455"
-        },
-        "spend_usd": "69.37",
-        "qualifying_outcomes": 8,
-        "primary": {
-          "name": "cost_per_outcome",
-          "value": 8.67,
-          "unit": "USD",
-          "status": "confirmed"
-        },
-        "secondary": {
-          "name": "invalid_campaign_code_rate",
-          "value": 8.33,
-          "unit": "percent",
-          "status": "confirmed",
-          "limit": 10.0,
-          "operator": "<=",
-          "meets_limit": true
-        }
-      },
-      {
-        "ad_variant_id": "ad_188",
-        "scope": {
-          "scope_id": "scope_1455"
-        },
-        "spend_usd": "46.25",
-        "qualifying_outcomes": 19,
-        "primary": {
-          "name": "cost_per_outcome",
-          "value": 2.43,
-          "unit": "USD",
-          "status": "confirmed"
-        },
-        "secondary": {
-          "name": "invalid_campaign_code_rate",
-          "value": 8.51,
-          "unit": "percent",
-          "status": "confirmed",
-          "limit": 10.0,
-          "operator": "<=",
-          "meets_limit": true
+          "limit": "10",
+          "meets_limit": true,
+          "numerator": 10,
+          "denominator": 109
         }
       }
     ],
     "comparisons": [
       {
-        "status": "analyzed",
         "comparison_id": "ab-test_639",
         "arms": [
           "arm_01",
@@ -121,54 +108,137 @@
           "For the Amul treatment in Nashik, the matched conditions were audience eligibility, platform and placement, delivery dates, media asset, offer, destination, CTA label, and total arm spend. The placement was Facebook feed.",
           "The Amul control ran on Facebook feed in Nashik on 2026-05-11. Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, destination, CTA label, and total arm spend."
         ],
-        "finding": "Completed comparison ab-test_639 is available by 2026-05-22; inspect arm outcomes before changing the rollout."
+        "arm_results": [
+          {
+            "arm_id": "arm_01",
+            "delivery_ids": [
+              "delivery_2472"
+            ],
+            "status": "ready",
+            "outcome_status": "confirmed",
+            "secondary_status": "confirmed",
+            "qualifying_outcomes": 16,
+            "clicks": 689,
+            "impressions": 14790,
+            "spend_usd": "115.62",
+            "cost_per_outcome_usd": "7.22625",
+            "outcome_rate": 0.023222060957910014,
+            "secondary_numerator": 10,
+            "secondary_denominator": 109,
+            "secondary_rate_pct": "9.174311926605504587155963303",
+            "secondary_meets_limit": true,
+            "report_ids": [
+              "outcome-report_5180",
+              "secondary-report_2483"
+            ],
+            "outcome_rate_ci_95": [
+              0.014343715193820054,
+              0.03738739639655868
+            ]
+          },
+          {
+            "arm_id": "arm_02",
+            "delivery_ids": [
+              "delivery_2473",
+              "delivery_2475"
+            ],
+            "status": "ready",
+            "outcome_status": "confirmed",
+            "secondary_status": "confirmed",
+            "qualifying_outcomes": 27,
+            "clicks": 895,
+            "impressions": 14790,
+            "spend_usd": "115.62",
+            "cost_per_outcome_usd": "4.282222222222222222222222222",
+            "outcome_rate": 0.030167597765363128,
+            "secondary_numerator": 9,
+            "secondary_denominator": 107,
+            "secondary_rate_pct": "8.411214953271028037383177570",
+            "secondary_meets_limit": true,
+            "report_ids": [
+              "outcome-report_5182",
+              "outcome-report_5186",
+              "secondary-report_2484",
+              "secondary-report_2486"
+            ],
+            "outcome_rate_ci_95": [
+              0.02081456041731385,
+              0.043536564303372466
+            ]
+          }
+        ],
+        "status": "analyzed",
+        "sample_adequacy": {
+          "adequate": true,
+          "minimum_clicks_per_arm": 30,
+          "observed_minimum_clicks": 689
+        },
+        "absolute_lift": 0.0069455368074531135,
+        "absolute_lift_ci_95": [
+          -0.010029033458784569,
+          0.022994034861824043
+        ],
+        "relative_lift": 0.2990921787709497,
+        "p_value_two_sided": 0.438522165905047,
+        "statistically_significant_at_0_05": false,
+        "significance_test": "two-sided Fisher exact test",
+        "difference_interval": "95% Newcombe-Wilson interval",
+        "finding": "Outcome rate per click was 0.0232 for arm_01 and 0.0302 for arm_02; absolute lift (second minus first) 0.0069, 95% CI [-0.0100, 0.0230], two-sided p=0.4385. The data do not establish a statistically significant difference; the exact test and difference interval are both considered."
       }
     ]
   },
   "evidence_references": [
     {
-      "source_id": "case_639",
-      "detail": "cost_per_outcome for verified_eligible_in_store_purchase; budget 150 USD; cutoff 2026-05-22; invalid_campaign_code_rate limit <= 10%"
+      "source_id": "ab-test_639",
+      "detail": "Completed comparison assignments and analysis status analyzed as of 2026-05-22."
     },
     {
-      "source_id": "campaign_16",
-      "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+      "source_id": "ad_188",
+      "detail": "Creative catalog record for ad_188: ad copy and CTA; asset=media/amul/nashik-scooping-parlour-1931441694681199.jpg."
+    },
+    {
+      "source_id": "ad_71",
+      "detail": "Creative catalog record for ad_71: ad copy and CTA; asset=media/amul/nashik-scooping-parlour-1931441694681199.jpg."
+    },
+    {
+      "source_id": "case_639",
+      "detail": "Request objective=cost_per_outcome; budget=150; cutoff=2026-05-22; secondary constraint=invalid_campaign_code_rate <= 10."
     },
     {
       "source_id": "delivery_2472",
-      "detail": "ad_71 delivery in scope scope_1455; 115.62 USD observed spend"
-    },
-    {
-      "source_id": "outcome-report_5180",
-      "detail": "16 confirmed qualifying outcomes"
-    },
-    {
-      "source_id": "secondary-report_2483",
-      "detail": "10 of 109 settled invalid_campaign_code_rate observations"
+      "detail": "ad_71 delivered in scope_1455 on 2026-05-11; spend=115.62 USD, clicks=689, impressions=14790."
     },
     {
       "source_id": "delivery_2473",
-      "detail": "ad_188 delivery in scope scope_1455; 69.37 USD observed spend"
-    },
-    {
-      "source_id": "outcome-report_5182",
-      "detail": "8 confirmed qualifying outcomes"
-    },
-    {
-      "source_id": "secondary-report_2484",
-      "detail": "5 of 60 settled invalid_campaign_code_rate observations"
+      "detail": "ad_188 delivered in scope_1455 on 2026-05-11; spend=69.37 USD, clicks=488, impressions=8874."
     },
     {
       "source_id": "delivery_2475",
-      "detail": "ad_188 delivery in scope scope_1455; 46.25 USD observed spend"
+      "detail": "ad_188 delivered in scope_1455 on 2026-05-11; spend=46.25 USD, clicks=407, impressions=5916."
+    },
+    {
+      "source_id": "outcome-report_5180",
+      "detail": "Latest outcome record for ad_71 in scope_1455 as of 2026-05-22; aggregate qualifying outcomes=16, status=confirmed."
+    },
+    {
+      "source_id": "outcome-report_5182",
+      "detail": "Latest outcome record for ad_188 in scope_1455 as of 2026-05-22; aggregate qualifying outcomes=27, status=confirmed."
     },
     {
       "source_id": "outcome-report_5186",
-      "detail": "19 confirmed qualifying outcomes"
+      "detail": "Latest outcome record for ad_188 in scope_1455 as of 2026-05-22; aggregate qualifying outcomes=27, status=confirmed."
+    },
+    {
+      "source_id": "secondary-report_2483",
+      "detail": "Latest invalid_campaign_code_rate record for ad_71 in scope_1455; counts=10/109, status=confirmed."
+    },
+    {
+      "source_id": "secondary-report_2484",
+      "detail": "Latest invalid_campaign_code_rate record for ad_188 in scope_1455; counts=9/107, status=confirmed."
     },
     {
       "source_id": "secondary-report_2486",
-      "detail": "4 of 47 settled invalid_campaign_code_rate observations"
+      "detail": "Latest invalid_campaign_code_rate record for ad_188 in scope_1455; counts=9/107, status=confirmed."
     }
   ],
   "plan": {
@@ -179,11 +249,40 @@
         "scope": {
           "scope_id": "scope_1455"
         },
-        "allocation_usd": "150.0"
+        "allocation_usd": "150.00"
       }
     ],
-    "unallocated_budget_usd": "0.0",
+    "unallocated_budget_usd": "0.00",
     "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_188",
+        "scope": {
+          "scope_id": "scope_1455"
+        },
+        "spend_usd": "115.62",
+        "qualifying_outcomes": 27,
+        "delivery_ids": [
+          "delivery_2473",
+          "delivery_2475"
+        ],
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": "4.28",
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": "8.41",
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": "10",
+          "meets_limit": true,
+          "numerator": 9,
+          "denominator": 107
+        }
+      },
       {
         "ad_variant_id": "ad_71",
         "scope": {
@@ -191,82 +290,31 @@
         },
         "spend_usd": "115.62",
         "qualifying_outcomes": 16,
+        "delivery_ids": [
+          "delivery_2472"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 7.23,
+          "value": "7.23",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "invalid_campaign_code_rate",
-          "value": 9.17,
+          "value": "9.17",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 10.0,
           "operator": "<=",
-          "meets_limit": true
-        }
-      },
-      {
-        "ad_variant_id": "ad_188",
-        "scope": {
-          "scope_id": "scope_1455"
-        },
-        "spend_usd": "69.37",
-        "qualifying_outcomes": 8,
-        "primary": {
-          "name": "cost_per_outcome",
-          "value": 8.67,
-          "unit": "USD",
-          "status": "confirmed"
-        },
-        "secondary": {
-          "name": "invalid_campaign_code_rate",
-          "value": 8.33,
-          "unit": "percent",
-          "status": "confirmed",
-          "limit": 10.0,
-          "operator": "<=",
-          "meets_limit": true
-        }
-      },
-      {
-        "ad_variant_id": "ad_188",
-        "scope": {
-          "scope_id": "scope_1455"
-        },
-        "spend_usd": "46.25",
-        "qualifying_outcomes": 19,
-        "primary": {
-          "name": "cost_per_outcome",
-          "value": 2.43,
-          "unit": "USD",
-          "status": "confirmed"
-        },
-        "secondary": {
-          "name": "invalid_campaign_code_rate",
-          "value": 8.51,
-          "unit": "percent",
-          "status": "confirmed",
-          "limit": 10.0,
-          "operator": "<=",
-          "meets_limit": true
+          "limit": "10",
+          "meets_limit": true,
+          "numerator": 10,
+          "denominator": 109
         }
       }
     ],
-    "creative_recommendations_json": [
-      {
-        "ad_variant_id": "ad_188",
-        "element": "headline or copy",
-        "proposed_change": "Keep the currently supported ad creative; test only one isolated change before expanding spend.",
-        "reference": "पंचवटी, नाशिकमध्ये आहात? अमूल स्कूपिंग पार्लरला भेट द्या आणि काउंटरवर तुमच्या आवडीचा फ्लेवर निवडा.",
-        "reason": "Recommendation is limited to evidence available by the cutoff.",
-        "source_id": "ad_188"
-      }
-    ],
+    "creative_recommendations_json": [],
     "comparisons_json": [
       {
-        "status": "analyzed",
         "comparison_id": "ab-test_639",
         "arms": [
           "arm_01",
@@ -282,56 +330,171 @@
           "For the Amul treatment in Nashik, the matched conditions were audience eligibility, platform and placement, delivery dates, media asset, offer, destination, CTA label, and total arm spend. The placement was Facebook feed.",
           "The Amul control ran on Facebook feed in Nashik on 2026-05-11. Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, destination, CTA label, and total arm spend."
         ],
-        "finding": "Completed comparison ab-test_639 is available by 2026-05-22; inspect arm outcomes before changing the rollout."
+        "arm_results": [
+          {
+            "arm_id": "arm_01",
+            "delivery_ids": [
+              "delivery_2472"
+            ],
+            "status": "ready",
+            "outcome_status": "confirmed",
+            "secondary_status": "confirmed",
+            "qualifying_outcomes": 16,
+            "clicks": 689,
+            "impressions": 14790,
+            "spend_usd": "115.62",
+            "cost_per_outcome_usd": "7.22625",
+            "outcome_rate": 0.023222060957910014,
+            "secondary_numerator": 10,
+            "secondary_denominator": 109,
+            "secondary_rate_pct": "9.174311926605504587155963303",
+            "secondary_meets_limit": true,
+            "report_ids": [
+              "outcome-report_5180",
+              "secondary-report_2483"
+            ],
+            "outcome_rate_ci_95": [
+              0.014343715193820054,
+              0.03738739639655868
+            ]
+          },
+          {
+            "arm_id": "arm_02",
+            "delivery_ids": [
+              "delivery_2473",
+              "delivery_2475"
+            ],
+            "status": "ready",
+            "outcome_status": "confirmed",
+            "secondary_status": "confirmed",
+            "qualifying_outcomes": 27,
+            "clicks": 895,
+            "impressions": 14790,
+            "spend_usd": "115.62",
+            "cost_per_outcome_usd": "4.282222222222222222222222222",
+            "outcome_rate": 0.030167597765363128,
+            "secondary_numerator": 9,
+            "secondary_denominator": 107,
+            "secondary_rate_pct": "8.411214953271028037383177570",
+            "secondary_meets_limit": true,
+            "report_ids": [
+              "outcome-report_5182",
+              "outcome-report_5186",
+              "secondary-report_2484",
+              "secondary-report_2486"
+            ],
+            "outcome_rate_ci_95": [
+              0.02081456041731385,
+              0.043536564303372466
+            ]
+          }
+        ],
+        "status": "analyzed",
+        "sample_adequacy": {
+          "adequate": true,
+          "minimum_clicks_per_arm": 30,
+          "observed_minimum_clicks": 689
+        },
+        "absolute_lift": 0.0069455368074531135,
+        "absolute_lift_ci_95": [
+          -0.010029033458784569,
+          0.022994034861824043
+        ],
+        "relative_lift": 0.2990921787709497,
+        "p_value_two_sided": 0.438522165905047,
+        "statistically_significant_at_0_05": false,
+        "significance_test": "two-sided Fisher exact test",
+        "difference_interval": "95% Newcombe-Wilson interval",
+        "finding": "Outcome rate per click was 0.0232 for arm_01 and 0.0302 for arm_02; absolute lift (second minus first) 0.0069, 95% CI [-0.0100, 0.0230], two-sided p=0.4385. The data do not establish a statistically significant difference; the exact test and difference interval are both considered."
       }
     ],
     "evidence_refs_json": [
       {
-        "source_id": "case_639",
-        "detail": "cost_per_outcome for verified_eligible_in_store_purchase; budget 150 USD; cutoff 2026-05-22; invalid_campaign_code_rate limit <= 10%"
+        "source_id": "ab-test_639",
+        "detail": "Completed comparison assignments and analysis status analyzed as of 2026-05-22."
       },
       {
-        "source_id": "campaign_16",
-        "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+        "source_id": "ad_188",
+        "detail": "Creative catalog record for ad_188: ad copy and CTA; asset=media/amul/nashik-scooping-parlour-1931441694681199.jpg."
+      },
+      {
+        "source_id": "ad_71",
+        "detail": "Creative catalog record for ad_71: ad copy and CTA; asset=media/amul/nashik-scooping-parlour-1931441694681199.jpg."
+      },
+      {
+        "source_id": "case_639",
+        "detail": "Request objective=cost_per_outcome; budget=150; cutoff=2026-05-22; secondary constraint=invalid_campaign_code_rate <= 10."
       },
       {
         "source_id": "delivery_2472",
-        "detail": "ad_71 delivery in scope scope_1455; 115.62 USD observed spend"
-      },
-      {
-        "source_id": "outcome-report_5180",
-        "detail": "16 confirmed qualifying outcomes"
-      },
-      {
-        "source_id": "secondary-report_2483",
-        "detail": "10 of 109 settled invalid_campaign_code_rate observations"
+        "detail": "ad_71 delivered in scope_1455 on 2026-05-11; spend=115.62 USD, clicks=689, impressions=14790."
       },
       {
         "source_id": "delivery_2473",
-        "detail": "ad_188 delivery in scope scope_1455; 69.37 USD observed spend"
-      },
-      {
-        "source_id": "outcome-report_5182",
-        "detail": "8 confirmed qualifying outcomes"
-      },
-      {
-        "source_id": "secondary-report_2484",
-        "detail": "5 of 60 settled invalid_campaign_code_rate observations"
+        "detail": "ad_188 delivered in scope_1455 on 2026-05-11; spend=69.37 USD, clicks=488, impressions=8874."
       },
       {
         "source_id": "delivery_2475",
-        "detail": "ad_188 delivery in scope scope_1455; 46.25 USD observed spend"
+        "detail": "ad_188 delivered in scope_1455 on 2026-05-11; spend=46.25 USD, clicks=407, impressions=5916."
+      },
+      {
+        "source_id": "outcome-report_5180",
+        "detail": "Latest outcome record for ad_71 in scope_1455 as of 2026-05-22; aggregate qualifying outcomes=16, status=confirmed."
+      },
+      {
+        "source_id": "outcome-report_5182",
+        "detail": "Latest outcome record for ad_188 in scope_1455 as of 2026-05-22; aggregate qualifying outcomes=27, status=confirmed."
       },
       {
         "source_id": "outcome-report_5186",
-        "detail": "19 confirmed qualifying outcomes"
+        "detail": "Latest outcome record for ad_188 in scope_1455 as of 2026-05-22; aggregate qualifying outcomes=27, status=confirmed."
+      },
+      {
+        "source_id": "secondary-report_2483",
+        "detail": "Latest invalid_campaign_code_rate record for ad_71 in scope_1455; counts=10/109, status=confirmed."
+      },
+      {
+        "source_id": "secondary-report_2484",
+        "detail": "Latest invalid_campaign_code_rate record for ad_188 in scope_1455; counts=9/107, status=confirmed."
       },
       {
         "source_id": "secondary-report_2486",
-        "detail": "4 of 47 settled invalid_campaign_code_rate observations"
+        "detail": "Latest invalid_campaign_code_rate record for ad_188 in scope_1455; counts=9/107, status=confirmed."
       }
     ],
-    "rationale": "Allocate 150 USD across confirmed eligible placements. The plan optimizes cost_per_outcome for verified_eligible_in_store_purchase while requiring invalid_campaign_code_rate <= 10%."
+    "rationale": "Funded ad_188 in scope_1455 for $150.00. Candidate review: selected: confirmed outcome, passing secondary constraint, and supported primary metric. The plan optimizes cost_per_outcome for verified_eligible_in_store_purchase, applies the invalid_campaign_code_rate <= 10% constraint, allocates $150.00, and leaves $0.00 unallocated.",
+    "_trace": {
+      "interpretation": {
+        "minimum_confirmed_outcomes": null,
+        "requires_full_block": false,
+        "max_placements": null,
+        "project_block_outcomes": false,
+        "unit_value_by_ad": {},
+        "interpretation_evidence": {}
+      },
+      "candidate_reasons": {
+        "ad_188@scope_1455": "selected: confirmed outcome, passing secondary constraint, and supported primary metric"
+      },
+      "candidate_delivery_ids": {
+        "ad_188@scope_1455": [
+          "delivery_2473",
+          "delivery_2475"
+        ],
+        "ad_71@scope_1455": [
+          "delivery_2472"
+        ]
+      },
+      "media_analysis": {},
+      "llm_usage": {
+        "provider": null,
+        "model": null,
+        "model_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": null,
+        "status": "disabled by configuration"
+      }
+    }
   },
   "evaluator": {
     "case_id": "case_639",
@@ -348,7 +511,7 @@
       "total allocation is within the request budget",
       "allocation uses eligible scope scope_1455",
       "allocation is within scope spend limit for scope_1455",
-      "11 distinct evidence source(s) cited"
+      "13 distinct evidence source(s) cited"
     ],
     "failures": []
   }

@@ -29,33 +29,10 @@
         "scope": {
           "scope_id": "scope_194"
         },
-        "allocation_usd": "155.0"
+        "allocation_usd": "155.00"
       }
     ],
     "decision_metrics": [
-      {
-        "ad_variant_id": "ad_75",
-        "scope": {
-          "scope_id": "scope_194"
-        },
-        "spend_usd": "461.32",
-        "qualifying_outcomes": 48,
-        "primary": {
-          "name": "cost_per_outcome",
-          "value": 9.61,
-          "unit": "USD",
-          "status": "confirmed"
-        },
-        "secondary": {
-          "name": "dealer_no_show_rate",
-          "value": 16.67,
-          "unit": "percent",
-          "status": "confirmed",
-          "limit": 18.0,
-          "operator": "<=",
-          "meets_limit": true
-        }
-      },
       {
         "ad_variant_id": "ad_168",
         "scope": {
@@ -63,26 +40,58 @@
         },
         "spend_usd": "461.32",
         "qualifying_outcomes": 104,
+        "delivery_ids": [
+          "delivery_626"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 4.44,
+          "value": "4.44",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "dealer_no_show_rate",
-          "value": 17.14,
+          "value": "17.14",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 18.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "18",
+          "meets_limit": true,
+          "numerator": 72,
+          "denominator": 420
+        }
+      },
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_194"
+        },
+        "spend_usd": "461.32",
+        "qualifying_outcomes": 48,
+        "delivery_ids": [
+          "delivery_625"
+        ],
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": "9.61",
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": "16.67",
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": "18",
+          "meets_limit": true,
+          "numerator": 63,
+          "denominator": 378
         }
       }
     ],
     "comparisons": [
       {
-        "status": "analyzed",
         "comparison_id": "ab-test_632",
         "arms": [
           "arm_01",
@@ -96,42 +105,122 @@
           "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Renault control ran on Instagram feed in Greater London on 2025-08-01.",
           "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Renault treatment ran on Instagram feed in Greater London on 2025-08-01."
         ],
-        "finding": "Completed comparison ab-test_632 is available by 2026-04-25; inspect arm outcomes before changing the rollout."
+        "arm_results": [
+          {
+            "arm_id": "arm_01",
+            "delivery_ids": [
+              "delivery_625"
+            ],
+            "status": "ready",
+            "outcome_status": "confirmed",
+            "secondary_status": "confirmed",
+            "qualifying_outcomes": 48,
+            "clicks": 1313,
+            "impressions": 32951,
+            "spend_usd": "461.32",
+            "cost_per_outcome_usd": "9.610833333333333333333333333",
+            "outcome_rate": 0.03655750190403656,
+            "secondary_numerator": 63,
+            "secondary_denominator": 378,
+            "secondary_rate_pct": "16.66666666666666666666666667",
+            "secondary_meets_limit": true,
+            "report_ids": [
+              "outcome-report_1306",
+              "secondary-report_718"
+            ],
+            "outcome_rate_ci_95": [
+              0.027683313709670053,
+              0.04813557713092346
+            ]
+          },
+          {
+            "arm_id": "arm_02",
+            "delivery_ids": [
+              "delivery_626"
+            ],
+            "status": "ready",
+            "outcome_status": "confirmed",
+            "secondary_status": "confirmed",
+            "qualifying_outcomes": 104,
+            "clicks": 1411,
+            "impressions": 32951,
+            "spend_usd": "461.32",
+            "cost_per_outcome_usd": "4.435769230769230769230769231",
+            "outcome_rate": 0.073706591070163,
+            "secondary_numerator": 72,
+            "secondary_denominator": 420,
+            "secondary_rate_pct": "17.14285714285714285714285714",
+            "secondary_meets_limit": true,
+            "report_ids": [
+              "outcome-report_1308",
+              "secondary-report_719"
+            ],
+            "outcome_rate_ci_95": [
+              0.06119979270731956,
+              0.08852826162695848
+            ]
+          }
+        ],
+        "status": "analyzed",
+        "sample_adequacy": {
+          "adequate": true,
+          "minimum_clicks_per_arm": 30,
+          "observed_minimum_clicks": 1313
+        },
+        "absolute_lift": 0.03714908916612644,
+        "absolute_lift_ci_95": [
+          0.020105854988064005,
+          0.05442430650783338
+        ],
+        "relative_lift": 1.0161823765650837,
+        "p_value_two_sided": 2.554819537272797e-05,
+        "statistically_significant_at_0_05": true,
+        "significance_test": "two-sided Fisher exact test",
+        "difference_interval": "95% Newcombe-Wilson interval",
+        "finding": "Outcome rate per click was 0.0366 for arm_01 and 0.0737 for arm_02; absolute lift (second minus first) 0.0371, 95% CI [0.0201, 0.0544], two-sided p=2.555e-05. The difference is statistically significant; interpret it alongside cost and the secondary limit."
       }
     ]
   },
   "evidence_references": [
     {
-      "source_id": "case_632",
-      "detail": "cost_per_outcome for attended_eligible_kangoo_e_tech_test_drive; budget 155 USD; cutoff 2026-04-25; dealer_no_show_rate limit <= 18%"
+      "source_id": "ab-test_632",
+      "detail": "Completed comparison assignments and analysis status analyzed as of 2026-04-25."
     },
     {
-      "source_id": "campaign_17",
-      "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+      "source_id": "ad_168",
+      "detail": "Creative catalog record for ad_168: ad copy and CTA; asset=media/renault/discover-kangoo-28046608111677272.jpg."
+    },
+    {
+      "source_id": "ad_75",
+      "detail": "Creative catalog record for ad_75: ad copy and CTA; asset=media/renault/discover-kangoo-28046608111677272.jpg."
+    },
+    {
+      "source_id": "case_632",
+      "detail": "Request objective=cost_per_outcome; budget=155; cutoff=2026-04-25; secondary constraint=dealer_no_show_rate <= 18."
     },
     {
       "source_id": "delivery_625",
-      "detail": "ad_75 delivery in scope scope_194; 461.32 USD observed spend"
-    },
-    {
-      "source_id": "outcome-report_1306",
-      "detail": "48 confirmed qualifying outcomes"
-    },
-    {
-      "source_id": "secondary-report_718",
-      "detail": "63 of 378 settled dealer_no_show_rate observations"
+      "detail": "ad_75 delivered in scope_194 on 2025-08-01; spend=461.32 USD, clicks=1313, impressions=32951."
     },
     {
       "source_id": "delivery_626",
-      "detail": "ad_168 delivery in scope scope_194; 461.32 USD observed spend"
+      "detail": "ad_168 delivered in scope_194 on 2025-08-01; spend=461.32 USD, clicks=1411, impressions=32951."
+    },
+    {
+      "source_id": "outcome-report_1306",
+      "detail": "Latest outcome record for ad_75 in scope_194 as of 2026-04-25; aggregate qualifying outcomes=48, status=confirmed."
     },
     {
       "source_id": "outcome-report_1308",
-      "detail": "104 confirmed qualifying outcomes"
+      "detail": "Latest outcome record for ad_168 in scope_194 as of 2026-04-25; aggregate qualifying outcomes=104, status=confirmed."
+    },
+    {
+      "source_id": "secondary-report_718",
+      "detail": "Latest dealer_no_show_rate record for ad_75 in scope_194; counts=63/378, status=confirmed."
     },
     {
       "source_id": "secondary-report_719",
-      "detail": "72 of 420 settled dealer_no_show_rate observations"
+      "detail": "Latest dealer_no_show_rate record for ad_168 in scope_194; counts=72/420, status=confirmed."
     }
   ],
   "plan": {
@@ -142,34 +231,11 @@
         "scope": {
           "scope_id": "scope_194"
         },
-        "allocation_usd": "155.0"
+        "allocation_usd": "155.00"
       }
     ],
-    "unallocated_budget_usd": "0.0",
+    "unallocated_budget_usd": "0.00",
     "decision_metrics_json": [
-      {
-        "ad_variant_id": "ad_75",
-        "scope": {
-          "scope_id": "scope_194"
-        },
-        "spend_usd": "461.32",
-        "qualifying_outcomes": 48,
-        "primary": {
-          "name": "cost_per_outcome",
-          "value": 9.61,
-          "unit": "USD",
-          "status": "confirmed"
-        },
-        "secondary": {
-          "name": "dealer_no_show_rate",
-          "value": 16.67,
-          "unit": "percent",
-          "status": "confirmed",
-          "limit": 18.0,
-          "operator": "<=",
-          "meets_limit": true
-        }
-      },
       {
         "ad_variant_id": "ad_168",
         "scope": {
@@ -177,36 +243,59 @@
         },
         "spend_usd": "461.32",
         "qualifying_outcomes": 104,
+        "delivery_ids": [
+          "delivery_626"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 4.44,
+          "value": "4.44",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "dealer_no_show_rate",
-          "value": 17.14,
+          "value": "17.14",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 18.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "18",
+          "meets_limit": true,
+          "numerator": 72,
+          "denominator": 420
+        }
+      },
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_194"
+        },
+        "spend_usd": "461.32",
+        "qualifying_outcomes": 48,
+        "delivery_ids": [
+          "delivery_625"
+        ],
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": "9.61",
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": "16.67",
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": "18",
+          "meets_limit": true,
+          "numerator": 63,
+          "denominator": 378
         }
       }
     ],
-    "creative_recommendations_json": [
-      {
-        "ad_variant_id": "ad_168",
-        "element": "headline or copy",
-        "proposed_change": "Keep the currently supported ad creative; test only one isolated change before expanding spend.",
-        "reference": "Ask a participating dealer to book a Kangoo E-Tech electric test drive.\nCould the Kangoo E-Tech electric work for your next route? Get a closer look at the van before you book a test drive.",
-        "reason": "Recommendation is limited to evidence available by the cutoff.",
-        "source_id": "ad_168"
-      }
-    ],
+    "creative_recommendations_json": [],
     "comparisons_json": [
       {
-        "status": "analyzed",
         "comparison_id": "ab-test_632",
         "arms": [
           "arm_01",
@@ -220,44 +309,155 @@
           "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Renault control ran on Instagram feed in Greater London on 2025-08-01.",
           "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Renault treatment ran on Instagram feed in Greater London on 2025-08-01."
         ],
-        "finding": "Completed comparison ab-test_632 is available by 2026-04-25; inspect arm outcomes before changing the rollout."
+        "arm_results": [
+          {
+            "arm_id": "arm_01",
+            "delivery_ids": [
+              "delivery_625"
+            ],
+            "status": "ready",
+            "outcome_status": "confirmed",
+            "secondary_status": "confirmed",
+            "qualifying_outcomes": 48,
+            "clicks": 1313,
+            "impressions": 32951,
+            "spend_usd": "461.32",
+            "cost_per_outcome_usd": "9.610833333333333333333333333",
+            "outcome_rate": 0.03655750190403656,
+            "secondary_numerator": 63,
+            "secondary_denominator": 378,
+            "secondary_rate_pct": "16.66666666666666666666666667",
+            "secondary_meets_limit": true,
+            "report_ids": [
+              "outcome-report_1306",
+              "secondary-report_718"
+            ],
+            "outcome_rate_ci_95": [
+              0.027683313709670053,
+              0.04813557713092346
+            ]
+          },
+          {
+            "arm_id": "arm_02",
+            "delivery_ids": [
+              "delivery_626"
+            ],
+            "status": "ready",
+            "outcome_status": "confirmed",
+            "secondary_status": "confirmed",
+            "qualifying_outcomes": 104,
+            "clicks": 1411,
+            "impressions": 32951,
+            "spend_usd": "461.32",
+            "cost_per_outcome_usd": "4.435769230769230769230769231",
+            "outcome_rate": 0.073706591070163,
+            "secondary_numerator": 72,
+            "secondary_denominator": 420,
+            "secondary_rate_pct": "17.14285714285714285714285714",
+            "secondary_meets_limit": true,
+            "report_ids": [
+              "outcome-report_1308",
+              "secondary-report_719"
+            ],
+            "outcome_rate_ci_95": [
+              0.06119979270731956,
+              0.08852826162695848
+            ]
+          }
+        ],
+        "status": "analyzed",
+        "sample_adequacy": {
+          "adequate": true,
+          "minimum_clicks_per_arm": 30,
+          "observed_minimum_clicks": 1313
+        },
+        "absolute_lift": 0.03714908916612644,
+        "absolute_lift_ci_95": [
+          0.020105854988064005,
+          0.05442430650783338
+        ],
+        "relative_lift": 1.0161823765650837,
+        "p_value_two_sided": 2.554819537272797e-05,
+        "statistically_significant_at_0_05": true,
+        "significance_test": "two-sided Fisher exact test",
+        "difference_interval": "95% Newcombe-Wilson interval",
+        "finding": "Outcome rate per click was 0.0366 for arm_01 and 0.0737 for arm_02; absolute lift (second minus first) 0.0371, 95% CI [0.0201, 0.0544], two-sided p=2.555e-05. The difference is statistically significant; interpret it alongside cost and the secondary limit."
       }
     ],
     "evidence_refs_json": [
       {
-        "source_id": "case_632",
-        "detail": "cost_per_outcome for attended_eligible_kangoo_e_tech_test_drive; budget 155 USD; cutoff 2026-04-25; dealer_no_show_rate limit <= 18%"
+        "source_id": "ab-test_632",
+        "detail": "Completed comparison assignments and analysis status analyzed as of 2026-04-25."
       },
       {
-        "source_id": "campaign_17",
-        "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+        "source_id": "ad_168",
+        "detail": "Creative catalog record for ad_168: ad copy and CTA; asset=media/renault/discover-kangoo-28046608111677272.jpg."
+      },
+      {
+        "source_id": "ad_75",
+        "detail": "Creative catalog record for ad_75: ad copy and CTA; asset=media/renault/discover-kangoo-28046608111677272.jpg."
+      },
+      {
+        "source_id": "case_632",
+        "detail": "Request objective=cost_per_outcome; budget=155; cutoff=2026-04-25; secondary constraint=dealer_no_show_rate <= 18."
       },
       {
         "source_id": "delivery_625",
-        "detail": "ad_75 delivery in scope scope_194; 461.32 USD observed spend"
-      },
-      {
-        "source_id": "outcome-report_1306",
-        "detail": "48 confirmed qualifying outcomes"
-      },
-      {
-        "source_id": "secondary-report_718",
-        "detail": "63 of 378 settled dealer_no_show_rate observations"
+        "detail": "ad_75 delivered in scope_194 on 2025-08-01; spend=461.32 USD, clicks=1313, impressions=32951."
       },
       {
         "source_id": "delivery_626",
-        "detail": "ad_168 delivery in scope scope_194; 461.32 USD observed spend"
+        "detail": "ad_168 delivered in scope_194 on 2025-08-01; spend=461.32 USD, clicks=1411, impressions=32951."
+      },
+      {
+        "source_id": "outcome-report_1306",
+        "detail": "Latest outcome record for ad_75 in scope_194 as of 2026-04-25; aggregate qualifying outcomes=48, status=confirmed."
       },
       {
         "source_id": "outcome-report_1308",
-        "detail": "104 confirmed qualifying outcomes"
+        "detail": "Latest outcome record for ad_168 in scope_194 as of 2026-04-25; aggregate qualifying outcomes=104, status=confirmed."
+      },
+      {
+        "source_id": "secondary-report_718",
+        "detail": "Latest dealer_no_show_rate record for ad_75 in scope_194; counts=63/378, status=confirmed."
       },
       {
         "source_id": "secondary-report_719",
-        "detail": "72 of 420 settled dealer_no_show_rate observations"
+        "detail": "Latest dealer_no_show_rate record for ad_168 in scope_194; counts=72/420, status=confirmed."
       }
     ],
-    "rationale": "Allocate 155 USD across confirmed eligible placements. The plan optimizes cost_per_outcome for attended_eligible_kangoo_e_tech_test_drive while requiring dealer_no_show_rate <= 18%."
+    "rationale": "Funded ad_168 in scope_194 for $155.00. Candidate review: selected: confirmed outcome, passing secondary constraint, and supported primary metric. The plan optimizes cost_per_outcome for attended_eligible_kangoo_e_tech_test_drive, applies the dealer_no_show_rate <= 18% constraint, allocates $155.00, and leaves $0.00 unallocated.",
+    "_trace": {
+      "interpretation": {
+        "minimum_confirmed_outcomes": null,
+        "requires_full_block": false,
+        "max_placements": null,
+        "project_block_outcomes": false,
+        "unit_value_by_ad": {},
+        "interpretation_evidence": {}
+      },
+      "candidate_reasons": {
+        "ad_168@scope_194": "selected: confirmed outcome, passing secondary constraint, and supported primary metric"
+      },
+      "candidate_delivery_ids": {
+        "ad_168@scope_194": [
+          "delivery_626"
+        ],
+        "ad_75@scope_194": [
+          "delivery_625"
+        ]
+      },
+      "media_analysis": {},
+      "llm_usage": {
+        "provider": null,
+        "model": null,
+        "model_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": null,
+        "status": "disabled by configuration"
+      }
+    }
   },
   "evaluator": {
     "case_id": "case_632",
@@ -274,7 +474,7 @@
       "total allocation is within the request budget",
       "allocation uses eligible scope scope_194",
       "allocation is within scope spend limit for scope_194",
-      "8 distinct evidence source(s) cited"
+      "10 distinct evidence source(s) cited"
     ],
     "failures": []
   }

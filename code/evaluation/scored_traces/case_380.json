@@ -29,7 +29,7 @@
         "scope": {
           "scope_id": "scope_521"
         },
-        "allocation_usd": "135.0"
+        "allocation_usd": "135.00"
       }
     ],
     "decision_metrics": [
@@ -39,21 +39,26 @@
           "scope_id": "scope_521"
         },
         "spend_usd": "538.79",
-        "qualifying_outcomes": 182,
+        "qualifying_outcomes": 56,
+        "delivery_ids": [
+          "delivery_1107"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 2.96,
+          "value": "9.62",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "approved_poster_share_of_qr_entries",
-          "value": 88.33,
+          "value": "88.33",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 85.0,
           "operator": ">=",
-          "meets_limit": true
+          "limit": "85",
+          "meets_limit": true,
+          "numerator": 106,
+          "denominator": 120
         }
       },
       {
@@ -63,20 +68,25 @@
         },
         "spend_usd": "538.79",
         "qualifying_outcomes": 84,
+        "delivery_ids": [
+          "delivery_1108"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 6.41,
+          "value": "6.41",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "approved_poster_share_of_qr_entries",
-          "value": 85.42,
+          "value": "81.67",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 85.0,
           "operator": ">=",
-          "meets_limit": true
+          "limit": "85",
+          "meets_limit": false,
+          "numerator": 98,
+          "denominator": 120
         }
       }
     ],
@@ -84,36 +94,40 @@
   },
   "evidence_references": [
     {
-      "source_id": "case_380",
-      "detail": "cost_per_outcome for confirmed_eligible_gift_claim; budget 135 USD; cutoff 2026-12-11; approved_poster_share_of_qr_entries limit >= 85%"
+      "source_id": "ad_21",
+      "detail": "Creative catalog record for ad_21: ad copy and CTA; asset=media/cadbury/secret-santa-jeff-6s-1654608049659933.mp4."
     },
     {
-      "source_id": "campaign_04",
-      "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+      "source_id": "ad_23",
+      "detail": "Creative catalog record for ad_23: ad copy and CTA; asset=media/cadbury/secret-santa-shushing-santa-10s-4489686971290814.mp4."
+    },
+    {
+      "source_id": "case_380",
+      "detail": "Request objective=cost_per_outcome; budget=135; cutoff=2026-12-11; secondary constraint=approved_poster_share_of_qr_entries >= 85."
     },
     {
       "source_id": "delivery_1107",
-      "detail": "ad_21 delivery in scope scope_521; 538.79 USD observed spend"
-    },
-    {
-      "source_id": "outcome-report_2306",
-      "detail": "182 confirmed qualifying outcomes"
-    },
-    {
-      "source_id": "secondary-report_2513",
-      "detail": "106 of 120 settled approved_poster_share_of_qr_entries observations"
+      "detail": "ad_21 delivered in scope_521 on 2026-11-25; spend=538.79 USD, clicks=1710, impressions=52718."
     },
     {
       "source_id": "delivery_1108",
-      "detail": "ad_23 delivery in scope scope_521; 538.79 USD observed spend"
+      "detail": "ad_23 delivered in scope_521 on 2026-11-25; spend=538.79 USD, clicks=2027, impressions=63383."
     },
     {
       "source_id": "outcome-report_2305",
-      "detail": "84 confirmed qualifying outcomes"
+      "detail": "Latest outcome record for ad_23 in scope_521 as of 2026-12-11; aggregate qualifying outcomes=84, status=confirmed."
+    },
+    {
+      "source_id": "outcome-report_2306",
+      "detail": "Latest outcome record for ad_21 in scope_521 as of 2026-12-11; aggregate qualifying outcomes=56, status=confirmed."
+    },
+    {
+      "source_id": "secondary-report_2513",
+      "detail": "Latest approved_poster_share_of_qr_entries record for ad_21 in scope_521; counts=106/120, status=confirmed."
     },
     {
       "source_id": "secondary-report_2514",
-      "detail": "205 of 240 settled approved_poster_share_of_qr_entries observations"
+      "detail": "Latest approved_poster_share_of_qr_entries record for ad_23 in scope_521; counts=98/120, status=confirmed."
     }
   ],
   "plan": {
@@ -124,10 +138,10 @@
         "scope": {
           "scope_id": "scope_521"
         },
-        "allocation_usd": "135.0"
+        "allocation_usd": "135.00"
       }
     ],
-    "unallocated_budget_usd": "0.0",
+    "unallocated_budget_usd": "0.00",
     "decision_metrics_json": [
       {
         "ad_variant_id": "ad_21",
@@ -135,21 +149,26 @@
           "scope_id": "scope_521"
         },
         "spend_usd": "538.79",
-        "qualifying_outcomes": 182,
+        "qualifying_outcomes": 56,
+        "delivery_ids": [
+          "delivery_1107"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 2.96,
+          "value": "9.62",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "approved_poster_share_of_qr_entries",
-          "value": 88.33,
+          "value": "88.33",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 85.0,
           "operator": ">=",
-          "meets_limit": true
+          "limit": "85",
+          "meets_limit": true,
+          "numerator": 106,
+          "denominator": 120
         }
       },
       {
@@ -159,20 +178,25 @@
         },
         "spend_usd": "538.79",
         "qualifying_outcomes": 84,
+        "delivery_ids": [
+          "delivery_1108"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 6.41,
+          "value": "6.41",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "approved_poster_share_of_qr_entries",
-          "value": 85.42,
+          "value": "81.67",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 85.0,
           "operator": ">=",
-          "meets_limit": true
+          "limit": "85",
+          "meets_limit": false,
+          "numerator": 98,
+          "denominator": 120
         }
       }
     ],
@@ -180,39 +204,75 @@
     "comparisons_json": [],
     "evidence_refs_json": [
       {
-        "source_id": "case_380",
-        "detail": "cost_per_outcome for confirmed_eligible_gift_claim; budget 135 USD; cutoff 2026-12-11; approved_poster_share_of_qr_entries limit >= 85%"
+        "source_id": "ad_21",
+        "detail": "Creative catalog record for ad_21: ad copy and CTA; asset=media/cadbury/secret-santa-jeff-6s-1654608049659933.mp4."
       },
       {
-        "source_id": "campaign_04",
-        "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+        "source_id": "ad_23",
+        "detail": "Creative catalog record for ad_23: ad copy and CTA; asset=media/cadbury/secret-santa-shushing-santa-10s-4489686971290814.mp4."
+      },
+      {
+        "source_id": "case_380",
+        "detail": "Request objective=cost_per_outcome; budget=135; cutoff=2026-12-11; secondary constraint=approved_poster_share_of_qr_entries >= 85."
       },
       {
         "source_id": "delivery_1107",
-        "detail": "ad_21 delivery in scope scope_521; 538.79 USD observed spend"
-      },
-      {
-        "source_id": "outcome-report_2306",
-        "detail": "182 confirmed qualifying outcomes"
-      },
-      {
-        "source_id": "secondary-report_2513",
-        "detail": "106 of 120 settled approved_poster_share_of_qr_entries observations"
+        "detail": "ad_21 delivered in scope_521 on 2026-11-25; spend=538.79 USD, clicks=1710, impressions=52718."
       },
       {
         "source_id": "delivery_1108",
-        "detail": "ad_23 delivery in scope scope_521; 538.79 USD observed spend"
+        "detail": "ad_23 delivered in scope_521 on 2026-11-25; spend=538.79 USD, clicks=2027, impressions=63383."
       },
       {
         "source_id": "outcome-report_2305",
-        "detail": "84 confirmed qualifying outcomes"
+        "detail": "Latest outcome record for ad_23 in scope_521 as of 2026-12-11; aggregate qualifying outcomes=84, status=confirmed."
+      },
+      {
+        "source_id": "outcome-report_2306",
+        "detail": "Latest outcome record for ad_21 in scope_521 as of 2026-12-11; aggregate qualifying outcomes=56, status=confirmed."
+      },
+      {
+        "source_id": "secondary-report_2513",
+        "detail": "Latest approved_poster_share_of_qr_entries record for ad_21 in scope_521; counts=106/120, status=confirmed."
       },
       {
         "source_id": "secondary-report_2514",
-        "detail": "205 of 240 settled approved_poster_share_of_qr_entries observations"
+        "detail": "Latest approved_poster_share_of_qr_entries record for ad_23 in scope_521; counts=98/120, status=confirmed."
       }
     ],
-    "rationale": "Allocate 135 USD across confirmed eligible placements. The plan optimizes cost_per_outcome for confirmed_eligible_gift_claim while requiring approved_poster_share_of_qr_entries >= 85%."
+    "rationale": "Funded ad_21 in scope_521 for $135.00. Candidate review: secondary constraint is not established as passing; selected: confirmed outcome, passing secondary constraint, and supported primary metric. The plan optimizes cost_per_outcome for confirmed_eligible_gift_claim, applies the approved_poster_share_of_qr_entries >= 85% constraint, allocates $135.00, and leaves $0.00 unallocated.",
+    "_trace": {
+      "interpretation": {
+        "minimum_confirmed_outcomes": null,
+        "requires_full_block": false,
+        "max_placements": null,
+        "project_block_outcomes": false,
+        "unit_value_by_ad": {},
+        "interpretation_evidence": {}
+      },
+      "candidate_reasons": {
+        "ad_23@scope_521": "secondary constraint is not established as passing",
+        "ad_21@scope_521": "selected: confirmed outcome, passing secondary constraint, and supported primary metric"
+      },
+      "candidate_delivery_ids": {
+        "ad_21@scope_521": [
+          "delivery_1107"
+        ],
+        "ad_23@scope_521": [
+          "delivery_1108"
+        ]
+      },
+      "media_analysis": {},
+      "llm_usage": {
+        "provider": null,
+        "model": null,
+        "model_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": null,
+        "status": "disabled by configuration"
+      }
+    }
   },
   "evaluator": {
     "case_id": "case_380",
@@ -229,7 +289,7 @@
       "total allocation is within the request budget",
       "allocation uses eligible scope scope_521",
       "allocation is within scope spend limit for scope_521",
-      "8 distinct evidence source(s) cited"
+      "9 distinct evidence source(s) cited"
     ],
     "failures": []
   }

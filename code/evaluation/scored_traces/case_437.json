@@ -29,7 +29,7 @@
         "scope": {
           "scope_id": "scope_237"
         },
-        "allocation_usd": "160.0"
+        "allocation_usd": "160.00"
       }
     ],
     "decision_metrics": [
@@ -40,20 +40,25 @@
         },
         "spend_usd": "652.88",
         "qualifying_outcomes": 112,
+        "delivery_ids": [
+          "delivery_690"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 5.83,
+          "value": "5.83",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "featured_bar_substitution_rate",
-          "value": 8.79,
+          "value": "8.79",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 10.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "10",
+          "meets_limit": true,
+          "numerator": 64,
+          "denominator": 728
         }
       },
       {
@@ -63,9 +68,12 @@
         },
         "spend_usd": "652.88",
         "qualifying_outcomes": 184,
+        "delivery_ids": [
+          "delivery_691"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 3.55,
+          "value": "3.55",
           "unit": "USD",
           "status": "confirmed"
         },
@@ -74,15 +82,16 @@
           "value": null,
           "unit": "percent",
           "status": "pending",
-          "limit": 10.0,
           "operator": "<=",
-          "meets_limit": null
+          "limit": "10",
+          "meets_limit": null,
+          "numerator": null,
+          "denominator": null
         }
       }
     ],
     "comparisons": [
       {
-        "status": "analyzed",
         "comparison_id": "ab-test_437",
         "arms": [
           "arm_01",
@@ -96,42 +105,122 @@
           "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Hershey’s control ran on Facebook feed in Northeast on 2026-04-25.",
           "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Hershey’s treatment ran on Facebook feed in Northeast on 2026-04-25."
         ],
-        "finding": "Completed comparison ab-test_437 is available by 2026-05-08; inspect arm outcomes before changing the rollout."
+        "arm_results": [
+          {
+            "arm_id": "arm_01",
+            "delivery_ids": [
+              "delivery_690"
+            ],
+            "status": "ready",
+            "outcome_status": "confirmed",
+            "secondary_status": "confirmed",
+            "qualifying_outcomes": 112,
+            "clicks": 2118,
+            "impressions": 48101,
+            "spend_usd": "652.88",
+            "cost_per_outcome_usd": "5.829285714285714285714285714",
+            "outcome_rate": 0.05288007554296506,
+            "secondary_numerator": 64,
+            "secondary_denominator": 728,
+            "secondary_rate_pct": "8.791208791208791208791208791",
+            "secondary_meets_limit": true,
+            "report_ids": [
+              "outcome-report_1436",
+              "secondary-report_787"
+            ],
+            "outcome_rate_ci_95": [
+              0.044132950404342466,
+              0.06324616497373434
+            ]
+          },
+          {
+            "arm_id": "arm_02",
+            "delivery_ids": [
+              "delivery_691"
+            ],
+            "status": "ready",
+            "outcome_status": "confirmed",
+            "secondary_status": "pending",
+            "qualifying_outcomes": 184,
+            "clicks": 2563,
+            "impressions": 48101,
+            "spend_usd": "652.88",
+            "cost_per_outcome_usd": "3.548260869565217391304347826",
+            "outcome_rate": 0.07179087007413187,
+            "secondary_numerator": null,
+            "secondary_denominator": null,
+            "secondary_rate_pct": null,
+            "secondary_meets_limit": null,
+            "report_ids": [
+              "outcome-report_1438",
+              "secondary-report_788"
+            ],
+            "outcome_rate_ci_95": [
+              0.0624248398940607,
+              0.0824385904291866
+            ]
+          }
+        ],
+        "status": "analyzed",
+        "sample_adequacy": {
+          "adequate": true,
+          "minimum_clicks_per_arm": 30,
+          "observed_minimum_clicks": 2118
+        },
+        "absolute_lift": 0.018910794531166814,
+        "absolute_lift_ci_95": [
+          0.0049401706574555716,
+          0.03269071278020479
+        ],
+        "relative_lift": 0.35761663229474383,
+        "p_value_two_sided": 0.009382281600357823,
+        "statistically_significant_at_0_05": true,
+        "significance_test": "two-sided Fisher exact test",
+        "difference_interval": "95% Newcombe-Wilson interval",
+        "finding": "Outcome rate per click was 0.0529 for arm_01 and 0.0718 for arm_02; absolute lift (second minus first) 0.0189, 95% CI [0.0049, 0.0327], two-sided p=0.009382. The difference is statistically significant; interpret it alongside cost and the secondary limit."
       }
     ]
   },
   "evidence_references": [
     {
-      "source_id": "case_437",
-      "detail": "cost_per_outcome for retained_order_with_featured_creme_bar; budget 160 USD; cutoff 2026-05-08; featured_bar_substitution_rate limit <= 10%"
+      "source_id": "ab-test_437",
+      "detail": "Completed comparison assignments and analysis status analyzed as of 2026-05-08."
     },
     {
-      "source_id": "campaign_27",
-      "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+      "source_id": "ad_127",
+      "detail": "Creative catalog record for ad_127: ad copy and CTA; asset=media/hersheys/creme-bars-15s-1419606686685883.mp4."
+    },
+    {
+      "source_id": "ad_183",
+      "detail": "Creative catalog record for ad_183: ad copy and CTA; asset=media/hersheys/creme-bars-15s-1419606686685883.mp4."
+    },
+    {
+      "source_id": "case_437",
+      "detail": "Request objective=cost_per_outcome; budget=160; cutoff=2026-05-08; secondary constraint=featured_bar_substitution_rate <= 10."
     },
     {
       "source_id": "delivery_690",
-      "detail": "ad_127 delivery in scope scope_237; 652.88 USD observed spend"
-    },
-    {
-      "source_id": "outcome-report_1436",
-      "detail": "112 confirmed qualifying outcomes"
-    },
-    {
-      "source_id": "secondary-report_787",
-      "detail": "64 of 728 settled featured_bar_substitution_rate observations"
+      "detail": "ad_127 delivered in scope_237 on 2026-04-25; spend=652.88 USD, clicks=2118, impressions=48101."
     },
     {
       "source_id": "delivery_691",
-      "detail": "ad_183 delivery in scope scope_237; 652.88 USD observed spend"
+      "detail": "ad_183 delivered in scope_237 on 2026-04-25; spend=652.88 USD, clicks=2563, impressions=48101."
+    },
+    {
+      "source_id": "outcome-report_1436",
+      "detail": "Latest outcome record for ad_127 in scope_237 as of 2026-05-08; aggregate qualifying outcomes=112, status=confirmed."
     },
     {
       "source_id": "outcome-report_1438",
-      "detail": "184 confirmed qualifying outcomes"
+      "detail": "Latest outcome record for ad_183 in scope_237 as of 2026-05-08; aggregate qualifying outcomes=184, status=confirmed."
+    },
+    {
+      "source_id": "secondary-report_787",
+      "detail": "Latest featured_bar_substitution_rate record for ad_127 in scope_237; counts=64/728, status=confirmed."
     },
     {
       "source_id": "secondary-report_788",
-      "detail": "featured_bar_substitution_rate is pending"
+      "detail": "Latest featured_bar_substitution_rate record for ad_183 in scope_237; counts=None/None, status=pending."
     }
   ],
   "plan": {
@@ -142,10 +231,10 @@
         "scope": {
           "scope_id": "scope_237"
         },
-        "allocation_usd": "160.0"
+        "allocation_usd": "160.00"
       }
     ],
-    "unallocated_budget_usd": "0.0",
+    "unallocated_budget_usd": "0.00",
     "decision_metrics_json": [
       {
         "ad_variant_id": "ad_127",
@@ -154,20 +243,25 @@
         },
         "spend_usd": "652.88",
         "qualifying_outcomes": 112,
+        "delivery_ids": [
+          "delivery_690"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 5.83,
+          "value": "5.83",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "featured_bar_substitution_rate",
-          "value": 8.79,
+          "value": "8.79",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 10.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "10",
+          "meets_limit": true,
+          "numerator": 64,
+          "denominator": 728
         }
       },
       {
@@ -177,9 +271,12 @@
         },
         "spend_usd": "652.88",
         "qualifying_outcomes": 184,
+        "delivery_ids": [
+          "delivery_691"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 3.55,
+          "value": "3.55",
           "unit": "USD",
           "status": "confirmed"
         },
@@ -188,25 +285,17 @@
           "value": null,
           "unit": "percent",
           "status": "pending",
-          "limit": 10.0,
           "operator": "<=",
-          "meets_limit": null
+          "limit": "10",
+          "meets_limit": null,
+          "numerator": null,
+          "denominator": null
         }
       }
     ],
-    "creative_recommendations_json": [
-      {
-        "ad_variant_id": "ad_127",
-        "element": "video opening",
-        "proposed_change": "Keep the currently supported ad creative; test only one isolated change before expanding spend.",
-        "reference": "Pick up an Affogato HERSHEY’S Creme Bar on your next grocery order. Check availability at a participating retailer.",
-        "reason": "Recommendation is limited to evidence available by the cutoff.",
-        "source_id": "ad_127"
-      }
-    ],
+    "creative_recommendations_json": [],
     "comparisons_json": [
       {
-        "status": "analyzed",
         "comparison_id": "ab-test_437",
         "arms": [
           "arm_01",
@@ -220,44 +309,156 @@
           "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Hershey’s control ran on Facebook feed in Northeast on 2026-04-25.",
           "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Hershey’s treatment ran on Facebook feed in Northeast on 2026-04-25."
         ],
-        "finding": "Completed comparison ab-test_437 is available by 2026-05-08; inspect arm outcomes before changing the rollout."
+        "arm_results": [
+          {
+            "arm_id": "arm_01",
+            "delivery_ids": [
+              "delivery_690"
+            ],
+            "status": "ready",
+            "outcome_status": "confirmed",
+            "secondary_status": "confirmed",
+            "qualifying_outcomes": 112,
+            "clicks": 2118,
+            "impressions": 48101,
+            "spend_usd": "652.88",
+            "cost_per_outcome_usd": "5.829285714285714285714285714",
+            "outcome_rate": 0.05288007554296506,
+            "secondary_numerator": 64,
+            "secondary_denominator": 728,
+            "secondary_rate_pct": "8.791208791208791208791208791",
+            "secondary_meets_limit": true,
+            "report_ids": [
+              "outcome-report_1436",
+              "secondary-report_787"
+            ],
+            "outcome_rate_ci_95": [
+              0.044132950404342466,
+              0.06324616497373434
+            ]
+          },
+          {
+            "arm_id": "arm_02",
+            "delivery_ids": [
+              "delivery_691"
+            ],
+            "status": "ready",
+            "outcome_status": "confirmed",
+            "secondary_status": "pending",
+            "qualifying_outcomes": 184,
+            "clicks": 2563,
+            "impressions": 48101,
+            "spend_usd": "652.88",
+            "cost_per_outcome_usd": "3.548260869565217391304347826",
+            "outcome_rate": 0.07179087007413187,
+            "secondary_numerator": null,
+            "secondary_denominator": null,
+            "secondary_rate_pct": null,
+            "secondary_meets_limit": null,
+            "report_ids": [
+              "outcome-report_1438",
+              "secondary-report_788"
+            ],
+            "outcome_rate_ci_95": [
+              0.0624248398940607,
+              0.0824385904291866
+            ]
+          }
+        ],
+        "status": "analyzed",
+        "sample_adequacy": {
+          "adequate": true,
+          "minimum_clicks_per_arm": 30,
+          "observed_minimum_clicks": 2118
+        },
+        "absolute_lift": 0.018910794531166814,
+        "absolute_lift_ci_95": [
+          0.0049401706574555716,
+          0.03269071278020479
+        ],
+        "relative_lift": 0.35761663229474383,
+        "p_value_two_sided": 0.009382281600357823,
+        "statistically_significant_at_0_05": true,
+        "significance_test": "two-sided Fisher exact test",
+        "difference_interval": "95% Newcombe-Wilson interval",
+        "finding": "Outcome rate per click was 0.0529 for arm_01 and 0.0718 for arm_02; absolute lift (second minus first) 0.0189, 95% CI [0.0049, 0.0327], two-sided p=0.009382. The difference is statistically significant; interpret it alongside cost and the secondary limit."
       }
     ],
     "evidence_refs_json": [
       {
-        "source_id": "case_437",
-        "detail": "cost_per_outcome for retained_order_with_featured_creme_bar; budget 160 USD; cutoff 2026-05-08; featured_bar_substitution_rate limit <= 10%"
+        "source_id": "ab-test_437",
+        "detail": "Completed comparison assignments and analysis status analyzed as of 2026-05-08."
       },
       {
-        "source_id": "campaign_27",
-        "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+        "source_id": "ad_127",
+        "detail": "Creative catalog record for ad_127: ad copy and CTA; asset=media/hersheys/creme-bars-15s-1419606686685883.mp4."
+      },
+      {
+        "source_id": "ad_183",
+        "detail": "Creative catalog record for ad_183: ad copy and CTA; asset=media/hersheys/creme-bars-15s-1419606686685883.mp4."
+      },
+      {
+        "source_id": "case_437",
+        "detail": "Request objective=cost_per_outcome; budget=160; cutoff=2026-05-08; secondary constraint=featured_bar_substitution_rate <= 10."
       },
       {
         "source_id": "delivery_690",
-        "detail": "ad_127 delivery in scope scope_237; 652.88 USD observed spend"
-      },
-      {
-        "source_id": "outcome-report_1436",
-        "detail": "112 confirmed qualifying outcomes"
-      },
-      {
-        "source_id": "secondary-report_787",
-        "detail": "64 of 728 settled featured_bar_substitution_rate observations"
+        "detail": "ad_127 delivered in scope_237 on 2026-04-25; spend=652.88 USD, clicks=2118, impressions=48101."
       },
       {
         "source_id": "delivery_691",
-        "detail": "ad_183 delivery in scope scope_237; 652.88 USD observed spend"
+        "detail": "ad_183 delivered in scope_237 on 2026-04-25; spend=652.88 USD, clicks=2563, impressions=48101."
+      },
+      {
+        "source_id": "outcome-report_1436",
+        "detail": "Latest outcome record for ad_127 in scope_237 as of 2026-05-08; aggregate qualifying outcomes=112, status=confirmed."
       },
       {
         "source_id": "outcome-report_1438",
-        "detail": "184 confirmed qualifying outcomes"
+        "detail": "Latest outcome record for ad_183 in scope_237 as of 2026-05-08; aggregate qualifying outcomes=184, status=confirmed."
+      },
+      {
+        "source_id": "secondary-report_787",
+        "detail": "Latest featured_bar_substitution_rate record for ad_127 in scope_237; counts=64/728, status=confirmed."
       },
       {
         "source_id": "secondary-report_788",
-        "detail": "featured_bar_substitution_rate is pending"
+        "detail": "Latest featured_bar_substitution_rate record for ad_183 in scope_237; counts=None/None, status=pending."
       }
     ],
-    "rationale": "Allocate 160 USD across confirmed eligible placements. The plan optimizes cost_per_outcome for retained_order_with_featured_creme_bar while requiring featured_bar_substitution_rate <= 10%."
+    "rationale": "Funded ad_127 in scope_237 for $160.00. Candidate review: secondary evidence is pending; selected: confirmed outcome, passing secondary constraint, and supported primary metric. The plan optimizes cost_per_outcome for retained_order_with_featured_creme_bar, applies the featured_bar_substitution_rate <= 10% constraint, allocates $160.00, and leaves $0.00 unallocated.",
+    "_trace": {
+      "interpretation": {
+        "minimum_confirmed_outcomes": null,
+        "requires_full_block": false,
+        "max_placements": null,
+        "project_block_outcomes": false,
+        "unit_value_by_ad": {},
+        "interpretation_evidence": {}
+      },
+      "candidate_reasons": {
+        "ad_183@scope_237": "secondary evidence is pending",
+        "ad_127@scope_237": "selected: confirmed outcome, passing secondary constraint, and supported primary metric"
+      },
+      "candidate_delivery_ids": {
+        "ad_127@scope_237": [
+          "delivery_690"
+        ],
+        "ad_183@scope_237": [
+          "delivery_691"
+        ]
+      },
+      "media_analysis": {},
+      "llm_usage": {
+        "provider": null,
+        "model": null,
+        "model_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": null,
+        "status": "disabled by configuration"
+      }
+    }
   },
   "evaluator": {
     "case_id": "case_437",
@@ -274,7 +475,7 @@
       "total allocation is within the request budget",
       "allocation uses eligible scope scope_237",
       "allocation is within scope spend limit for scope_237",
-      "8 distinct evidence source(s) cited"
+      "10 distinct evidence source(s) cited"
     ],
     "failures": []
   }

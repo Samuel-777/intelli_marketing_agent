@@ -29,60 +29,69 @@
         "scope": {
           "scope_id": "scope_1275"
         },
-        "allocation_usd": "160.0"
+        "allocation_usd": "160.00"
       }
     ],
     "decision_metrics": [
-      {
-        "ad_variant_id": "ad_221",
-        "scope": {
-          "scope_id": "scope_1275"
-        },
-        "spend_usd": "664.08",
-        "qualifying_outcomes": 234,
-        "primary": {
-          "name": "cost_per_outcome",
-          "value": 2.84,
-          "unit": "USD",
-          "status": "confirmed"
-        },
-        "secondary": {
-          "name": "substitution_rate",
-          "value": 6.38,
-          "unit": "percent",
-          "status": "confirmed",
-          "limit": 10.0,
-          "operator": "<=",
-          "meets_limit": true
-        }
-      },
       {
         "ad_variant_id": "ad_220",
         "scope": {
           "scope_id": "scope_1275"
         },
         "spend_usd": "664.08",
-        "qualifying_outcomes": 262,
+        "qualifying_outcomes": 110,
+        "delivery_ids": [
+          "delivery_2230"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 2.53,
+          "value": "6.04",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "substitution_rate",
-          "value": 7.41,
+          "value": "7.41",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 10.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "10",
+          "meets_limit": true,
+          "numerator": 32,
+          "denominator": 432
+        }
+      },
+      {
+        "ad_variant_id": "ad_221",
+        "scope": {
+          "scope_id": "scope_1275"
+        },
+        "spend_usd": "664.08",
+        "qualifying_outcomes": 82,
+        "delivery_ids": [
+          "delivery_2229"
+        ],
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": "8.10",
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": "6.38",
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": "10",
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 376
         }
       }
     ],
     "comparisons": [
       {
-        "status": "analyzed",
         "comparison_id": "ab-test_391",
         "arms": [
           "arm_01",
@@ -94,42 +103,154 @@
         "held_fixed": [
           "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed."
         ],
-        "finding": "Completed comparison ab-test_391 is available by 2026-07-03; inspect arm outcomes before changing the rollout."
+        "arm_results": [
+          {
+            "arm_id": "arm_01",
+            "delivery_ids": [
+              "delivery_2229"
+            ],
+            "status": "ready",
+            "outcome_status": "confirmed",
+            "secondary_status": "confirmed",
+            "qualifying_outcomes": 82,
+            "clicks": 1415,
+            "impressions": 48383,
+            "spend_usd": "664.08",
+            "cost_per_outcome_usd": "8.098536585365853658536585366",
+            "outcome_rate": 0.057950530035335686,
+            "secondary_numerator": 24,
+            "secondary_denominator": 376,
+            "secondary_rate_pct": "6.382978723404255319148936170",
+            "secondary_meets_limit": true,
+            "report_ids": [
+              "outcome-report_5274",
+              "secondary-report_2257"
+            ],
+            "outcome_rate_ci_95": [
+              0.046931025700037404,
+              0.0713636983350213
+            ]
+          },
+          {
+            "arm_id": "arm_02",
+            "delivery_ids": [
+              "delivery_2230"
+            ],
+            "status": "ready",
+            "outcome_status": "confirmed",
+            "secondary_status": "confirmed",
+            "qualifying_outcomes": 110,
+            "clicks": 1671,
+            "impressions": 47400,
+            "spend_usd": "664.08",
+            "cost_per_outcome_usd": "6.037090909090909090909090909",
+            "outcome_rate": 0.06582884500299221,
+            "secondary_numerator": 32,
+            "secondary_denominator": 432,
+            "secondary_rate_pct": "7.407407407407407407407407407",
+            "secondary_meets_limit": true,
+            "report_ids": [
+              "outcome-report_5275",
+              "secondary-report_2258"
+            ],
+            "outcome_rate_ci_95": [
+              0.054906655353638076,
+              0.07874268658366242
+            ]
+          }
+        ],
+        "status": "analyzed",
+        "sample_adequacy": {
+          "adequate": true,
+          "minimum_clicks_per_arm": 30,
+          "observed_minimum_clicks": 1415
+        },
+        "absolute_lift": 0.007878314967656529,
+        "absolute_lift_ci_95": [
+          -0.009419294999392383,
+          0.024854674417382618
+        ],
+        "relative_lift": 0.13594897169797548,
+        "p_value_two_sided": 0.3708298921630281,
+        "statistically_significant_at_0_05": false,
+        "significance_test": "two-sided Fisher exact test",
+        "difference_interval": "95% Newcombe-Wilson interval",
+        "finding": "Outcome rate per click was 0.0580 for arm_01 and 0.0658 for arm_02; absolute lift (second minus first) 0.0079, 95% CI [-0.0094, 0.0249], two-sided p=0.3708. The data do not establish a statistically significant difference; the exact test and difference interval are both considered."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "current funded creative",
+          "one controlled creative edit"
+        ],
+        "varied": [
+          "video opening"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "offer",
+          "copy",
+          "CTA",
+          "spend"
+        ],
+        "decision_rule": "Adopt the edit only if it improves fulfilled_eligible_first_grocery_order and substitution_rate meets <= 10% after both arms settle."
       }
     ]
   },
   "evidence_references": [
     {
-      "source_id": "case_391",
-      "detail": "cost_per_outcome for fulfilled_eligible_first_grocery_order; budget 160 USD; cutoff 2026-07-03; substitution_rate limit <= 10%"
+      "source_id": "ab-test_391",
+      "detail": "Completed comparison assignments and analysis status analyzed as of 2026-07-03."
     },
     {
-      "source_id": "campaign_18",
-      "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+      "source_id": "ad-limit_939",
+      "detail": "Effective ad/scope cap for ad_221 in scope_1275: 160.0 USD; Signed trafficking handoff for both trial variants in this placement. The meal-planning placement is cleared only for a playback window with the shared meal table visibly on screen. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
+    },
+    {
+      "source_id": "ad-limit_940",
+      "detail": "Effective ad/scope cap for ad_220 in scope_1275: 160.0 USD; Signed trafficking handoff for both trial variants in this placement. The meal-planning placement is cleared only for a playback window with the shared meal table visibly on screen. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
+    },
+    {
+      "source_id": "ad_220",
+      "detail": "Creative catalog record for ad_220: ad copy and CTA; asset=media/amazon/grocery-fiber-staples-1651592216504856.mp4."
+    },
+    {
+      "source_id": "ad_221",
+      "detail": "Creative catalog record for ad_221: ad copy and CTA; asset=media/amazon/grocery-feeding-a-household-1075967455322605.mp4."
+    },
+    {
+      "source_id": "case_391",
+      "detail": "Request objective=cost_per_outcome; budget=160; cutoff=2026-07-03; secondary constraint=substitution_rate <= 10."
     },
     {
       "source_id": "delivery_2229",
-      "detail": "ad_221 delivery in scope scope_1275; 664.08 USD observed spend"
-    },
-    {
-      "source_id": "outcome-report_5274",
-      "detail": "234 confirmed qualifying outcomes"
-    },
-    {
-      "source_id": "secondary-report_2257",
-      "detail": "24 of 376 settled substitution_rate observations"
+      "detail": "ad_221 delivered in scope_1275 on 2026-04-08; spend=664.08 USD, clicks=1415, impressions=48383."
     },
     {
       "source_id": "delivery_2230",
-      "detail": "ad_220 delivery in scope scope_1275; 664.08 USD observed spend"
+      "detail": "ad_220 delivered in scope_1275 on 2026-04-08; spend=664.08 USD, clicks=1671, impressions=47400."
+    },
+    {
+      "source_id": "outcome-report_5274",
+      "detail": "Latest outcome record for ad_221 in scope_1275 as of 2026-07-03; aggregate qualifying outcomes=82, status=confirmed."
     },
     {
       "source_id": "outcome-report_5275",
-      "detail": "262 confirmed qualifying outcomes"
+      "detail": "Latest outcome record for ad_220 in scope_1275 as of 2026-07-03; aggregate qualifying outcomes=110, status=confirmed."
+    },
+    {
+      "source_id": "secondary-report_2257",
+      "detail": "Latest substitution_rate record for ad_221 in scope_1275; counts=24/376, status=confirmed."
     },
     {
       "source_id": "secondary-report_2258",
-      "detail": "32 of 432 settled substitution_rate observations"
+      "detail": "Latest substitution_rate record for ad_220 in scope_1275; counts=32/432, status=confirmed."
+    },
+    {
+      "source_id": "video-segment_619",
+      "detail": "Video segment 00:06–00:08 has 83 CTA clicks; supports a controlled opening-position test, not a claim about scene meaning."
     }
   ],
   "plan": {
@@ -140,55 +261,65 @@
         "scope": {
           "scope_id": "scope_1275"
         },
-        "allocation_usd": "160.0"
+        "allocation_usd": "160.00"
       }
     ],
-    "unallocated_budget_usd": "0.0",
+    "unallocated_budget_usd": "0.00",
     "decision_metrics_json": [
-      {
-        "ad_variant_id": "ad_221",
-        "scope": {
-          "scope_id": "scope_1275"
-        },
-        "spend_usd": "664.08",
-        "qualifying_outcomes": 234,
-        "primary": {
-          "name": "cost_per_outcome",
-          "value": 2.84,
-          "unit": "USD",
-          "status": "confirmed"
-        },
-        "secondary": {
-          "name": "substitution_rate",
-          "value": 6.38,
-          "unit": "percent",
-          "status": "confirmed",
-          "limit": 10.0,
-          "operator": "<=",
-          "meets_limit": true
-        }
-      },
       {
         "ad_variant_id": "ad_220",
         "scope": {
           "scope_id": "scope_1275"
         },
         "spend_usd": "664.08",
-        "qualifying_outcomes": 262,
+        "qualifying_outcomes": 110,
+        "delivery_ids": [
+          "delivery_2230"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 2.53,
+          "value": "6.04",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "substitution_rate",
-          "value": 7.41,
+          "value": "7.41",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 10.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "10",
+          "meets_limit": true,
+          "numerator": 32,
+          "denominator": 432
+        }
+      },
+      {
+        "ad_variant_id": "ad_221",
+        "scope": {
+          "scope_id": "scope_1275"
+        },
+        "spend_usd": "664.08",
+        "qualifying_outcomes": 82,
+        "delivery_ids": [
+          "delivery_2229"
+        ],
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": "8.10",
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": "6.38",
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": "10",
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 376
         }
       }
     ],
@@ -196,15 +327,14 @@
       {
         "ad_variant_id": "ad_220",
         "element": "video opening",
-        "proposed_change": "Keep the currently supported ad creative; test only one isolated change before expanding spend.",
-        "reference": "Check delivery for your ZIP code before building your first Amazon Grocery basket.",
-        "reason": "Recommendation is limited to evidence available by the cutoff.",
-        "source_id": "ad_220"
+        "proposed_change": "Test opening with the existing video segment at 00:06–00:08; it recorded 83 CTA clicks in the supplied segment report. Keep audience, placement, offer, copy, and CTA fixed.",
+        "reference": "00:06–00:08",
+        "reason": "The recommendation uses observed segment engagement; local metadata inspection does not establish semantic scene content.",
+        "source_id": "video-segment_619"
       }
     ],
     "comparisons_json": [
       {
-        "status": "analyzed",
         "comparison_id": "ab-test_391",
         "arms": [
           "arm_01",
@@ -216,44 +346,220 @@
         "held_fixed": [
           "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed."
         ],
-        "finding": "Completed comparison ab-test_391 is available by 2026-07-03; inspect arm outcomes before changing the rollout."
+        "arm_results": [
+          {
+            "arm_id": "arm_01",
+            "delivery_ids": [
+              "delivery_2229"
+            ],
+            "status": "ready",
+            "outcome_status": "confirmed",
+            "secondary_status": "confirmed",
+            "qualifying_outcomes": 82,
+            "clicks": 1415,
+            "impressions": 48383,
+            "spend_usd": "664.08",
+            "cost_per_outcome_usd": "8.098536585365853658536585366",
+            "outcome_rate": 0.057950530035335686,
+            "secondary_numerator": 24,
+            "secondary_denominator": 376,
+            "secondary_rate_pct": "6.382978723404255319148936170",
+            "secondary_meets_limit": true,
+            "report_ids": [
+              "outcome-report_5274",
+              "secondary-report_2257"
+            ],
+            "outcome_rate_ci_95": [
+              0.046931025700037404,
+              0.0713636983350213
+            ]
+          },
+          {
+            "arm_id": "arm_02",
+            "delivery_ids": [
+              "delivery_2230"
+            ],
+            "status": "ready",
+            "outcome_status": "confirmed",
+            "secondary_status": "confirmed",
+            "qualifying_outcomes": 110,
+            "clicks": 1671,
+            "impressions": 47400,
+            "spend_usd": "664.08",
+            "cost_per_outcome_usd": "6.037090909090909090909090909",
+            "outcome_rate": 0.06582884500299221,
+            "secondary_numerator": 32,
+            "secondary_denominator": 432,
+            "secondary_rate_pct": "7.407407407407407407407407407",
+            "secondary_meets_limit": true,
+            "report_ids": [
+              "outcome-report_5275",
+              "secondary-report_2258"
+            ],
+            "outcome_rate_ci_95": [
+              0.054906655353638076,
+              0.07874268658366242
+            ]
+          }
+        ],
+        "status": "analyzed",
+        "sample_adequacy": {
+          "adequate": true,
+          "minimum_clicks_per_arm": 30,
+          "observed_minimum_clicks": 1415
+        },
+        "absolute_lift": 0.007878314967656529,
+        "absolute_lift_ci_95": [
+          -0.009419294999392383,
+          0.024854674417382618
+        ],
+        "relative_lift": 0.13594897169797548,
+        "p_value_two_sided": 0.3708298921630281,
+        "statistically_significant_at_0_05": false,
+        "significance_test": "two-sided Fisher exact test",
+        "difference_interval": "95% Newcombe-Wilson interval",
+        "finding": "Outcome rate per click was 0.0580 for arm_01 and 0.0658 for arm_02; absolute lift (second minus first) 0.0079, 95% CI [-0.0094, 0.0249], two-sided p=0.3708. The data do not establish a statistically significant difference; the exact test and difference interval are both considered."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "current funded creative",
+          "one controlled creative edit"
+        ],
+        "varied": [
+          "video opening"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "offer",
+          "copy",
+          "CTA",
+          "spend"
+        ],
+        "decision_rule": "Adopt the edit only if it improves fulfilled_eligible_first_grocery_order and substitution_rate meets <= 10% after both arms settle."
       }
     ],
     "evidence_refs_json": [
       {
-        "source_id": "case_391",
-        "detail": "cost_per_outcome for fulfilled_eligible_first_grocery_order; budget 160 USD; cutoff 2026-07-03; substitution_rate limit <= 10%"
+        "source_id": "ab-test_391",
+        "detail": "Completed comparison assignments and analysis status analyzed as of 2026-07-03."
       },
       {
-        "source_id": "campaign_18",
-        "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+        "source_id": "ad-limit_939",
+        "detail": "Effective ad/scope cap for ad_221 in scope_1275: 160.0 USD; Signed trafficking handoff for both trial variants in this placement. The meal-planning placement is cleared only for a playback window with the shared meal table visibly on screen. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
+      },
+      {
+        "source_id": "ad-limit_940",
+        "detail": "Effective ad/scope cap for ad_220 in scope_1275: 160.0 USD; Signed trafficking handoff for both trial variants in this placement. The meal-planning placement is cleared only for a playback window with the shared meal table visibly on screen. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
+      },
+      {
+        "source_id": "ad_220",
+        "detail": "Creative catalog record for ad_220: ad copy and CTA; asset=media/amazon/grocery-fiber-staples-1651592216504856.mp4."
+      },
+      {
+        "source_id": "ad_221",
+        "detail": "Creative catalog record for ad_221: ad copy and CTA; asset=media/amazon/grocery-feeding-a-household-1075967455322605.mp4."
+      },
+      {
+        "source_id": "case_391",
+        "detail": "Request objective=cost_per_outcome; budget=160; cutoff=2026-07-03; secondary constraint=substitution_rate <= 10."
       },
       {
         "source_id": "delivery_2229",
-        "detail": "ad_221 delivery in scope scope_1275; 664.08 USD observed spend"
-      },
-      {
-        "source_id": "outcome-report_5274",
-        "detail": "234 confirmed qualifying outcomes"
-      },
-      {
-        "source_id": "secondary-report_2257",
-        "detail": "24 of 376 settled substitution_rate observations"
+        "detail": "ad_221 delivered in scope_1275 on 2026-04-08; spend=664.08 USD, clicks=1415, impressions=48383."
       },
       {
         "source_id": "delivery_2230",
-        "detail": "ad_220 delivery in scope scope_1275; 664.08 USD observed spend"
+        "detail": "ad_220 delivered in scope_1275 on 2026-04-08; spend=664.08 USD, clicks=1671, impressions=47400."
+      },
+      {
+        "source_id": "outcome-report_5274",
+        "detail": "Latest outcome record for ad_221 in scope_1275 as of 2026-07-03; aggregate qualifying outcomes=82, status=confirmed."
       },
       {
         "source_id": "outcome-report_5275",
-        "detail": "262 confirmed qualifying outcomes"
+        "detail": "Latest outcome record for ad_220 in scope_1275 as of 2026-07-03; aggregate qualifying outcomes=110, status=confirmed."
+      },
+      {
+        "source_id": "secondary-report_2257",
+        "detail": "Latest substitution_rate record for ad_221 in scope_1275; counts=24/376, status=confirmed."
       },
       {
         "source_id": "secondary-report_2258",
-        "detail": "32 of 432 settled substitution_rate observations"
+        "detail": "Latest substitution_rate record for ad_220 in scope_1275; counts=32/432, status=confirmed."
+      },
+      {
+        "source_id": "video-segment_619",
+        "detail": "Video segment 00:06–00:08 has 83 CTA clicks; supports a controlled opening-position test, not a claim about scene meaning."
       }
     ],
-    "rationale": "Allocate 160 USD across confirmed eligible placements. The plan optimizes cost_per_outcome for fulfilled_eligible_first_grocery_order while requiring substitution_rate <= 10%."
+    "rationale": "Funded ad_220 in scope_1275 for $160.00. Candidate review: selected: confirmed outcome, passing secondary constraint, and supported primary metric. The plan optimizes cost_per_outcome for fulfilled_eligible_first_grocery_order, applies the substitution_rate <= 10% constraint, allocates $160.00, and leaves $0.00 unallocated.",
+    "_trace": {
+      "interpretation": {
+        "minimum_confirmed_outcomes": null,
+        "requires_full_block": false,
+        "max_placements": null,
+        "project_block_outcomes": false,
+        "unit_value_by_ad": {},
+        "interpretation_evidence": {}
+      },
+      "candidate_reasons": {
+        "ad_220@scope_1275": "selected: confirmed outcome, passing secondary constraint, and supported primary metric"
+      },
+      "candidate_delivery_ids": {
+        "ad_220@scope_1275": [
+          "delivery_2230"
+        ],
+        "ad_221@scope_1275": [
+          "delivery_2229"
+        ]
+      },
+      "media_analysis": {
+        "ad_220": {
+          "status": "readable",
+          "media_path": "media/amazon/grocery-fiber-staples-1651592216504856.mp4",
+          "media_type": "video",
+          "width": 360,
+          "height": 450,
+          "fps": 23.976,
+          "frame_count": 360,
+          "duration_seconds": 15.015015015015015,
+          "sampled_frames": [
+            {
+              "frame_index": 0,
+              "timestamp_seconds": 0.0,
+              "width": 360,
+              "height": 450
+            },
+            {
+              "frame_index": 180,
+              "timestamp_seconds": 7.5075075075075075,
+              "width": 360,
+              "height": 450
+            },
+            {
+              "frame_index": 359,
+              "timestamp_seconds": 14.973306639973307,
+              "width": 360,
+              "height": 450
+            }
+          ],
+          "semantic_analysis": "not_run",
+          "file_size_bytes": 366430
+        }
+      },
+      "llm_usage": {
+        "provider": null,
+        "model": null,
+        "model_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": null,
+        "status": "disabled by configuration"
+      }
+    }
   },
   "evaluator": {
     "case_id": "case_391",
@@ -270,7 +576,7 @@
       "total allocation is within the request budget",
       "allocation uses eligible scope scope_1275",
       "allocation is within scope spend limit for scope_1275",
-      "8 distinct evidence source(s) cited"
+      "13 distinct evidence source(s) cited"
     ],
     "failures": []
   }

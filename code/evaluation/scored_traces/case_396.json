@@ -29,14 +29,14 @@
         "scope": {
           "scope_id": "scope_898"
         },
-        "allocation_usd": "60.0"
+        "allocation_usd": "60.00"
       },
       {
         "ad_variant_id": "ad_47",
         "scope": {
           "scope_id": "scope_899"
         },
-        "allocation_usd": "35.0"
+        "allocation_usd": "35.00"
       }
     ],
     "decision_metrics": [
@@ -47,20 +47,25 @@
         },
         "spend_usd": "478.38",
         "qualifying_outcomes": 133,
+        "delivery_ids": [
+          "delivery_1693"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 3.6,
+          "value": "3.60",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "failed_guide_delivery_rate",
-          "value": 6.06,
+          "value": "6.06",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 8.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "8",
+          "meets_limit": true,
+          "numerator": 28,
+          "denominator": 462
         }
       },
       {
@@ -70,20 +75,25 @@
         },
         "spend_usd": "478.38",
         "qualifying_outcomes": 91,
+        "delivery_ids": [
+          "delivery_1694"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 5.26,
+          "value": "5.26",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "failed_guide_delivery_rate",
-          "value": 5.84,
+          "value": "5.84",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 8.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "8",
+          "meets_limit": true,
+          "numerator": 48,
+          "denominator": 822
         }
       },
       {
@@ -93,90 +103,86 @@
         },
         "spend_usd": "508.27",
         "qualifying_outcomes": 70,
+        "delivery_ids": [
+          "delivery_1695"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 7.26,
+          "value": "7.26",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "failed_guide_delivery_rate",
-          "value": 4.84,
+          "value": "4.84",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 8.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "8",
+          "meets_limit": true,
+          "numerator": 21,
+          "denominator": 434
         }
       }
     ],
-    "comparisons": [
-      {
-        "status": "proposed",
-        "comparison_id": null,
-        "arms": [
-          "current creative",
-          "single proposed edit"
-        ],
-        "varied": [
-          "one isolated creative element"
-        ],
-        "held_fixed": [
-          "audience",
-          "placement",
-          "offer",
-          "copy",
-          "CTA",
-          "spend"
-        ],
-        "decision_rule": "Switch only if the edit improves unique_confirmed_ai_factory_guide_download and failed_guide_delivery_rate meets <= 8%."
-      }
-    ]
+    "comparisons": []
   },
   "evidence_references": [
     {
-      "source_id": "case_396",
-      "detail": "cost_per_outcome for unique_confirmed_ai_factory_guide_download; budget 120 USD; cutoff 2026-08-20; failed_guide_delivery_rate limit <= 8%"
+      "source_id": "ad-limit_318",
+      "detail": "Effective ad/scope cap for ad_46 in scope_898: 60.0 USD; Placement approval for this variant and segment."
     },
     {
-      "source_id": "campaign_10",
-      "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+      "source_id": "ad-limit_319",
+      "detail": "Effective ad/scope cap for ad_47 in scope_898: 60.0 USD; Placement approval for this variant and segment."
+    },
+    {
+      "source_id": "ad_46",
+      "detail": "Creative catalog record for ad_46: ad copy and CTA; asset=media/nvidia/ai-factory-build-1713723466935127.jpg."
+    },
+    {
+      "source_id": "ad_47",
+      "detail": "Creative catalog record for ad_47: ad copy and CTA; asset=media/nvidia/ai-factory-roi-1124811817134233.jpg."
+    },
+    {
+      "source_id": "case_396",
+      "detail": "Request objective=cost_per_outcome; budget=120; cutoff=2026-08-20; secondary constraint=failed_guide_delivery_rate <= 8."
     },
     {
       "source_id": "delivery_1693",
-      "detail": "ad_46 delivery in scope scope_898; 478.38 USD observed spend"
-    },
-    {
-      "source_id": "outcome-report_3558",
-      "detail": "133 confirmed qualifying outcomes"
-    },
-    {
-      "source_id": "secondary-report_1762",
-      "detail": "28 of 462 settled failed_guide_delivery_rate observations"
+      "detail": "ad_46 delivered in scope_898 on 2026-08-05; spend=478.38 USD, clicks=1139, impressions=40428."
     },
     {
       "source_id": "delivery_1694",
-      "detail": "ad_47 delivery in scope scope_898; 478.38 USD observed spend"
-    },
-    {
-      "source_id": "outcome-report_3560",
-      "detail": "91 confirmed qualifying outcomes"
-    },
-    {
-      "source_id": "secondary-report_1763",
-      "detail": "48 of 822 settled failed_guide_delivery_rate observations"
+      "detail": "ad_47 delivered in scope_898 on 2026-08-05; spend=478.38 USD, clicks=1760, impressions=36084."
     },
     {
       "source_id": "delivery_1695",
-      "detail": "ad_47 delivery in scope scope_899; 508.27 USD observed spend"
+      "detail": "ad_47 delivered in scope_899 on 2026-08-05; spend=508.27 USD, clicks=1328, impressions=30539."
+    },
+    {
+      "source_id": "outcome-report_3558",
+      "detail": "Latest outcome record for ad_46 in scope_898 as of 2026-08-20; aggregate qualifying outcomes=133, status=confirmed."
+    },
+    {
+      "source_id": "outcome-report_3560",
+      "detail": "Latest outcome record for ad_47 in scope_898 as of 2026-08-20; aggregate qualifying outcomes=91, status=confirmed."
     },
     {
       "source_id": "outcome-report_3562",
-      "detail": "70 confirmed qualifying outcomes"
+      "detail": "Latest outcome record for ad_47 in scope_899 as of 2026-08-20; aggregate qualifying outcomes=70, status=confirmed."
+    },
+    {
+      "source_id": "secondary-report_1762",
+      "detail": "Latest failed_guide_delivery_rate record for ad_46 in scope_898; counts=28/462, status=confirmed."
+    },
+    {
+      "source_id": "secondary-report_1763",
+      "detail": "Latest failed_guide_delivery_rate record for ad_47 in scope_898; counts=48/822, status=confirmed."
     },
     {
       "source_id": "secondary-report_1764",
-      "detail": "21 of 434 settled failed_guide_delivery_rate observations"
+      "detail": "Latest failed_guide_delivery_rate record for ad_47 in scope_899; counts=21/434, status=confirmed."
     }
   ],
   "plan": {
@@ -187,17 +193,17 @@
         "scope": {
           "scope_id": "scope_898"
         },
-        "allocation_usd": "60.0"
+        "allocation_usd": "60.00"
       },
       {
         "ad_variant_id": "ad_47",
         "scope": {
           "scope_id": "scope_899"
         },
-        "allocation_usd": "35.0"
+        "allocation_usd": "35.00"
       }
     ],
-    "unallocated_budget_usd": "25.0",
+    "unallocated_budget_usd": "25.00",
     "decision_metrics_json": [
       {
         "ad_variant_id": "ad_46",
@@ -206,20 +212,25 @@
         },
         "spend_usd": "478.38",
         "qualifying_outcomes": 133,
+        "delivery_ids": [
+          "delivery_1693"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 3.6,
+          "value": "3.60",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "failed_guide_delivery_rate",
-          "value": 6.06,
+          "value": "6.06",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 8.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "8",
+          "meets_limit": true,
+          "numerator": 28,
+          "denominator": 462
         }
       },
       {
@@ -229,20 +240,25 @@
         },
         "spend_usd": "478.38",
         "qualifying_outcomes": 91,
+        "delivery_ids": [
+          "delivery_1694"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 5.26,
+          "value": "5.26",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "failed_guide_delivery_rate",
-          "value": 5.84,
+          "value": "5.84",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 8.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "8",
+          "meets_limit": true,
+          "numerator": 48,
+          "denominator": 822
         }
       },
       {
@@ -252,110 +268,125 @@
         },
         "spend_usd": "508.27",
         "qualifying_outcomes": 70,
+        "delivery_ids": [
+          "delivery_1695"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 7.26,
+          "value": "7.26",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "failed_guide_delivery_rate",
-          "value": 4.84,
+          "value": "4.84",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 8.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "8",
+          "meets_limit": true,
+          "numerator": 21,
+          "denominator": 434
         }
       }
     ],
-    "creative_recommendations_json": [
-      {
-        "ad_variant_id": "ad_46",
-        "element": "headline or copy",
-        "proposed_change": "Keep the currently supported ad creative; test only one isolated change before expanding spend.",
-        "reference": "Planning an AI factory? Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices you’ll need to make.",
-        "reason": "Recommendation is limited to evidence available by the cutoff.",
-        "source_id": "ad_46"
-      },
-      {
-        "ad_variant_id": "ad_47",
-        "element": "headline or copy",
-        "proposed_change": "Keep the currently supported ad creative; test only one isolated change before expanding spend.",
-        "reference": "Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure team.",
-        "reason": "Recommendation is limited to evidence available by the cutoff.",
-        "source_id": "ad_47"
-      }
-    ],
-    "comparisons_json": [
-      {
-        "status": "proposed",
-        "comparison_id": null,
-        "arms": [
-          "current creative",
-          "single proposed edit"
-        ],
-        "varied": [
-          "one isolated creative element"
-        ],
-        "held_fixed": [
-          "audience",
-          "placement",
-          "offer",
-          "copy",
-          "CTA",
-          "spend"
-        ],
-        "decision_rule": "Switch only if the edit improves unique_confirmed_ai_factory_guide_download and failed_guide_delivery_rate meets <= 8%."
-      }
-    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
     "evidence_refs_json": [
       {
-        "source_id": "case_396",
-        "detail": "cost_per_outcome for unique_confirmed_ai_factory_guide_download; budget 120 USD; cutoff 2026-08-20; failed_guide_delivery_rate limit <= 8%"
+        "source_id": "ad-limit_318",
+        "detail": "Effective ad/scope cap for ad_46 in scope_898: 60.0 USD; Placement approval for this variant and segment."
       },
       {
-        "source_id": "campaign_10",
-        "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+        "source_id": "ad-limit_319",
+        "detail": "Effective ad/scope cap for ad_47 in scope_898: 60.0 USD; Placement approval for this variant and segment."
+      },
+      {
+        "source_id": "ad_46",
+        "detail": "Creative catalog record for ad_46: ad copy and CTA; asset=media/nvidia/ai-factory-build-1713723466935127.jpg."
+      },
+      {
+        "source_id": "ad_47",
+        "detail": "Creative catalog record for ad_47: ad copy and CTA; asset=media/nvidia/ai-factory-roi-1124811817134233.jpg."
+      },
+      {
+        "source_id": "case_396",
+        "detail": "Request objective=cost_per_outcome; budget=120; cutoff=2026-08-20; secondary constraint=failed_guide_delivery_rate <= 8."
       },
       {
         "source_id": "delivery_1693",
-        "detail": "ad_46 delivery in scope scope_898; 478.38 USD observed spend"
-      },
-      {
-        "source_id": "outcome-report_3558",
-        "detail": "133 confirmed qualifying outcomes"
-      },
-      {
-        "source_id": "secondary-report_1762",
-        "detail": "28 of 462 settled failed_guide_delivery_rate observations"
+        "detail": "ad_46 delivered in scope_898 on 2026-08-05; spend=478.38 USD, clicks=1139, impressions=40428."
       },
       {
         "source_id": "delivery_1694",
-        "detail": "ad_47 delivery in scope scope_898; 478.38 USD observed spend"
-      },
-      {
-        "source_id": "outcome-report_3560",
-        "detail": "91 confirmed qualifying outcomes"
-      },
-      {
-        "source_id": "secondary-report_1763",
-        "detail": "48 of 822 settled failed_guide_delivery_rate observations"
+        "detail": "ad_47 delivered in scope_898 on 2026-08-05; spend=478.38 USD, clicks=1760, impressions=36084."
       },
       {
         "source_id": "delivery_1695",
-        "detail": "ad_47 delivery in scope scope_899; 508.27 USD observed spend"
+        "detail": "ad_47 delivered in scope_899 on 2026-08-05; spend=508.27 USD, clicks=1328, impressions=30539."
+      },
+      {
+        "source_id": "outcome-report_3558",
+        "detail": "Latest outcome record for ad_46 in scope_898 as of 2026-08-20; aggregate qualifying outcomes=133, status=confirmed."
+      },
+      {
+        "source_id": "outcome-report_3560",
+        "detail": "Latest outcome record for ad_47 in scope_898 as of 2026-08-20; aggregate qualifying outcomes=91, status=confirmed."
       },
       {
         "source_id": "outcome-report_3562",
-        "detail": "70 confirmed qualifying outcomes"
+        "detail": "Latest outcome record for ad_47 in scope_899 as of 2026-08-20; aggregate qualifying outcomes=70, status=confirmed."
+      },
+      {
+        "source_id": "secondary-report_1762",
+        "detail": "Latest failed_guide_delivery_rate record for ad_46 in scope_898; counts=28/462, status=confirmed."
+      },
+      {
+        "source_id": "secondary-report_1763",
+        "detail": "Latest failed_guide_delivery_rate record for ad_47 in scope_898; counts=48/822, status=confirmed."
       },
       {
         "source_id": "secondary-report_1764",
-        "detail": "21 of 434 settled failed_guide_delivery_rate observations"
+        "detail": "Latest failed_guide_delivery_rate record for ad_47 in scope_899; counts=21/434, status=confirmed."
       }
     ],
-    "rationale": "Allocate 95 USD across confirmed eligible placements. The plan optimizes cost_per_outcome for unique_confirmed_ai_factory_guide_download while requiring failed_guide_delivery_rate <= 8%."
+    "rationale": "Funded ad_46 in scope_898 for $60.00, ad_47 in scope_899 for $35.00. Candidate review: selected: confirmed outcome, passing secondary constraint, and supported primary metric; no remaining budget under the applicable scope/ad caps. The plan optimizes cost_per_outcome for unique_confirmed_ai_factory_guide_download, applies the failed_guide_delivery_rate <= 8% constraint, allocates $95.00, and leaves $25.00 unallocated.",
+    "_trace": {
+      "interpretation": {
+        "minimum_confirmed_outcomes": null,
+        "requires_full_block": false,
+        "max_placements": null,
+        "project_block_outcomes": false,
+        "unit_value_by_ad": {},
+        "interpretation_evidence": {}
+      },
+      "candidate_reasons": {
+        "ad_46@scope_898": "selected: confirmed outcome, passing secondary constraint, and supported primary metric",
+        "ad_47@scope_898": "no remaining budget under the applicable scope/ad caps",
+        "ad_47@scope_899": "selected: confirmed outcome, passing secondary constraint, and supported primary metric"
+      },
+      "candidate_delivery_ids": {
+        "ad_46@scope_898": [
+          "delivery_1693"
+        ],
+        "ad_47@scope_898": [
+          "delivery_1694"
+        ],
+        "ad_47@scope_899": [
+          "delivery_1695"
+        ]
+      },
+      "media_analysis": {},
+      "llm_usage": {
+        "provider": null,
+        "model": null,
+        "model_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": null,
+        "status": "disabled by configuration"
+      }
+    }
   },
   "evaluator": {
     "case_id": "case_396",
@@ -374,7 +405,7 @@
       "allocation is within scope spend limit for scope_898",
       "allocation uses eligible scope scope_899",
       "allocation is within scope spend limit for scope_899",
-      "11 distinct evidence source(s) cited"
+      "14 distinct evidence source(s) cited"
     ],
     "failures": []
   }

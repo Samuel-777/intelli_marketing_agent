@@ -29,7 +29,7 @@
         "scope": {
           "scope_id": "scope_349"
         },
-        "allocation_usd": "155.0"
+        "allocation_usd": "155.00"
       }
     ],
     "decision_metrics": [
@@ -39,21 +39,26 @@
           "scope_id": "scope_349"
         },
         "spend_usd": "958.08",
-        "qualifying_outcomes": 240,
+        "qualifying_outcomes": 80,
+        "delivery_ids": [
+          "delivery_843"
+        ],
         "primary": {
           "name": "net_value_per_historical_ad_dollar",
-          "value": 3.99,
-          "unit": "USD",
+          "value": "2.51",
+          "unit": "USD per USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "coastal_collection_return_rate",
-          "value": 5.74,
+          "value": "5.74",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 8.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "8",
+          "meets_limit": true,
+          "numerator": 28,
+          "denominator": 488
         }
       },
       {
@@ -63,20 +68,25 @@
         },
         "spend_usd": "958.08",
         "qualifying_outcomes": 112,
+        "delivery_ids": [
+          "delivery_844"
+        ],
         "primary": {
           "name": "net_value_per_historical_ad_dollar",
-          "value": 8.55,
-          "unit": "USD",
+          "value": "3.91",
+          "unit": "USD per USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "coastal_collection_return_rate",
-          "value": 6.32,
+          "value": "6.32",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 8.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "8",
+          "meets_limit": true,
+          "numerator": 12,
+          "denominator": 190
         }
       }
     ],
@@ -84,36 +94,40 @@
   },
   "evidence_references": [
     {
-      "source_id": "case_67",
-      "detail": "net_value for retained_eligible_coastal_collection_order; budget 155 USD; cutoff 2026-06-19; coastal_collection_return_rate limit <= 8%"
+      "source_id": "ad_123",
+      "detail": "Creative catalog record for ad_123: ad copy and CTA; asset=media/bose/coastal-sport-open-earbuds-2400310990780695.jpg."
     },
     {
-      "source_id": "campaign_26",
-      "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+      "source_id": "ad_124",
+      "detail": "Creative catalog record for ad_124: ad copy and CTA; asset=media/bose/coastal-quietcomfort-headphones-4530401040552792.mp4."
+    },
+    {
+      "source_id": "case_67",
+      "detail": "Request objective=net_value; budget=155; cutoff=2026-06-19; secondary constraint=coastal_collection_return_rate <= 8. Interpreted signed unit value for * from request text: outcome_value_usd structured request field"
     },
     {
       "source_id": "delivery_843",
-      "detail": "ad_123 delivery in scope scope_349; 958.08 USD observed spend"
-    },
-    {
-      "source_id": "outcome-report_1696",
-      "detail": "240 confirmed qualifying outcomes"
-    },
-    {
-      "source_id": "secondary-report_912",
-      "detail": "28 of 488 settled coastal_collection_return_rate observations"
+      "detail": "ad_123 delivered in scope_349 on 2026-05-31; spend=958.08 USD, clicks=2093, impressions=75144."
     },
     {
       "source_id": "delivery_844",
-      "detail": "ad_124 delivery in scope scope_349; 958.08 USD observed spend"
+      "detail": "ad_124 delivered in scope_349 on 2026-05-31; spend=958.08 USD, clicks=882, impressions=48637."
     },
     {
       "source_id": "outcome-report_1695",
-      "detail": "112 confirmed qualifying outcomes"
+      "detail": "Latest outcome record for ad_124 in scope_349 as of 2026-06-19; aggregate qualifying outcomes=112, status=confirmed."
+    },
+    {
+      "source_id": "outcome-report_1696",
+      "detail": "Latest outcome record for ad_123 in scope_349 as of 2026-06-19; aggregate qualifying outcomes=80, status=confirmed."
+    },
+    {
+      "source_id": "secondary-report_912",
+      "detail": "Latest coastal_collection_return_rate record for ad_123 in scope_349; counts=28/488, status=confirmed."
     },
     {
       "source_id": "secondary-report_913",
-      "detail": "12 of 190 settled coastal_collection_return_rate observations"
+      "detail": "Latest coastal_collection_return_rate record for ad_124 in scope_349; counts=12/190, status=confirmed."
     }
   ],
   "plan": {
@@ -124,10 +138,10 @@
         "scope": {
           "scope_id": "scope_349"
         },
-        "allocation_usd": "155.0"
+        "allocation_usd": "155.00"
       }
     ],
-    "unallocated_budget_usd": "0.0",
+    "unallocated_budget_usd": "0.00",
     "decision_metrics_json": [
       {
         "ad_variant_id": "ad_123",
@@ -135,21 +149,26 @@
           "scope_id": "scope_349"
         },
         "spend_usd": "958.08",
-        "qualifying_outcomes": 240,
+        "qualifying_outcomes": 80,
+        "delivery_ids": [
+          "delivery_843"
+        ],
         "primary": {
           "name": "net_value_per_historical_ad_dollar",
-          "value": 3.99,
-          "unit": "USD",
+          "value": "2.51",
+          "unit": "USD per USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "coastal_collection_return_rate",
-          "value": 5.74,
+          "value": "5.74",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 8.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "8",
+          "meets_limit": true,
+          "numerator": 28,
+          "denominator": 488
         }
       },
       {
@@ -159,20 +178,25 @@
         },
         "spend_usd": "958.08",
         "qualifying_outcomes": 112,
+        "delivery_ids": [
+          "delivery_844"
+        ],
         "primary": {
           "name": "net_value_per_historical_ad_dollar",
-          "value": 8.55,
-          "unit": "USD",
+          "value": "3.91",
+          "unit": "USD per USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "coastal_collection_return_rate",
-          "value": 6.32,
+          "value": "6.32",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 8.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "8",
+          "meets_limit": true,
+          "numerator": 12,
+          "denominator": 190
         }
       }
     ],
@@ -180,39 +204,78 @@
     "comparisons_json": [],
     "evidence_refs_json": [
       {
-        "source_id": "case_67",
-        "detail": "net_value for retained_eligible_coastal_collection_order; budget 155 USD; cutoff 2026-06-19; coastal_collection_return_rate limit <= 8%"
+        "source_id": "ad_123",
+        "detail": "Creative catalog record for ad_123: ad copy and CTA; asset=media/bose/coastal-sport-open-earbuds-2400310990780695.jpg."
       },
       {
-        "source_id": "campaign_26",
-        "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+        "source_id": "ad_124",
+        "detail": "Creative catalog record for ad_124: ad copy and CTA; asset=media/bose/coastal-quietcomfort-headphones-4530401040552792.mp4."
+      },
+      {
+        "source_id": "case_67",
+        "detail": "Request objective=net_value; budget=155; cutoff=2026-06-19; secondary constraint=coastal_collection_return_rate <= 8. Interpreted signed unit value for * from request text: outcome_value_usd structured request field"
       },
       {
         "source_id": "delivery_843",
-        "detail": "ad_123 delivery in scope scope_349; 958.08 USD observed spend"
-      },
-      {
-        "source_id": "outcome-report_1696",
-        "detail": "240 confirmed qualifying outcomes"
-      },
-      {
-        "source_id": "secondary-report_912",
-        "detail": "28 of 488 settled coastal_collection_return_rate observations"
+        "detail": "ad_123 delivered in scope_349 on 2026-05-31; spend=958.08 USD, clicks=2093, impressions=75144."
       },
       {
         "source_id": "delivery_844",
-        "detail": "ad_124 delivery in scope scope_349; 958.08 USD observed spend"
+        "detail": "ad_124 delivered in scope_349 on 2026-05-31; spend=958.08 USD, clicks=882, impressions=48637."
       },
       {
         "source_id": "outcome-report_1695",
-        "detail": "112 confirmed qualifying outcomes"
+        "detail": "Latest outcome record for ad_124 in scope_349 as of 2026-06-19; aggregate qualifying outcomes=112, status=confirmed."
+      },
+      {
+        "source_id": "outcome-report_1696",
+        "detail": "Latest outcome record for ad_123 in scope_349 as of 2026-06-19; aggregate qualifying outcomes=80, status=confirmed."
+      },
+      {
+        "source_id": "secondary-report_912",
+        "detail": "Latest coastal_collection_return_rate record for ad_123 in scope_349; counts=28/488, status=confirmed."
       },
       {
         "source_id": "secondary-report_913",
-        "detail": "12 of 190 settled coastal_collection_return_rate observations"
+        "detail": "Latest coastal_collection_return_rate record for ad_124 in scope_349; counts=12/190, status=confirmed."
       }
     ],
-    "rationale": "Allocate 155 USD across confirmed eligible placements. The plan optimizes net_value for retained_eligible_coastal_collection_order while requiring coastal_collection_return_rate <= 8%."
+    "rationale": "Funded ad_124 in scope_349 for $155.00. Candidate review: selected: confirmed outcome, passing secondary constraint, and supported primary metric. The plan optimizes net_value for retained_eligible_coastal_collection_order, applies the coastal_collection_return_rate <= 8% constraint, allocates $155.00, and leaves $0.00 unallocated.",
+    "_trace": {
+      "interpretation": {
+        "minimum_confirmed_outcomes": null,
+        "requires_full_block": false,
+        "max_placements": null,
+        "project_block_outcomes": false,
+        "unit_value_by_ad": {
+          "*": "42.0"
+        },
+        "interpretation_evidence": {
+          "*": "outcome_value_usd structured request field"
+        }
+      },
+      "candidate_reasons": {
+        "ad_124@scope_349": "selected: confirmed outcome, passing secondary constraint, and supported primary metric"
+      },
+      "candidate_delivery_ids": {
+        "ad_123@scope_349": [
+          "delivery_843"
+        ],
+        "ad_124@scope_349": [
+          "delivery_844"
+        ]
+      },
+      "media_analysis": {},
+      "llm_usage": {
+        "provider": null,
+        "model": null,
+        "model_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": null,
+        "status": "disabled by configuration"
+      }
+    }
   },
   "evaluator": {
     "case_id": "case_67",
@@ -229,7 +292,7 @@
       "total allocation is within the request budget",
       "allocation uses eligible scope scope_349",
       "allocation is within scope spend limit for scope_349",
-      "8 distinct evidence source(s) cited"
+      "9 distinct evidence source(s) cited"
     ],
     "failures": []
   }

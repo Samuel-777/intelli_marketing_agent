@@ -29,7 +29,7 @@
         "scope": {
           "scope_id": "scope_1337"
         },
-        "allocation_usd": "120.0"
+        "allocation_usd": "120.00"
       }
     ],
     "decision_metrics": [
@@ -38,22 +38,27 @@
         "scope": {
           "scope_id": "scope_1337"
         },
-        "spend_usd": "457.8",
+        "spend_usd": "457.80",
         "qualifying_outcomes": 54,
+        "delivery_ids": [
+          "delivery_2315"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 8.48,
+          "value": "8.48",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "first_sandbox_publish_failure_rate",
-          "value": 7.84,
+          "value": "7.84",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 10.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "10",
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 306
         }
       },
       {
@@ -61,22 +66,27 @@
         "scope": {
           "scope_id": "scope_1337"
         },
-        "spend_usd": "457.8",
+        "spend_usd": "457.80",
         "qualifying_outcomes": 54,
+        "delivery_ids": [
+          "delivery_2316"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 8.48,
+          "value": "8.48",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "first_sandbox_publish_failure_rate",
-          "value": 6.35,
+          "value": "6.35",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 10.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "10",
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 378
         }
       }
     ],
@@ -84,36 +94,40 @@
   },
   "evidence_references": [
     {
-      "source_id": "case_572",
-      "detail": "cost_per_outcome for verified_first_sandbox_campaign_published; budget 120 USD; cutoff 2026-08-27; first_sandbox_publish_failure_rate limit <= 10%"
+      "source_id": "ad_131",
+      "detail": "Creative catalog record for ad_131: ad copy and CTA; asset=media/linkedin/designed-to-work-1117316390974202.jpg."
     },
     {
-      "source_id": "campaign_28",
-      "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+      "source_id": "ad_132",
+      "detail": "Creative catalog record for ad_132: ad copy and CTA; asset=media/linkedin/views-without-conversions-1132163459198338.jpg."
+    },
+    {
+      "source_id": "case_572",
+      "detail": "Request objective=cost_per_outcome; budget=120; cutoff=2026-08-27; secondary constraint=first_sandbox_publish_failure_rate <= 10."
     },
     {
       "source_id": "delivery_2315",
-      "detail": "ad_131 delivery in scope scope_1337; 457.8 USD observed spend"
-    },
-    {
-      "source_id": "outcome-report_4863",
-      "detail": "54 confirmed qualifying outcomes"
-    },
-    {
-      "source_id": "secondary-report_2332",
-      "detail": "24 of 306 settled first_sandbox_publish_failure_rate observations"
+      "detail": "ad_131 delivered in scope_1337 on 2025-10-29; spend=457.8 USD, clicks=1206, impressions=35707."
     },
     {
       "source_id": "delivery_2316",
-      "detail": "ad_132 delivery in scope scope_1337; 457.8 USD observed spend"
+      "detail": "ad_132 delivered in scope_1337 on 2025-10-29; spend=457.8 USD, clicks=1218, impressions=31059."
+    },
+    {
+      "source_id": "outcome-report_4863",
+      "detail": "Latest outcome record for ad_131 in scope_1337 as of 2026-08-27; aggregate qualifying outcomes=54, status=confirmed."
     },
     {
       "source_id": "outcome-report_4865",
-      "detail": "54 confirmed qualifying outcomes"
+      "detail": "Latest outcome record for ad_132 in scope_1337 as of 2026-08-27; aggregate qualifying outcomes=54, status=confirmed."
+    },
+    {
+      "source_id": "secondary-report_2332",
+      "detail": "Latest first_sandbox_publish_failure_rate record for ad_131 in scope_1337; counts=24/306, status=confirmed."
     },
     {
       "source_id": "secondary-report_2333",
-      "detail": "24 of 378 settled first_sandbox_publish_failure_rate observations"
+      "detail": "Latest first_sandbox_publish_failure_rate record for ad_132 in scope_1337; counts=24/378, status=confirmed."
     }
   ],
   "plan": {
@@ -124,32 +138,37 @@
         "scope": {
           "scope_id": "scope_1337"
         },
-        "allocation_usd": "120.0"
+        "allocation_usd": "120.00"
       }
     ],
-    "unallocated_budget_usd": "0.0",
+    "unallocated_budget_usd": "0.00",
     "decision_metrics_json": [
       {
         "ad_variant_id": "ad_131",
         "scope": {
           "scope_id": "scope_1337"
         },
-        "spend_usd": "457.8",
+        "spend_usd": "457.80",
         "qualifying_outcomes": 54,
+        "delivery_ids": [
+          "delivery_2315"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 8.48,
+          "value": "8.48",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "first_sandbox_publish_failure_rate",
-          "value": 7.84,
+          "value": "7.84",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 10.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "10",
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 306
         }
       },
       {
@@ -157,71 +176,102 @@
         "scope": {
           "scope_id": "scope_1337"
         },
-        "spend_usd": "457.8",
+        "spend_usd": "457.80",
         "qualifying_outcomes": 54,
+        "delivery_ids": [
+          "delivery_2316"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 8.48,
+          "value": "8.48",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "first_sandbox_publish_failure_rate",
-          "value": 6.35,
+          "value": "6.35",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 10.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "10",
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 378
         }
       }
     ],
-    "creative_recommendations_json": [
-      {
-        "ad_variant_id": "ad_131",
-        "element": "headline or copy",
-        "proposed_change": "Keep the currently supported ad creative; test only one isolated change before expanding spend.",
-        "reference": "New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.",
-        "reason": "Recommendation is limited to evidence available by the cutoff.",
-        "source_id": "ad_131"
-      }
-    ],
+    "creative_recommendations_json": [],
     "comparisons_json": [],
     "evidence_refs_json": [
       {
-        "source_id": "case_572",
-        "detail": "cost_per_outcome for verified_first_sandbox_campaign_published; budget 120 USD; cutoff 2026-08-27; first_sandbox_publish_failure_rate limit <= 10%"
+        "source_id": "ad_131",
+        "detail": "Creative catalog record for ad_131: ad copy and CTA; asset=media/linkedin/designed-to-work-1117316390974202.jpg."
       },
       {
-        "source_id": "campaign_28",
-        "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+        "source_id": "ad_132",
+        "detail": "Creative catalog record for ad_132: ad copy and CTA; asset=media/linkedin/views-without-conversions-1132163459198338.jpg."
+      },
+      {
+        "source_id": "case_572",
+        "detail": "Request objective=cost_per_outcome; budget=120; cutoff=2026-08-27; secondary constraint=first_sandbox_publish_failure_rate <= 10."
       },
       {
         "source_id": "delivery_2315",
-        "detail": "ad_131 delivery in scope scope_1337; 457.8 USD observed spend"
-      },
-      {
-        "source_id": "outcome-report_4863",
-        "detail": "54 confirmed qualifying outcomes"
-      },
-      {
-        "source_id": "secondary-report_2332",
-        "detail": "24 of 306 settled first_sandbox_publish_failure_rate observations"
+        "detail": "ad_131 delivered in scope_1337 on 2025-10-29; spend=457.8 USD, clicks=1206, impressions=35707."
       },
       {
         "source_id": "delivery_2316",
-        "detail": "ad_132 delivery in scope scope_1337; 457.8 USD observed spend"
+        "detail": "ad_132 delivered in scope_1337 on 2025-10-29; spend=457.8 USD, clicks=1218, impressions=31059."
+      },
+      {
+        "source_id": "outcome-report_4863",
+        "detail": "Latest outcome record for ad_131 in scope_1337 as of 2026-08-27; aggregate qualifying outcomes=54, status=confirmed."
       },
       {
         "source_id": "outcome-report_4865",
-        "detail": "54 confirmed qualifying outcomes"
+        "detail": "Latest outcome record for ad_132 in scope_1337 as of 2026-08-27; aggregate qualifying outcomes=54, status=confirmed."
+      },
+      {
+        "source_id": "secondary-report_2332",
+        "detail": "Latest first_sandbox_publish_failure_rate record for ad_131 in scope_1337; counts=24/306, status=confirmed."
       },
       {
         "source_id": "secondary-report_2333",
-        "detail": "24 of 378 settled first_sandbox_publish_failure_rate observations"
+        "detail": "Latest first_sandbox_publish_failure_rate record for ad_132 in scope_1337; counts=24/378, status=confirmed."
       }
     ],
-    "rationale": "Allocate 120 USD across confirmed eligible placements. The plan optimizes cost_per_outcome for verified_first_sandbox_campaign_published while requiring first_sandbox_publish_failure_rate <= 10%."
+    "rationale": "Funded ad_131 in scope_1337 for $120.00. Candidate review: selected: confirmed outcome, passing secondary constraint, and supported primary metric. The plan optimizes cost_per_outcome for verified_first_sandbox_campaign_published, applies the first_sandbox_publish_failure_rate <= 10% constraint, allocates $120.00, and leaves $0.00 unallocated.",
+    "_trace": {
+      "interpretation": {
+        "minimum_confirmed_outcomes": null,
+        "requires_full_block": false,
+        "max_placements": null,
+        "project_block_outcomes": false,
+        "unit_value_by_ad": {},
+        "interpretation_evidence": {}
+      },
+      "candidate_reasons": {
+        "ad_131@scope_1337": "selected: confirmed outcome, passing secondary constraint, and supported primary metric"
+      },
+      "candidate_delivery_ids": {
+        "ad_131@scope_1337": [
+          "delivery_2315"
+        ],
+        "ad_132@scope_1337": [
+          "delivery_2316"
+        ]
+      },
+      "media_analysis": {},
+      "llm_usage": {
+        "provider": null,
+        "model": null,
+        "model_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": null,
+        "status": "disabled by configuration"
+      }
+    }
   },
   "evaluator": {
     "case_id": "case_572",
@@ -238,7 +288,7 @@
       "total allocation is within the request budget",
       "allocation uses eligible scope scope_1337",
       "allocation is within scope spend limit for scope_1337",
-      "8 distinct evidence source(s) cited"
+      "9 distinct evidence source(s) cited"
     ],
     "failures": []
   }

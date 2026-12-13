@@ -29,7 +29,7 @@
         "scope": {
           "scope_id": "scope_225"
         },
-        "allocation_usd": "145.0"
+        "allocation_usd": "145.00"
       }
     ],
     "decision_metrics": [
@@ -40,20 +40,25 @@
         },
         "spend_usd": "783.37",
         "qualifying_outcomes": 77,
+        "delivery_ids": [
+          "delivery_672"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 10.17,
+          "value": "10.17",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "post_publish_verification_failure_rate",
-          "value": 8.8,
+          "value": "8.80",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 10.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "10",
+          "meets_limit": true,
+          "numerator": 77,
+          "denominator": 875
         }
       },
       {
@@ -63,26 +68,30 @@
         },
         "spend_usd": "783.37",
         "qualifying_outcomes": 175,
+        "delivery_ids": [
+          "delivery_673"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 4.48,
+          "value": "4.48",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "post_publish_verification_failure_rate",
-          "value": 9.38,
+          "value": "9.38",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 10.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "10",
+          "meets_limit": true,
+          "numerator": 84,
+          "denominator": 896
         }
       }
     ],
     "comparisons": [
       {
-        "status": "analyzed",
         "comparison_id": "ab-test_613",
         "arms": [
           "arm_01",
@@ -96,42 +105,122 @@
           "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend. The Lovable control ran on YouTube in feed in Northeast on 2025-12-11.",
           "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend. The Lovable treatment ran on YouTube in feed in Northeast on 2025-12-11."
         ],
-        "finding": "Completed comparison ab-test_613 is available by 2026-02-07; inspect arm outcomes before changing the rollout."
+        "arm_results": [
+          {
+            "arm_id": "arm_01",
+            "delivery_ids": [
+              "delivery_672"
+            ],
+            "status": "ready",
+            "outcome_status": "confirmed",
+            "secondary_status": "confirmed",
+            "qualifying_outcomes": 77,
+            "clicks": 2918,
+            "impressions": 86718,
+            "spend_usd": "783.37",
+            "cost_per_outcome_usd": "10.17363636363636363636363636",
+            "outcome_rate": 0.02638793694311172,
+            "secondary_numerator": 77,
+            "secondary_denominator": 875,
+            "secondary_rate_pct": "8.8",
+            "secondary_meets_limit": true,
+            "report_ids": [
+              "outcome-report_1400",
+              "secondary-report_767"
+            ],
+            "outcome_rate_ci_95": [
+              0.02116548774010304,
+              0.0328557386150058
+            ]
+          },
+          {
+            "arm_id": "arm_02",
+            "delivery_ids": [
+              "delivery_673"
+            ],
+            "status": "ready",
+            "outcome_status": "confirmed",
+            "secondary_status": "confirmed",
+            "qualifying_outcomes": 175,
+            "clicks": 3817,
+            "impressions": 86718,
+            "spend_usd": "783.37",
+            "cost_per_outcome_usd": "4.4764",
+            "outcome_rate": 0.04584752423369138,
+            "secondary_numerator": 84,
+            "secondary_denominator": 896,
+            "secondary_rate_pct": "9.375",
+            "secondary_meets_limit": true,
+            "report_ids": [
+              "outcome-report_1402",
+              "secondary-report_768"
+            ],
+            "outcome_rate_ci_95": [
+              0.03965656633381153,
+              0.0529516883227184
+            ]
+          }
+        ],
+        "status": "analyzed",
+        "sample_adequacy": {
+          "adequate": true,
+          "minimum_clicks_per_arm": 30,
+          "observed_minimum_clicks": 2918
+        },
+        "absolute_lift": 0.019459587290579658,
+        "absolute_lift_ci_95": [
+          0.010506352222458163,
+          0.02827679337197682
+        ],
+        "relative_lift": 0.7374425417391096,
+        "p_value_two_sided": 3.0751589342377936e-05,
+        "statistically_significant_at_0_05": true,
+        "significance_test": "two-sided Fisher exact test",
+        "difference_interval": "95% Newcombe-Wilson interval",
+        "finding": "Outcome rate per click was 0.0264 for arm_01 and 0.0458 for arm_02; absolute lift (second minus first) 0.0195, 95% CI [0.0105, 0.0283], two-sided p=3.075e-05. The difference is statistically significant; interpret it alongside cost and the secondary limit."
       }
     ]
   },
   "evidence_references": [
     {
-      "source_id": "case_613",
-      "detail": "cost_per_outcome for verified_first_published_working_project; budget 145 USD; cutoff 2026-02-07; post_publish_verification_failure_rate limit <= 10%"
+      "source_id": "ab-test_613",
+      "detail": "Completed comparison assignments and analysis status analyzed as of 2026-02-07."
     },
     {
-      "source_id": "campaign_24",
-      "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+      "source_id": "ad_113",
+      "detail": "Creative catalog record for ad_113: ad copy and CTA; asset=media/lovable/tools-that-fit-15s-2671352843267916.mp4."
+    },
+    {
+      "source_id": "ad_180",
+      "detail": "Creative catalog record for ad_180: ad copy and CTA; asset=media/lovable/tools-that-fit-15s-2671352843267916.mp4."
+    },
+    {
+      "source_id": "case_613",
+      "detail": "Request objective=cost_per_outcome; budget=145; cutoff=2026-02-07; secondary constraint=post_publish_verification_failure_rate <= 10."
     },
     {
       "source_id": "delivery_672",
-      "detail": "ad_113 delivery in scope scope_225; 783.37 USD observed spend"
-    },
-    {
-      "source_id": "outcome-report_1400",
-      "detail": "77 confirmed qualifying outcomes"
-    },
-    {
-      "source_id": "secondary-report_767",
-      "detail": "77 of 875 settled post_publish_verification_failure_rate observations"
+      "detail": "ad_113 delivered in scope_225 on 2025-12-11; spend=783.37 USD, clicks=2918, impressions=86718."
     },
     {
       "source_id": "delivery_673",
-      "detail": "ad_180 delivery in scope scope_225; 783.37 USD observed spend"
+      "detail": "ad_180 delivered in scope_225 on 2025-12-11; spend=783.37 USD, clicks=3817, impressions=86718."
+    },
+    {
+      "source_id": "outcome-report_1400",
+      "detail": "Latest outcome record for ad_113 in scope_225 as of 2026-02-07; aggregate qualifying outcomes=77, status=confirmed."
     },
     {
       "source_id": "outcome-report_1402",
-      "detail": "175 confirmed qualifying outcomes"
+      "detail": "Latest outcome record for ad_180 in scope_225 as of 2026-02-07; aggregate qualifying outcomes=175, status=confirmed."
+    },
+    {
+      "source_id": "secondary-report_767",
+      "detail": "Latest post_publish_verification_failure_rate record for ad_113 in scope_225; counts=77/875, status=confirmed."
     },
     {
       "source_id": "secondary-report_768",
-      "detail": "84 of 896 settled post_publish_verification_failure_rate observations"
+      "detail": "Latest post_publish_verification_failure_rate record for ad_180 in scope_225; counts=84/896, status=confirmed."
     }
   ],
   "plan": {
@@ -142,10 +231,10 @@
         "scope": {
           "scope_id": "scope_225"
         },
-        "allocation_usd": "145.0"
+        "allocation_usd": "145.00"
       }
     ],
-    "unallocated_budget_usd": "0.0",
+    "unallocated_budget_usd": "0.00",
     "decision_metrics_json": [
       {
         "ad_variant_id": "ad_113",
@@ -154,20 +243,25 @@
         },
         "spend_usd": "783.37",
         "qualifying_outcomes": 77,
+        "delivery_ids": [
+          "delivery_672"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 10.17,
+          "value": "10.17",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "post_publish_verification_failure_rate",
-          "value": 8.8,
+          "value": "8.80",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 10.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "10",
+          "meets_limit": true,
+          "numerator": 77,
+          "denominator": 875
         }
       },
       {
@@ -177,36 +271,31 @@
         },
         "spend_usd": "783.37",
         "qualifying_outcomes": 175,
+        "delivery_ids": [
+          "delivery_673"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 4.48,
+          "value": "4.48",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "post_publish_verification_failure_rate",
-          "value": 9.38,
+          "value": "9.38",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 10.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "10",
+          "meets_limit": true,
+          "numerator": 84,
+          "denominator": 896
         }
       }
     ],
-    "creative_recommendations_json": [
-      {
-        "ad_variant_id": "ad_180",
-        "element": "video opening",
-        "proposed_change": "Keep the currently supported ad creative; test only one isolated change before expanding spend.",
-        "reference": "Run the required workflow before publishing your first project.\nReady to share your first Lovable project? Verify that the required workflow works, then publish it and check the URL.",
-        "reason": "Recommendation is limited to evidence available by the cutoff.",
-        "source_id": "ad_180"
-      }
-    ],
+    "creative_recommendations_json": [],
     "comparisons_json": [
       {
-        "status": "analyzed",
         "comparison_id": "ab-test_613",
         "arms": [
           "arm_01",
@@ -220,44 +309,155 @@
           "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend. The Lovable control ran on YouTube in feed in Northeast on 2025-12-11.",
           "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend. The Lovable treatment ran on YouTube in feed in Northeast on 2025-12-11."
         ],
-        "finding": "Completed comparison ab-test_613 is available by 2026-02-07; inspect arm outcomes before changing the rollout."
+        "arm_results": [
+          {
+            "arm_id": "arm_01",
+            "delivery_ids": [
+              "delivery_672"
+            ],
+            "status": "ready",
+            "outcome_status": "confirmed",
+            "secondary_status": "confirmed",
+            "qualifying_outcomes": 77,
+            "clicks": 2918,
+            "impressions": 86718,
+            "spend_usd": "783.37",
+            "cost_per_outcome_usd": "10.17363636363636363636363636",
+            "outcome_rate": 0.02638793694311172,
+            "secondary_numerator": 77,
+            "secondary_denominator": 875,
+            "secondary_rate_pct": "8.8",
+            "secondary_meets_limit": true,
+            "report_ids": [
+              "outcome-report_1400",
+              "secondary-report_767"
+            ],
+            "outcome_rate_ci_95": [
+              0.02116548774010304,
+              0.0328557386150058
+            ]
+          },
+          {
+            "arm_id": "arm_02",
+            "delivery_ids": [
+              "delivery_673"
+            ],
+            "status": "ready",
+            "outcome_status": "confirmed",
+            "secondary_status": "confirmed",
+            "qualifying_outcomes": 175,
+            "clicks": 3817,
+            "impressions": 86718,
+            "spend_usd": "783.37",
+            "cost_per_outcome_usd": "4.4764",
+            "outcome_rate": 0.04584752423369138,
+            "secondary_numerator": 84,
+            "secondary_denominator": 896,
+            "secondary_rate_pct": "9.375",
+            "secondary_meets_limit": true,
+            "report_ids": [
+              "outcome-report_1402",
+              "secondary-report_768"
+            ],
+            "outcome_rate_ci_95": [
+              0.03965656633381153,
+              0.0529516883227184
+            ]
+          }
+        ],
+        "status": "analyzed",
+        "sample_adequacy": {
+          "adequate": true,
+          "minimum_clicks_per_arm": 30,
+          "observed_minimum_clicks": 2918
+        },
+        "absolute_lift": 0.019459587290579658,
+        "absolute_lift_ci_95": [
+          0.010506352222458163,
+          0.02827679337197682
+        ],
+        "relative_lift": 0.7374425417391096,
+        "p_value_two_sided": 3.0751589342377936e-05,
+        "statistically_significant_at_0_05": true,
+        "significance_test": "two-sided Fisher exact test",
+        "difference_interval": "95% Newcombe-Wilson interval",
+        "finding": "Outcome rate per click was 0.0264 for arm_01 and 0.0458 for arm_02; absolute lift (second minus first) 0.0195, 95% CI [0.0105, 0.0283], two-sided p=3.075e-05. The difference is statistically significant; interpret it alongside cost and the secondary limit."
       }
     ],
     "evidence_refs_json": [
       {
-        "source_id": "case_613",
-        "detail": "cost_per_outcome for verified_first_published_working_project; budget 145 USD; cutoff 2026-02-07; post_publish_verification_failure_rate limit <= 10%"
+        "source_id": "ab-test_613",
+        "detail": "Completed comparison assignments and analysis status analyzed as of 2026-02-07."
       },
       {
-        "source_id": "campaign_24",
-        "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+        "source_id": "ad_113",
+        "detail": "Creative catalog record for ad_113: ad copy and CTA; asset=media/lovable/tools-that-fit-15s-2671352843267916.mp4."
+      },
+      {
+        "source_id": "ad_180",
+        "detail": "Creative catalog record for ad_180: ad copy and CTA; asset=media/lovable/tools-that-fit-15s-2671352843267916.mp4."
+      },
+      {
+        "source_id": "case_613",
+        "detail": "Request objective=cost_per_outcome; budget=145; cutoff=2026-02-07; secondary constraint=post_publish_verification_failure_rate <= 10."
       },
       {
         "source_id": "delivery_672",
-        "detail": "ad_113 delivery in scope scope_225; 783.37 USD observed spend"
-      },
-      {
-        "source_id": "outcome-report_1400",
-        "detail": "77 confirmed qualifying outcomes"
-      },
-      {
-        "source_id": "secondary-report_767",
-        "detail": "77 of 875 settled post_publish_verification_failure_rate observations"
+        "detail": "ad_113 delivered in scope_225 on 2025-12-11; spend=783.37 USD, clicks=2918, impressions=86718."
       },
       {
         "source_id": "delivery_673",
-        "detail": "ad_180 delivery in scope scope_225; 783.37 USD observed spend"
+        "detail": "ad_180 delivered in scope_225 on 2025-12-11; spend=783.37 USD, clicks=3817, impressions=86718."
+      },
+      {
+        "source_id": "outcome-report_1400",
+        "detail": "Latest outcome record for ad_113 in scope_225 as of 2026-02-07; aggregate qualifying outcomes=77, status=confirmed."
       },
       {
         "source_id": "outcome-report_1402",
-        "detail": "175 confirmed qualifying outcomes"
+        "detail": "Latest outcome record for ad_180 in scope_225 as of 2026-02-07; aggregate qualifying outcomes=175, status=confirmed."
+      },
+      {
+        "source_id": "secondary-report_767",
+        "detail": "Latest post_publish_verification_failure_rate record for ad_113 in scope_225; counts=77/875, status=confirmed."
       },
       {
         "source_id": "secondary-report_768",
-        "detail": "84 of 896 settled post_publish_verification_failure_rate observations"
+        "detail": "Latest post_publish_verification_failure_rate record for ad_180 in scope_225; counts=84/896, status=confirmed."
       }
     ],
-    "rationale": "Allocate 145 USD across confirmed eligible placements. The plan optimizes cost_per_outcome for verified_first_published_working_project while requiring post_publish_verification_failure_rate <= 10%."
+    "rationale": "Funded ad_180 in scope_225 for $145.00. Candidate review: selected: confirmed outcome, passing secondary constraint, and supported primary metric. The plan optimizes cost_per_outcome for verified_first_published_working_project, applies the post_publish_verification_failure_rate <= 10% constraint, allocates $145.00, and leaves $0.00 unallocated.",
+    "_trace": {
+      "interpretation": {
+        "minimum_confirmed_outcomes": null,
+        "requires_full_block": false,
+        "max_placements": null,
+        "project_block_outcomes": false,
+        "unit_value_by_ad": {},
+        "interpretation_evidence": {}
+      },
+      "candidate_reasons": {
+        "ad_180@scope_225": "selected: confirmed outcome, passing secondary constraint, and supported primary metric"
+      },
+      "candidate_delivery_ids": {
+        "ad_113@scope_225": [
+          "delivery_672"
+        ],
+        "ad_180@scope_225": [
+          "delivery_673"
+        ]
+      },
+      "media_analysis": {},
+      "llm_usage": {
+        "provider": null,
+        "model": null,
+        "model_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": null,
+        "status": "disabled by configuration"
+      }
+    }
   },
   "evaluator": {
     "case_id": "case_613",
@@ -274,7 +474,7 @@
       "total allocation is within the request budget",
       "allocation uses eligible scope scope_225",
       "allocation is within scope spend limit for scope_225",
-      "8 distinct evidence source(s) cited"
+      "10 distinct evidence source(s) cited"
     ],
     "failures": []
   }

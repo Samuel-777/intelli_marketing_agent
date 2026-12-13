@@ -29,40 +29,17 @@
         "scope": {
           "scope_id": "scope_1445"
         },
-        "allocation_usd": "50.0"
+        "allocation_usd": "50.00"
       },
       {
         "ad_variant_id": "ad_64",
         "scope": {
           "scope_id": "scope_1446"
         },
-        "allocation_usd": "80.0"
+        "allocation_usd": "80.00"
       }
     ],
     "decision_metrics": [
-      {
-        "ad_variant_id": "ad_63",
-        "scope": {
-          "scope_id": "scope_1445"
-        },
-        "spend_usd": "983.58",
-        "qualifying_outcomes": 325,
-        "primary": {
-          "name": "cost_per_outcome",
-          "value": 3.03,
-          "unit": "USD",
-          "status": "confirmed"
-        },
-        "secondary": {
-          "name": "install_eligibility_rejection_rate",
-          "value": 2.8,
-          "unit": "percent",
-          "status": "confirmed",
-          "limit": 5.0,
-          "operator": "<=",
-          "meets_limit": true
-        }
-      },
       {
         "ad_variant_id": "ad_164",
         "scope": {
@@ -70,20 +47,53 @@
         },
         "spend_usd": "983.58",
         "qualifying_outcomes": 429,
+        "delivery_ids": [
+          "delivery_2458"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 2.29,
+          "value": "2.29",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "install_eligibility_rejection_rate",
-          "value": 9.57,
+          "value": "9.57",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 5.0,
           "operator": "<=",
-          "meets_limit": false
+          "limit": "5",
+          "meets_limit": false,
+          "numerator": 45,
+          "denominator": 470
+        }
+      },
+      {
+        "ad_variant_id": "ad_63",
+        "scope": {
+          "scope_id": "scope_1445"
+        },
+        "spend_usd": "983.58",
+        "qualifying_outcomes": 325,
+        "delivery_ids": [
+          "delivery_2456"
+        ],
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": "3.03",
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "value": "2.80",
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": "5",
+          "meets_limit": true,
+          "numerator": 21,
+          "denominator": 749
         }
       },
       {
@@ -93,90 +103,90 @@
         },
         "spend_usd": "983.58",
         "qualifying_outcomes": 234,
+        "delivery_ids": [
+          "delivery_2457"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 4.2,
+          "value": "4.20",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "install_eligibility_rejection_rate",
-          "value": 2.65,
+          "value": "2.65",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 5.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "5",
+          "meets_limit": true,
+          "numerator": 18,
+          "denominator": 678
         }
       }
     ],
-    "comparisons": [
-      {
-        "status": "proposed",
-        "comparison_id": null,
-        "arms": [
-          "current creative",
-          "single proposed edit"
-        ],
-        "varied": [
-          "one isolated creative element"
-        ],
-        "held_fixed": [
-          "audience",
-          "placement",
-          "offer",
-          "copy",
-          "CTA",
-          "spend"
-        ],
-        "decision_rule": "Switch only if the edit improves eligible_attributed_first_app_open and install_eligibility_rejection_rate meets <= 5%."
-      }
-    ]
+    "comparisons": []
   },
   "evidence_references": [
     {
-      "source_id": "case_600",
-      "detail": "cost_per_outcome for eligible_attributed_first_app_open; budget 140 USD; cutoff 2026-09-15; install_eligibility_rejection_rate limit <= 5%"
+      "source_id": "ad-limit_610",
+      "detail": "Effective ad/scope cap for ad_63 in scope_1445: 50.0 USD; Current signed spend clearance for this placement."
     },
     {
-      "source_id": "campaign_14",
-      "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+      "source_id": "ad-limit_611",
+      "detail": "Effective ad/scope cap for ad_64 in scope_1446: 80.0 USD; Current signed spend clearance for this placement."
+    },
+    {
+      "source_id": "ad_164",
+      "detail": "Creative catalog record for ad_164: ad copy and CTA; asset=media/draftkings/battle-royale-app-1697032385453118.jpg."
+    },
+    {
+      "source_id": "ad_63",
+      "detail": "Creative catalog record for ad_63: ad copy and CTA; asset=media/draftkings/battle-royale-app-1697032385453118.jpg."
+    },
+    {
+      "source_id": "ad_64",
+      "detail": "Creative catalog record for ad_64: ad copy and CTA; asset=media/draftkings/football-season-app-1321092556798997.jpg."
+    },
+    {
+      "source_id": "case_600",
+      "detail": "Request objective=cost_per_outcome; budget=140; cutoff=2026-09-15; secondary constraint=install_eligibility_rejection_rate <= 5."
     },
     {
       "source_id": "delivery_2456",
-      "detail": "ad_63 delivery in scope scope_1445; 983.58 USD observed spend"
-    },
-    {
-      "source_id": "outcome-report_5148",
-      "detail": "325 confirmed qualifying outcomes"
-    },
-    {
-      "source_id": "secondary-report_2467",
-      "detail": "21 of 749 settled install_eligibility_rejection_rate observations"
-    },
-    {
-      "source_id": "delivery_2458",
-      "detail": "ad_164 delivery in scope scope_1445; 983.58 USD observed spend"
-    },
-    {
-      "source_id": "outcome-report_5152",
-      "detail": "429 confirmed qualifying outcomes"
-    },
-    {
-      "source_id": "secondary-report_2469",
-      "detail": "45 of 470 settled install_eligibility_rejection_rate observations"
+      "detail": "ad_63 delivered in scope_1445 on 2026-09-04; spend=983.58 USD, clicks=2369, impressions=85020."
     },
     {
       "source_id": "delivery_2457",
-      "detail": "ad_64 delivery in scope scope_1446; 983.58 USD observed spend"
+      "detail": "ad_64 delivered in scope_1446 on 2026-09-04; spend=983.58 USD, clicks=2282, impressions=93910."
+    },
+    {
+      "source_id": "delivery_2458",
+      "detail": "ad_164 delivered in scope_1445 on 2026-09-04; spend=983.58 USD, clicks=1885, impressions=84432."
+    },
+    {
+      "source_id": "outcome-report_5148",
+      "detail": "Latest outcome record for ad_63 in scope_1445 as of 2026-09-15; aggregate qualifying outcomes=325, status=confirmed."
     },
     {
       "source_id": "outcome-report_5150",
-      "detail": "234 confirmed qualifying outcomes"
+      "detail": "Latest outcome record for ad_64 in scope_1446 as of 2026-09-15; aggregate qualifying outcomes=234, status=confirmed."
+    },
+    {
+      "source_id": "outcome-report_5152",
+      "detail": "Latest outcome record for ad_164 in scope_1445 as of 2026-09-15; aggregate qualifying outcomes=429, status=confirmed."
+    },
+    {
+      "source_id": "secondary-report_2467",
+      "detail": "Latest install_eligibility_rejection_rate record for ad_63 in scope_1445; counts=21/749, status=confirmed."
     },
     {
       "source_id": "secondary-report_2468",
-      "detail": "18 of 678 settled install_eligibility_rejection_rate observations"
+      "detail": "Latest install_eligibility_rejection_rate record for ad_64 in scope_1446; counts=18/678, status=confirmed."
+    },
+    {
+      "source_id": "secondary-report_2469",
+      "detail": "Latest install_eligibility_rejection_rate record for ad_164 in scope_1445; counts=45/470, status=confirmed."
     }
   ],
   "plan": {
@@ -187,41 +197,18 @@
         "scope": {
           "scope_id": "scope_1445"
         },
-        "allocation_usd": "50.0"
+        "allocation_usd": "50.00"
       },
       {
         "ad_variant_id": "ad_64",
         "scope": {
           "scope_id": "scope_1446"
         },
-        "allocation_usd": "80.0"
+        "allocation_usd": "80.00"
       }
     ],
-    "unallocated_budget_usd": "10.0",
+    "unallocated_budget_usd": "10.00",
     "decision_metrics_json": [
-      {
-        "ad_variant_id": "ad_63",
-        "scope": {
-          "scope_id": "scope_1445"
-        },
-        "spend_usd": "983.58",
-        "qualifying_outcomes": 325,
-        "primary": {
-          "name": "cost_per_outcome",
-          "value": 3.03,
-          "unit": "USD",
-          "status": "confirmed"
-        },
-        "secondary": {
-          "name": "install_eligibility_rejection_rate",
-          "value": 2.8,
-          "unit": "percent",
-          "status": "confirmed",
-          "limit": 5.0,
-          "operator": "<=",
-          "meets_limit": true
-        }
-      },
       {
         "ad_variant_id": "ad_164",
         "scope": {
@@ -229,20 +216,53 @@
         },
         "spend_usd": "983.58",
         "qualifying_outcomes": 429,
+        "delivery_ids": [
+          "delivery_2458"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 2.29,
+          "value": "2.29",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "install_eligibility_rejection_rate",
-          "value": 9.57,
+          "value": "9.57",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 5.0,
           "operator": "<=",
-          "meets_limit": false
+          "limit": "5",
+          "meets_limit": false,
+          "numerator": 45,
+          "denominator": 470
+        }
+      },
+      {
+        "ad_variant_id": "ad_63",
+        "scope": {
+          "scope_id": "scope_1445"
+        },
+        "spend_usd": "983.58",
+        "qualifying_outcomes": 325,
+        "delivery_ids": [
+          "delivery_2456"
+        ],
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": "3.03",
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "value": "2.80",
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": "5",
+          "meets_limit": true,
+          "numerator": 21,
+          "denominator": 749
         }
       },
       {
@@ -252,110 +272,129 @@
         },
         "spend_usd": "983.58",
         "qualifying_outcomes": 234,
+        "delivery_ids": [
+          "delivery_2457"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 4.2,
+          "value": "4.20",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "install_eligibility_rejection_rate",
-          "value": 2.65,
+          "value": "2.65",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 5.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "5",
+          "meets_limit": true,
+          "numerator": 18,
+          "denominator": 678
         }
       }
     ],
-    "creative_recommendations_json": [
-      {
-        "ad_variant_id": "ad_63",
-        "element": "headline or copy",
-        "proposed_change": "Keep the currently supported ad creative; test only one isolated change before expanding spend.",
-        "reference": "Want to see how Battle Royale works? Eligible adults can open the DraftKings fantasy app and explore the format.",
-        "reason": "Recommendation is limited to evidence available by the cutoff.",
-        "source_id": "ad_63"
-      },
-      {
-        "ad_variant_id": "ad_64",
-        "element": "headline or copy",
-        "proposed_change": "Keep the currently supported ad creative; test only one isolated change before expanding spend.",
-        "reference": "New to the DraftKings fantasy app? Eligible adults can download it and see what the first session looks like.",
-        "reason": "Recommendation is limited to evidence available by the cutoff.",
-        "source_id": "ad_64"
-      }
-    ],
-    "comparisons_json": [
-      {
-        "status": "proposed",
-        "comparison_id": null,
-        "arms": [
-          "current creative",
-          "single proposed edit"
-        ],
-        "varied": [
-          "one isolated creative element"
-        ],
-        "held_fixed": [
-          "audience",
-          "placement",
-          "offer",
-          "copy",
-          "CTA",
-          "spend"
-        ],
-        "decision_rule": "Switch only if the edit improves eligible_attributed_first_app_open and install_eligibility_rejection_rate meets <= 5%."
-      }
-    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
     "evidence_refs_json": [
       {
-        "source_id": "case_600",
-        "detail": "cost_per_outcome for eligible_attributed_first_app_open; budget 140 USD; cutoff 2026-09-15; install_eligibility_rejection_rate limit <= 5%"
+        "source_id": "ad-limit_610",
+        "detail": "Effective ad/scope cap for ad_63 in scope_1445: 50.0 USD; Current signed spend clearance for this placement."
       },
       {
-        "source_id": "campaign_14",
-        "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+        "source_id": "ad-limit_611",
+        "detail": "Effective ad/scope cap for ad_64 in scope_1446: 80.0 USD; Current signed spend clearance for this placement."
+      },
+      {
+        "source_id": "ad_164",
+        "detail": "Creative catalog record for ad_164: ad copy and CTA; asset=media/draftkings/battle-royale-app-1697032385453118.jpg."
+      },
+      {
+        "source_id": "ad_63",
+        "detail": "Creative catalog record for ad_63: ad copy and CTA; asset=media/draftkings/battle-royale-app-1697032385453118.jpg."
+      },
+      {
+        "source_id": "ad_64",
+        "detail": "Creative catalog record for ad_64: ad copy and CTA; asset=media/draftkings/football-season-app-1321092556798997.jpg."
+      },
+      {
+        "source_id": "case_600",
+        "detail": "Request objective=cost_per_outcome; budget=140; cutoff=2026-09-15; secondary constraint=install_eligibility_rejection_rate <= 5."
       },
       {
         "source_id": "delivery_2456",
-        "detail": "ad_63 delivery in scope scope_1445; 983.58 USD observed spend"
-      },
-      {
-        "source_id": "outcome-report_5148",
-        "detail": "325 confirmed qualifying outcomes"
-      },
-      {
-        "source_id": "secondary-report_2467",
-        "detail": "21 of 749 settled install_eligibility_rejection_rate observations"
-      },
-      {
-        "source_id": "delivery_2458",
-        "detail": "ad_164 delivery in scope scope_1445; 983.58 USD observed spend"
-      },
-      {
-        "source_id": "outcome-report_5152",
-        "detail": "429 confirmed qualifying outcomes"
-      },
-      {
-        "source_id": "secondary-report_2469",
-        "detail": "45 of 470 settled install_eligibility_rejection_rate observations"
+        "detail": "ad_63 delivered in scope_1445 on 2026-09-04; spend=983.58 USD, clicks=2369, impressions=85020."
       },
       {
         "source_id": "delivery_2457",
-        "detail": "ad_64 delivery in scope scope_1446; 983.58 USD observed spend"
+        "detail": "ad_64 delivered in scope_1446 on 2026-09-04; spend=983.58 USD, clicks=2282, impressions=93910."
+      },
+      {
+        "source_id": "delivery_2458",
+        "detail": "ad_164 delivered in scope_1445 on 2026-09-04; spend=983.58 USD, clicks=1885, impressions=84432."
+      },
+      {
+        "source_id": "outcome-report_5148",
+        "detail": "Latest outcome record for ad_63 in scope_1445 as of 2026-09-15; aggregate qualifying outcomes=325, status=confirmed."
       },
       {
         "source_id": "outcome-report_5150",
-        "detail": "234 confirmed qualifying outcomes"
+        "detail": "Latest outcome record for ad_64 in scope_1446 as of 2026-09-15; aggregate qualifying outcomes=234, status=confirmed."
+      },
+      {
+        "source_id": "outcome-report_5152",
+        "detail": "Latest outcome record for ad_164 in scope_1445 as of 2026-09-15; aggregate qualifying outcomes=429, status=confirmed."
+      },
+      {
+        "source_id": "secondary-report_2467",
+        "detail": "Latest install_eligibility_rejection_rate record for ad_63 in scope_1445; counts=21/749, status=confirmed."
       },
       {
         "source_id": "secondary-report_2468",
-        "detail": "18 of 678 settled install_eligibility_rejection_rate observations"
+        "detail": "Latest install_eligibility_rejection_rate record for ad_64 in scope_1446; counts=18/678, status=confirmed."
+      },
+      {
+        "source_id": "secondary-report_2469",
+        "detail": "Latest install_eligibility_rejection_rate record for ad_164 in scope_1445; counts=45/470, status=confirmed."
       }
     ],
-    "rationale": "Allocate 130 USD across confirmed eligible placements. The plan optimizes cost_per_outcome for eligible_attributed_first_app_open while requiring install_eligibility_rejection_rate <= 5%."
+    "rationale": "Funded ad_63 in scope_1445 for $50.00, ad_64 in scope_1446 for $80.00. Candidate review: secondary constraint is not established as passing; selected: confirmed outcome, passing secondary constraint, and supported primary metric. The plan optimizes cost_per_outcome for eligible_attributed_first_app_open, applies the install_eligibility_rejection_rate <= 5% constraint, allocates $130.00, and leaves $10.00 unallocated.",
+    "_trace": {
+      "interpretation": {
+        "minimum_confirmed_outcomes": null,
+        "requires_full_block": false,
+        "max_placements": null,
+        "project_block_outcomes": false,
+        "unit_value_by_ad": {},
+        "interpretation_evidence": {}
+      },
+      "candidate_reasons": {
+        "ad_164@scope_1445": "secondary constraint is not established as passing",
+        "ad_63@scope_1445": "selected: confirmed outcome, passing secondary constraint, and supported primary metric",
+        "ad_64@scope_1446": "selected: confirmed outcome, passing secondary constraint, and supported primary metric"
+      },
+      "candidate_delivery_ids": {
+        "ad_164@scope_1445": [
+          "delivery_2458"
+        ],
+        "ad_63@scope_1445": [
+          "delivery_2456"
+        ],
+        "ad_64@scope_1446": [
+          "delivery_2457"
+        ]
+      },
+      "media_analysis": {},
+      "llm_usage": {
+        "provider": null,
+        "model": null,
+        "model_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": null,
+        "status": "disabled by configuration"
+      }
+    }
   },
   "evaluator": {
     "case_id": "case_600",
@@ -373,7 +412,7 @@
       "allocation uses eligible scope scope_1445",
       "allocation is within scope spend limit for scope_1445",
       "allocation uses eligible scope scope_1446",
-      "11 distinct evidence source(s) cited"
+      "15 distinct evidence source(s) cited"
     ],
     "failures": []
   }

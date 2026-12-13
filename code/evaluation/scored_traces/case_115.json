@@ -29,7 +29,7 @@
         "scope": {
           "scope_id": "scope_704"
         },
-        "allocation_usd": "125.0"
+        "allocation_usd": "125.00"
       }
     ],
     "decision_metrics": [
@@ -40,20 +40,25 @@
         },
         "spend_usd": "801.44",
         "qualifying_outcomes": 128,
+        "delivery_ids": [
+          "delivery_1391"
+        ],
         "primary": {
           "name": "confirmed_outcomes",
-          "value": 128.0,
+          "value": "128.00",
           "unit": "count",
           "status": "confirmed"
         },
         "secondary": {
           "name": "late_gift_fulfillment_rate",
-          "value": 1.96,
+          "value": "1.96",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 6.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "6",
+          "meets_limit": true,
+          "numerator": 8,
+          "denominator": 408
         }
       },
       {
@@ -63,20 +68,25 @@
         },
         "spend_usd": "801.44",
         "qualifying_outcomes": 80,
+        "delivery_ids": [
+          "delivery_1392"
+        ],
         "primary": {
           "name": "confirmed_outcomes",
-          "value": 80.0,
+          "value": "80.00",
           "unit": "count",
           "status": "confirmed"
         },
         "secondary": {
           "name": "late_gift_fulfillment_rate",
-          "value": 2.53,
+          "value": "2.53",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 6.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "6",
+          "meets_limit": true,
+          "numerator": 14,
+          "denominator": 553
         }
       }
     ],
@@ -84,36 +94,48 @@
   },
   "evidence_references": [
     {
-      "source_id": "case_115",
-      "detail": "max_confirmed_outcomes for net_fulfilled_featured_apple_unit; budget 125 USD; cutoff 2026-12-17; late_gift_fulfillment_rate limit <= 6%"
+      "source_id": "ad-limit_155",
+      "detail": "Effective ad/scope cap for ad_09 in scope_704: 125.0 USD; Updated operations approval for eligible SKU units with a holiday pickup promise. Availability is local and cannot be transferred."
     },
     {
-      "source_id": "campaign_02",
-      "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+      "source_id": "ad-limit_157",
+      "detail": "Effective ad/scope cap for ad_11 in scope_705: 62.0 USD; Approved local backup capacity."
+    },
+    {
+      "source_id": "ad_09",
+      "detail": "Creative catalog record for ad_09: ad copy and CTA; asset=media/target/apple-watch-series-12-1413050974101019.jpg."
+    },
+    {
+      "source_id": "ad_11",
+      "detail": "Creative catalog record for ad_11: ad copy and CTA; asset=media/target/airpods-max-sound-waves-3648227128660176.jpg."
+    },
+    {
+      "source_id": "case_115",
+      "detail": "Request objective=max_confirmed_outcomes; budget=125; cutoff=2026-12-17; secondary constraint=late_gift_fulfillment_rate <= 6."
     },
     {
       "source_id": "delivery_1391",
-      "detail": "ad_09 delivery in scope scope_704; 801.44 USD observed spend"
-    },
-    {
-      "source_id": "outcome-report_2930",
-      "detail": "128 confirmed qualifying outcomes"
-    },
-    {
-      "source_id": "secondary-report_1460",
-      "detail": "8 of 408 settled late_gift_fulfillment_rate observations"
+      "detail": "ad_09 delivered in scope_704 on 2026-12-04; spend=801.44 USD, clicks=1340, impressions=47949."
     },
     {
       "source_id": "delivery_1392",
-      "detail": "ad_11 delivery in scope scope_705; 801.44 USD observed spend"
+      "detail": "ad_11 delivered in scope_705 on 2026-12-04; spend=801.44 USD, clicks=1217, impressions=72870."
+    },
+    {
+      "source_id": "outcome-report_2930",
+      "detail": "Latest outcome record for ad_09 in scope_704 as of 2026-12-17; aggregate qualifying outcomes=128, status=confirmed."
     },
     {
       "source_id": "outcome-report_2932",
-      "detail": "80 confirmed qualifying outcomes"
+      "detail": "Latest outcome record for ad_11 in scope_705 as of 2026-12-17; aggregate qualifying outcomes=80, status=confirmed."
+    },
+    {
+      "source_id": "secondary-report_1460",
+      "detail": "Latest late_gift_fulfillment_rate record for ad_09 in scope_704; counts=8/408, status=confirmed."
     },
     {
       "source_id": "secondary-report_1461",
-      "detail": "14 of 553 settled late_gift_fulfillment_rate observations"
+      "detail": "Latest late_gift_fulfillment_rate record for ad_11 in scope_705; counts=14/553, status=confirmed."
     }
   ],
   "plan": {
@@ -124,10 +146,10 @@
         "scope": {
           "scope_id": "scope_704"
         },
-        "allocation_usd": "125.0"
+        "allocation_usd": "125.00"
       }
     ],
-    "unallocated_budget_usd": "0.0",
+    "unallocated_budget_usd": "0.00",
     "decision_metrics_json": [
       {
         "ad_variant_id": "ad_09",
@@ -136,20 +158,25 @@
         },
         "spend_usd": "801.44",
         "qualifying_outcomes": 128,
+        "delivery_ids": [
+          "delivery_1391"
+        ],
         "primary": {
           "name": "confirmed_outcomes",
-          "value": 128.0,
+          "value": "128.00",
           "unit": "count",
           "status": "confirmed"
         },
         "secondary": {
           "name": "late_gift_fulfillment_rate",
-          "value": 1.96,
+          "value": "1.96",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 6.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "6",
+          "meets_limit": true,
+          "numerator": 8,
+          "denominator": 408
         }
       },
       {
@@ -159,20 +186,25 @@
         },
         "spend_usd": "801.44",
         "qualifying_outcomes": 80,
+        "delivery_ids": [
+          "delivery_1392"
+        ],
         "primary": {
           "name": "confirmed_outcomes",
-          "value": 80.0,
+          "value": "80.00",
           "unit": "count",
           "status": "confirmed"
         },
         "secondary": {
           "name": "late_gift_fulfillment_rate",
-          "value": 2.53,
+          "value": "2.53",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 6.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "6",
+          "meets_limit": true,
+          "numerator": 14,
+          "denominator": 553
         }
       }
     ],
@@ -180,39 +212,82 @@
     "comparisons_json": [],
     "evidence_refs_json": [
       {
-        "source_id": "case_115",
-        "detail": "max_confirmed_outcomes for net_fulfilled_featured_apple_unit; budget 125 USD; cutoff 2026-12-17; late_gift_fulfillment_rate limit <= 6%"
+        "source_id": "ad-limit_155",
+        "detail": "Effective ad/scope cap for ad_09 in scope_704: 125.0 USD; Updated operations approval for eligible SKU units with a holiday pickup promise. Availability is local and cannot be transferred."
       },
       {
-        "source_id": "campaign_02",
-        "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+        "source_id": "ad-limit_157",
+        "detail": "Effective ad/scope cap for ad_11 in scope_705: 62.0 USD; Approved local backup capacity."
+      },
+      {
+        "source_id": "ad_09",
+        "detail": "Creative catalog record for ad_09: ad copy and CTA; asset=media/target/apple-watch-series-12-1413050974101019.jpg."
+      },
+      {
+        "source_id": "ad_11",
+        "detail": "Creative catalog record for ad_11: ad copy and CTA; asset=media/target/airpods-max-sound-waves-3648227128660176.jpg."
+      },
+      {
+        "source_id": "case_115",
+        "detail": "Request objective=max_confirmed_outcomes; budget=125; cutoff=2026-12-17; secondary constraint=late_gift_fulfillment_rate <= 6."
       },
       {
         "source_id": "delivery_1391",
-        "detail": "ad_09 delivery in scope scope_704; 801.44 USD observed spend"
-      },
-      {
-        "source_id": "outcome-report_2930",
-        "detail": "128 confirmed qualifying outcomes"
-      },
-      {
-        "source_id": "secondary-report_1460",
-        "detail": "8 of 408 settled late_gift_fulfillment_rate observations"
+        "detail": "ad_09 delivered in scope_704 on 2026-12-04; spend=801.44 USD, clicks=1340, impressions=47949."
       },
       {
         "source_id": "delivery_1392",
-        "detail": "ad_11 delivery in scope scope_705; 801.44 USD observed spend"
+        "detail": "ad_11 delivered in scope_705 on 2026-12-04; spend=801.44 USD, clicks=1217, impressions=72870."
+      },
+      {
+        "source_id": "outcome-report_2930",
+        "detail": "Latest outcome record for ad_09 in scope_704 as of 2026-12-17; aggregate qualifying outcomes=128, status=confirmed."
       },
       {
         "source_id": "outcome-report_2932",
-        "detail": "80 confirmed qualifying outcomes"
+        "detail": "Latest outcome record for ad_11 in scope_705 as of 2026-12-17; aggregate qualifying outcomes=80, status=confirmed."
+      },
+      {
+        "source_id": "secondary-report_1460",
+        "detail": "Latest late_gift_fulfillment_rate record for ad_09 in scope_704; counts=8/408, status=confirmed."
       },
       {
         "source_id": "secondary-report_1461",
-        "detail": "14 of 553 settled late_gift_fulfillment_rate observations"
+        "detail": "Latest late_gift_fulfillment_rate record for ad_11 in scope_705; counts=14/553, status=confirmed."
       }
     ],
-    "rationale": "Allocate 125 USD across confirmed eligible placements. The plan optimizes max_confirmed_outcomes for net_fulfilled_featured_apple_unit while requiring late_gift_fulfillment_rate <= 6%."
+    "rationale": "Funded ad_09 in scope_704 for $125.00. Candidate review: selected: confirmed outcome, passing secondary constraint, and supported primary metric. The plan optimizes max_confirmed_outcomes for net_fulfilled_featured_apple_unit, applies the late_gift_fulfillment_rate <= 6% constraint, allocates $125.00, and leaves $0.00 unallocated.",
+    "_trace": {
+      "interpretation": {
+        "minimum_confirmed_outcomes": null,
+        "requires_full_block": false,
+        "max_placements": null,
+        "project_block_outcomes": false,
+        "unit_value_by_ad": {},
+        "interpretation_evidence": {}
+      },
+      "candidate_reasons": {
+        "ad_09@scope_704": "selected: confirmed outcome, passing secondary constraint, and supported primary metric"
+      },
+      "candidate_delivery_ids": {
+        "ad_09@scope_704": [
+          "delivery_1391"
+        ],
+        "ad_11@scope_705": [
+          "delivery_1392"
+        ]
+      },
+      "media_analysis": {},
+      "llm_usage": {
+        "provider": null,
+        "model": null,
+        "model_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": null,
+        "status": "disabled by configuration"
+      }
+    }
   },
   "evaluator": {
     "case_id": "case_115",
@@ -228,7 +303,7 @@
       "allocations and unallocated budget reconcile",
       "total allocation is within the request budget",
       "allocation uses eligible scope scope_704",
-      "8 distinct evidence source(s) cited"
+      "11 distinct evidence source(s) cited"
     ],
     "failures": []
   }

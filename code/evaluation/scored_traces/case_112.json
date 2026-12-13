@@ -29,33 +29,10 @@
         "scope": {
           "scope_id": "scope_204"
         },
-        "allocation_usd": "120.0"
+        "allocation_usd": "120.00"
       }
     ],
     "decision_metrics": [
-      {
-        "ad_variant_id": "ad_85",
-        "scope": {
-          "scope_id": "scope_204"
-        },
-        "spend_usd": "863.12",
-        "qualifying_outcomes": 112,
-        "primary": {
-          "name": "cost_per_outcome",
-          "value": 7.71,
-          "unit": "USD",
-          "status": "confirmed"
-        },
-        "secondary": {
-          "name": "first_order_delivery_failure_rate",
-          "value": 9.09,
-          "unit": "percent",
-          "status": "confirmed",
-          "limit": 10.0,
-          "operator": "<=",
-          "meets_limit": true
-        }
-      },
       {
         "ad_variant_id": "ad_172",
         "scope": {
@@ -63,26 +40,58 @@
         },
         "spend_usd": "863.12",
         "qualifying_outcomes": 224,
+        "delivery_ids": [
+          "delivery_641"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 3.85,
+          "value": "3.85",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "first_order_delivery_failure_rate",
-          "value": 8.85,
+          "value": "8.85",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 10.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "10",
+          "meets_limit": true,
+          "numerator": 80,
+          "denominator": 904
+        }
+      },
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_204"
+        },
+        "spend_usd": "863.12",
+        "qualifying_outcomes": 112,
+        "delivery_ids": [
+          "delivery_640"
+        ],
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": "7.71",
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": "9.09",
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": "10",
+          "meets_limit": true,
+          "numerator": 55,
+          "denominator": 605
         }
       }
     ],
     "comparisons": [
       {
-        "status": "analyzed",
         "comparison_id": "ab-test_112",
         "arms": [
           "arm_01",
@@ -96,42 +105,122 @@
           "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend. The Flipkart control ran on Google display in Hyderabad on 2026-07-25.",
           "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend. The Flipkart treatment ran on Google display in Hyderabad on 2026-07-25."
         ],
-        "finding": "Completed comparison ab-test_112 is available by 2026-11-20; inspect arm outcomes before changing the rollout."
+        "arm_results": [
+          {
+            "arm_id": "arm_01",
+            "delivery_ids": [
+              "delivery_640"
+            ],
+            "status": "ready",
+            "outcome_status": "confirmed",
+            "secondary_status": "confirmed",
+            "qualifying_outcomes": 112,
+            "clicks": 3267,
+            "impressions": 135908,
+            "spend_usd": "863.12",
+            "cost_per_outcome_usd": "7.706428571428571428571428571",
+            "outcome_rate": 0.034282216100397916,
+            "secondary_numerator": 55,
+            "secondary_denominator": 605,
+            "secondary_rate_pct": "9.090909090909090909090909091",
+            "secondary_meets_limit": true,
+            "report_ids": [
+              "outcome-report_1336",
+              "secondary-report_734"
+            ],
+            "outcome_rate_ci_95": [
+              0.02856964305364009,
+              0.04108871908013407
+            ]
+          },
+          {
+            "arm_id": "arm_02",
+            "delivery_ids": [
+              "delivery_641"
+            ],
+            "status": "ready",
+            "outcome_status": "confirmed",
+            "secondary_status": "confirmed",
+            "qualifying_outcomes": 224,
+            "clicks": 3629,
+            "impressions": 135908,
+            "spend_usd": "863.12",
+            "cost_per_outcome_usd": "3.853214285714285714285714286",
+            "outcome_rate": 0.061724993111049876,
+            "secondary_numerator": 80,
+            "secondary_denominator": 904,
+            "secondary_rate_pct": "8.849557522123893805309734513",
+            "secondary_meets_limit": true,
+            "report_ids": [
+              "outcome-report_1338",
+              "secondary-report_735"
+            ],
+            "outcome_rate_ci_95": [
+              0.05434907460400684,
+              0.07002779786412794
+            ]
+          }
+        ],
+        "status": "analyzed",
+        "sample_adequacy": {
+          "adequate": true,
+          "minimum_clicks_per_arm": 30,
+          "observed_minimum_clicks": 3267
+        },
+        "absolute_lift": 0.02744277701065196,
+        "absolute_lift_ci_95": [
+          0.01740621103240536,
+          0.03752097415013478
+        ],
+        "relative_lift": 0.8004960044089282,
+        "p_value_two_sided": 1.1759651170329648e-07,
+        "statistically_significant_at_0_05": true,
+        "significance_test": "two-sided Fisher exact test",
+        "difference_interval": "95% Newcombe-Wilson interval",
+        "finding": "Outcome rate per click was 0.0343 for arm_01 and 0.0617 for arm_02; absolute lift (second minus first) 0.0274, 95% CI [0.0174, 0.0375], two-sided p=1.176e-07. The difference is statistically significant; interpret it alongside cost and the secondary limit."
       }
     ]
   },
   "evidence_references": [
     {
-      "source_id": "case_112",
-      "detail": "cost_per_outcome for first_paid_delivered_eligible_app_order; budget 120 USD; cutoff 2026-11-20; first_order_delivery_failure_rate limit <= 10%"
+      "source_id": "ab-test_112",
+      "detail": "Completed comparison assignments and analysis status analyzed as of 2026-11-20."
     },
     {
-      "source_id": "campaign_19",
-      "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+      "source_id": "ad_172",
+      "detail": "Creative catalog record for ad_172: ad copy and CTA; asset=media/flipkart/apparel-first-order-2747340085716616.jpg."
+    },
+    {
+      "source_id": "ad_85",
+      "detail": "Creative catalog record for ad_85: ad copy and CTA; asset=media/flipkart/apparel-first-order-2747340085716616.jpg."
+    },
+    {
+      "source_id": "case_112",
+      "detail": "Request objective=cost_per_outcome; budget=120; cutoff=2026-11-20; secondary constraint=first_order_delivery_failure_rate <= 10."
     },
     {
       "source_id": "delivery_640",
-      "detail": "ad_85 delivery in scope scope_204; 863.12 USD observed spend"
-    },
-    {
-      "source_id": "outcome-report_1336",
-      "detail": "112 confirmed qualifying outcomes"
-    },
-    {
-      "source_id": "secondary-report_734",
-      "detail": "55 of 605 settled first_order_delivery_failure_rate observations"
+      "detail": "ad_85 delivered in scope_204 on 2026-07-25; spend=863.12 USD, clicks=3267, impressions=135908."
     },
     {
       "source_id": "delivery_641",
-      "detail": "ad_172 delivery in scope scope_204; 863.12 USD observed spend"
+      "detail": "ad_172 delivered in scope_204 on 2026-07-25; spend=863.12 USD, clicks=3629, impressions=135908."
+    },
+    {
+      "source_id": "outcome-report_1336",
+      "detail": "Latest outcome record for ad_85 in scope_204 as of 2026-11-20; aggregate qualifying outcomes=112, status=confirmed."
     },
     {
       "source_id": "outcome-report_1338",
-      "detail": "224 confirmed qualifying outcomes"
+      "detail": "Latest outcome record for ad_172 in scope_204 as of 2026-11-20; aggregate qualifying outcomes=224, status=confirmed."
+    },
+    {
+      "source_id": "secondary-report_734",
+      "detail": "Latest first_order_delivery_failure_rate record for ad_85 in scope_204; counts=55/605, status=confirmed."
     },
     {
       "source_id": "secondary-report_735",
-      "detail": "80 of 904 settled first_order_delivery_failure_rate observations"
+      "detail": "Latest first_order_delivery_failure_rate record for ad_172 in scope_204; counts=80/904, status=confirmed."
     }
   ],
   "plan": {
@@ -142,34 +231,11 @@
         "scope": {
           "scope_id": "scope_204"
         },
-        "allocation_usd": "120.0"
+        "allocation_usd": "120.00"
       }
     ],
-    "unallocated_budget_usd": "0.0",
+    "unallocated_budget_usd": "0.00",
     "decision_metrics_json": [
-      {
-        "ad_variant_id": "ad_85",
-        "scope": {
-          "scope_id": "scope_204"
-        },
-        "spend_usd": "863.12",
-        "qualifying_outcomes": 112,
-        "primary": {
-          "name": "cost_per_outcome",
-          "value": 7.71,
-          "unit": "USD",
-          "status": "confirmed"
-        },
-        "secondary": {
-          "name": "first_order_delivery_failure_rate",
-          "value": 9.09,
-          "unit": "percent",
-          "status": "confirmed",
-          "limit": 10.0,
-          "operator": "<=",
-          "meets_limit": true
-        }
-      },
       {
         "ad_variant_id": "ad_172",
         "scope": {
@@ -177,36 +243,59 @@
         },
         "spend_usd": "863.12",
         "qualifying_outcomes": 224,
+        "delivery_ids": [
+          "delivery_641"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 3.85,
+          "value": "3.85",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "first_order_delivery_failure_rate",
-          "value": 8.85,
+          "value": "8.85",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 10.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "10",
+          "meets_limit": true,
+          "numerator": 80,
+          "denominator": 904
+        }
+      },
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_204"
+        },
+        "spend_usd": "863.12",
+        "qualifying_outcomes": 112,
+        "delivery_ids": [
+          "delivery_640"
+        ],
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": "7.71",
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": "9.09",
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": "10",
+          "meets_limit": true,
+          "numerator": 55,
+          "denominator": 605
         }
       }
     ],
-    "creative_recommendations_json": [
-      {
-        "ad_variant_id": "ad_172",
-        "element": "headline or copy",
-        "proposed_change": "Keep the currently supported ad creative; test only one isolated change before expanding spend.",
-        "reference": "Check delivery for your PIN code before browsing the first-order offer.\nNew to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.",
-        "reason": "Recommendation is limited to evidence available by the cutoff.",
-        "source_id": "ad_172"
-      }
-    ],
+    "creative_recommendations_json": [],
     "comparisons_json": [
       {
-        "status": "analyzed",
         "comparison_id": "ab-test_112",
         "arms": [
           "arm_01",
@@ -220,44 +309,155 @@
           "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend. The Flipkart control ran on Google display in Hyderabad on 2026-07-25.",
           "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend. The Flipkart treatment ran on Google display in Hyderabad on 2026-07-25."
         ],
-        "finding": "Completed comparison ab-test_112 is available by 2026-11-20; inspect arm outcomes before changing the rollout."
+        "arm_results": [
+          {
+            "arm_id": "arm_01",
+            "delivery_ids": [
+              "delivery_640"
+            ],
+            "status": "ready",
+            "outcome_status": "confirmed",
+            "secondary_status": "confirmed",
+            "qualifying_outcomes": 112,
+            "clicks": 3267,
+            "impressions": 135908,
+            "spend_usd": "863.12",
+            "cost_per_outcome_usd": "7.706428571428571428571428571",
+            "outcome_rate": 0.034282216100397916,
+            "secondary_numerator": 55,
+            "secondary_denominator": 605,
+            "secondary_rate_pct": "9.090909090909090909090909091",
+            "secondary_meets_limit": true,
+            "report_ids": [
+              "outcome-report_1336",
+              "secondary-report_734"
+            ],
+            "outcome_rate_ci_95": [
+              0.02856964305364009,
+              0.04108871908013407
+            ]
+          },
+          {
+            "arm_id": "arm_02",
+            "delivery_ids": [
+              "delivery_641"
+            ],
+            "status": "ready",
+            "outcome_status": "confirmed",
+            "secondary_status": "confirmed",
+            "qualifying_outcomes": 224,
+            "clicks": 3629,
+            "impressions": 135908,
+            "spend_usd": "863.12",
+            "cost_per_outcome_usd": "3.853214285714285714285714286",
+            "outcome_rate": 0.061724993111049876,
+            "secondary_numerator": 80,
+            "secondary_denominator": 904,
+            "secondary_rate_pct": "8.849557522123893805309734513",
+            "secondary_meets_limit": true,
+            "report_ids": [
+              "outcome-report_1338",
+              "secondary-report_735"
+            ],
+            "outcome_rate_ci_95": [
+              0.05434907460400684,
+              0.07002779786412794
+            ]
+          }
+        ],
+        "status": "analyzed",
+        "sample_adequacy": {
+          "adequate": true,
+          "minimum_clicks_per_arm": 30,
+          "observed_minimum_clicks": 3267
+        },
+        "absolute_lift": 0.02744277701065196,
+        "absolute_lift_ci_95": [
+          0.01740621103240536,
+          0.03752097415013478
+        ],
+        "relative_lift": 0.8004960044089282,
+        "p_value_two_sided": 1.1759651170329648e-07,
+        "statistically_significant_at_0_05": true,
+        "significance_test": "two-sided Fisher exact test",
+        "difference_interval": "95% Newcombe-Wilson interval",
+        "finding": "Outcome rate per click was 0.0343 for arm_01 and 0.0617 for arm_02; absolute lift (second minus first) 0.0274, 95% CI [0.0174, 0.0375], two-sided p=1.176e-07. The difference is statistically significant; interpret it alongside cost and the secondary limit."
       }
     ],
     "evidence_refs_json": [
       {
-        "source_id": "case_112",
-        "detail": "cost_per_outcome for first_paid_delivered_eligible_app_order; budget 120 USD; cutoff 2026-11-20; first_order_delivery_failure_rate limit <= 10%"
+        "source_id": "ab-test_112",
+        "detail": "Completed comparison assignments and analysis status analyzed as of 2026-11-20."
       },
       {
-        "source_id": "campaign_19",
-        "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+        "source_id": "ad_172",
+        "detail": "Creative catalog record for ad_172: ad copy and CTA; asset=media/flipkart/apparel-first-order-2747340085716616.jpg."
+      },
+      {
+        "source_id": "ad_85",
+        "detail": "Creative catalog record for ad_85: ad copy and CTA; asset=media/flipkart/apparel-first-order-2747340085716616.jpg."
+      },
+      {
+        "source_id": "case_112",
+        "detail": "Request objective=cost_per_outcome; budget=120; cutoff=2026-11-20; secondary constraint=first_order_delivery_failure_rate <= 10."
       },
       {
         "source_id": "delivery_640",
-        "detail": "ad_85 delivery in scope scope_204; 863.12 USD observed spend"
-      },
-      {
-        "source_id": "outcome-report_1336",
-        "detail": "112 confirmed qualifying outcomes"
-      },
-      {
-        "source_id": "secondary-report_734",
-        "detail": "55 of 605 settled first_order_delivery_failure_rate observations"
+        "detail": "ad_85 delivered in scope_204 on 2026-07-25; spend=863.12 USD, clicks=3267, impressions=135908."
       },
       {
         "source_id": "delivery_641",
-        "detail": "ad_172 delivery in scope scope_204; 863.12 USD observed spend"
+        "detail": "ad_172 delivered in scope_204 on 2026-07-25; spend=863.12 USD, clicks=3629, impressions=135908."
+      },
+      {
+        "source_id": "outcome-report_1336",
+        "detail": "Latest outcome record for ad_85 in scope_204 as of 2026-11-20; aggregate qualifying outcomes=112, status=confirmed."
       },
       {
         "source_id": "outcome-report_1338",
-        "detail": "224 confirmed qualifying outcomes"
+        "detail": "Latest outcome record for ad_172 in scope_204 as of 2026-11-20; aggregate qualifying outcomes=224, status=confirmed."
+      },
+      {
+        "source_id": "secondary-report_734",
+        "detail": "Latest first_order_delivery_failure_rate record for ad_85 in scope_204; counts=55/605, status=confirmed."
       },
       {
         "source_id": "secondary-report_735",
-        "detail": "80 of 904 settled first_order_delivery_failure_rate observations"
+        "detail": "Latest first_order_delivery_failure_rate record for ad_172 in scope_204; counts=80/904, status=confirmed."
       }
     ],
-    "rationale": "Allocate 120 USD across confirmed eligible placements. The plan optimizes cost_per_outcome for first_paid_delivered_eligible_app_order while requiring first_order_delivery_failure_rate <= 10%."
+    "rationale": "Funded ad_172 in scope_204 for $120.00. Candidate review: selected: confirmed outcome, passing secondary constraint, and supported primary metric. The plan optimizes cost_per_outcome for first_paid_delivered_eligible_app_order, applies the first_order_delivery_failure_rate <= 10% constraint, allocates $120.00, and leaves $0.00 unallocated.",
+    "_trace": {
+      "interpretation": {
+        "minimum_confirmed_outcomes": null,
+        "requires_full_block": false,
+        "max_placements": null,
+        "project_block_outcomes": false,
+        "unit_value_by_ad": {},
+        "interpretation_evidence": {}
+      },
+      "candidate_reasons": {
+        "ad_172@scope_204": "selected: confirmed outcome, passing secondary constraint, and supported primary metric"
+      },
+      "candidate_delivery_ids": {
+        "ad_172@scope_204": [
+          "delivery_641"
+        ],
+        "ad_85@scope_204": [
+          "delivery_640"
+        ]
+      },
+      "media_analysis": {},
+      "llm_usage": {
+        "provider": null,
+        "model": null,
+        "model_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": null,
+        "status": "disabled by configuration"
+      }
+    }
   },
   "evaluator": {
     "case_id": "case_112",
@@ -274,7 +474,7 @@
       "total allocation is within the request budget",
       "allocation uses eligible scope scope_204",
       "allocation is within scope spend limit for scope_204",
-      "8 distinct evidence source(s) cited"
+      "10 distinct evidence source(s) cited"
     ],
     "failures": []
   }

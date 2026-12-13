@@ -29,14 +29,14 @@
         "scope": {
           "scope_id": "scope_1396"
         },
-        "allocation_usd": "75.0"
+        "allocation_usd": "75.00"
       },
       {
         "ad_variant_id": "ad_140",
         "scope": {
           "scope_id": "scope_1397"
         },
-        "allocation_usd": "55.0"
+        "allocation_usd": "55.00"
       }
     ],
     "decision_metrics": [
@@ -45,22 +45,27 @@
         "scope": {
           "scope_id": "scope_1396"
         },
-        "spend_usd": "717.0",
+        "spend_usd": "717.00",
         "qualifying_outcomes": 120,
+        "delivery_ids": [
+          "delivery_2395"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 5.97,
+          "value": "5.98",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "workflow_verification_failure_rate",
-          "value": 9.15,
+          "value": "9.15",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 12.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "12",
+          "meets_limit": true,
+          "numerator": 70,
+          "denominator": 765
         }
       },
       {
@@ -68,22 +73,27 @@
         "scope": {
           "scope_id": "scope_1397"
         },
-        "spend_usd": "717.0",
+        "spend_usd": "717.00",
         "qualifying_outcomes": 90,
+        "delivery_ids": [
+          "delivery_2396"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 7.97,
+          "value": "7.97",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "workflow_verification_failure_rate",
-          "value": 8.93,
+          "value": "8.93",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 12.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "12",
+          "meets_limit": true,
+          "numerator": 25,
+          "denominator": 280
         }
       }
     ],
@@ -92,11 +102,11 @@
         "status": "proposed",
         "comparison_id": null,
         "arms": [
-          "current creative",
-          "single proposed edit"
+          "current funded creative",
+          "one controlled creative edit"
         ],
         "varied": [
-          "one isolated creative element"
+          "ad copy or CTA"
         ],
         "held_fixed": [
           "audience",
@@ -106,42 +116,54 @@
           "CTA",
           "spend"
         ],
-        "decision_rule": "Switch only if the edit improves first_verified_assigned_workflow_after_install and workflow_verification_failure_rate meets <= 12%."
+        "decision_rule": "Adopt the edit only if it improves first_verified_assigned_workflow_after_install and workflow_verification_failure_rate meets <= 12% after both arms settle."
       }
     ]
   },
   "evidence_references": [
     {
-      "source_id": "case_221",
-      "detail": "cost_per_outcome for first_verified_assigned_workflow_after_install; budget 130 USD; cutoff 2026-11-11; workflow_verification_failure_rate limit <= 12%"
+      "source_id": "ad-limit_518",
+      "detail": "Effective ad/scope cap for ad_139 in scope_1396: 75.0 USD; Current signed spend clearance for this placement."
     },
     {
-      "source_id": "campaign_30",
-      "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+      "source_id": "ad-limit_519",
+      "detail": "Effective ad/scope cap for ad_140 in scope_1397: 55.0 USD; Current signed spend clearance for this placement."
+    },
+    {
+      "source_id": "ad_139",
+      "detail": "Ad catalog copy and CTA are the verified creative control for a one-variable test."
+    },
+    {
+      "source_id": "ad_140",
+      "detail": "Creative catalog record for ad_140: ad copy and CTA; asset=media/github/one-patch-every-repo-1029248403561261.mp4."
+    },
+    {
+      "source_id": "case_221",
+      "detail": "Request objective=cost_per_outcome; budget=130; cutoff=2026-11-11; secondary constraint=workflow_verification_failure_rate <= 12."
     },
     {
       "source_id": "delivery_2395",
-      "detail": "ad_139 delivery in scope scope_1396; 717 USD observed spend"
-    },
-    {
-      "source_id": "outcome-report_5026",
-      "detail": "120 confirmed qualifying outcomes"
-    },
-    {
-      "source_id": "secondary-report_2406",
-      "detail": "70 of 765 settled workflow_verification_failure_rate observations"
+      "detail": "ad_139 delivered in scope_1396 on 2026-10-26; spend=717.0 USD, clicks=2177, impressions=59339."
     },
     {
       "source_id": "delivery_2396",
-      "detail": "ad_140 delivery in scope scope_1397; 717 USD observed spend"
+      "detail": "ad_140 delivered in scope_1397 on 2026-10-26; spend=717.0 USD, clicks=1612, impressions=55640."
+    },
+    {
+      "source_id": "outcome-report_5026",
+      "detail": "Latest outcome record for ad_139 in scope_1396 as of 2026-11-11; aggregate qualifying outcomes=120, status=confirmed."
     },
     {
       "source_id": "outcome-report_5028",
-      "detail": "90 confirmed qualifying outcomes"
+      "detail": "Latest outcome record for ad_140 in scope_1397 as of 2026-11-11; aggregate qualifying outcomes=90, status=confirmed."
+    },
+    {
+      "source_id": "secondary-report_2406",
+      "detail": "Latest workflow_verification_failure_rate record for ad_139 in scope_1396; counts=70/765, status=confirmed."
     },
     {
       "source_id": "secondary-report_2407",
-      "detail": "25 of 280 settled workflow_verification_failure_rate observations"
+      "detail": "Latest workflow_verification_failure_rate record for ad_140 in scope_1397; counts=25/280, status=confirmed."
     }
   ],
   "plan": {
@@ -152,39 +174,44 @@
         "scope": {
           "scope_id": "scope_1396"
         },
-        "allocation_usd": "75.0"
+        "allocation_usd": "75.00"
       },
       {
         "ad_variant_id": "ad_140",
         "scope": {
           "scope_id": "scope_1397"
         },
-        "allocation_usd": "55.0"
+        "allocation_usd": "55.00"
       }
     ],
-    "unallocated_budget_usd": "0.0",
+    "unallocated_budget_usd": "0.00",
     "decision_metrics_json": [
       {
         "ad_variant_id": "ad_139",
         "scope": {
           "scope_id": "scope_1396"
         },
-        "spend_usd": "717.0",
+        "spend_usd": "717.00",
         "qualifying_outcomes": 120,
+        "delivery_ids": [
+          "delivery_2395"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 5.97,
+          "value": "5.98",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "workflow_verification_failure_rate",
-          "value": 9.15,
+          "value": "9.15",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 12.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "12",
+          "meets_limit": true,
+          "numerator": 70,
+          "denominator": 765
         }
       },
       {
@@ -192,41 +219,38 @@
         "scope": {
           "scope_id": "scope_1397"
         },
-        "spend_usd": "717.0",
+        "spend_usd": "717.00",
         "qualifying_outcomes": 90,
+        "delivery_ids": [
+          "delivery_2396"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 7.97,
+          "value": "7.97",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "workflow_verification_failure_rate",
-          "value": 8.93,
+          "value": "8.93",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 12.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "12",
+          "meets_limit": true,
+          "numerator": 25,
+          "denominator": 280
         }
       }
     ],
     "creative_recommendations_json": [
       {
         "ad_variant_id": "ad_139",
-        "element": "video opening",
-        "proposed_change": "Keep the currently supported ad creative; test only one isolated change before expanding spend.",
-        "reference": "Try the release-notes workflow in the GitHub Copilot app. Run the assigned steps and check the result in your practice organization.",
-        "reason": "Recommendation is limited to evidence available by the cutoff.",
+        "element": "ad copy or CTA",
+        "proposed_change": "Use the supplied copy and CTA as the control; test one single message or CTA change and keep the other fixed.",
+        "reference": "current copy: Try the release-notes workflow in the GitHub Copilot app. Run the assigned steps and check the result in your practice organization.; current CTA: Download",
+        "reason": "These are the actual catalog fields for the funded variant. No semantic image/video interpretation was used.",
         "source_id": "ad_139"
-      },
-      {
-        "ad_variant_id": "ad_140",
-        "element": "video opening",
-        "proposed_change": "Keep the currently supported ad creative; test only one isolated change before expanding spend.",
-        "reference": "Install the GitHub Copilot app, open the assigned workflow in your practice organization, and verify its output.",
-        "reason": "Recommendation is limited to evidence available by the cutoff.",
-        "source_id": "ad_140"
       }
     ],
     "comparisons_json": [
@@ -234,11 +258,11 @@
         "status": "proposed",
         "comparison_id": null,
         "arms": [
-          "current creative",
-          "single proposed edit"
+          "current funded creative",
+          "one controlled creative edit"
         ],
         "varied": [
-          "one isolated creative element"
+          "ad copy or CTA"
         ],
         "held_fixed": [
           "audience",
@@ -248,44 +272,121 @@
           "CTA",
           "spend"
         ],
-        "decision_rule": "Switch only if the edit improves first_verified_assigned_workflow_after_install and workflow_verification_failure_rate meets <= 12%."
+        "decision_rule": "Adopt the edit only if it improves first_verified_assigned_workflow_after_install and workflow_verification_failure_rate meets <= 12% after both arms settle."
       }
     ],
     "evidence_refs_json": [
       {
-        "source_id": "case_221",
-        "detail": "cost_per_outcome for first_verified_assigned_workflow_after_install; budget 130 USD; cutoff 2026-11-11; workflow_verification_failure_rate limit <= 12%"
+        "source_id": "ad-limit_518",
+        "detail": "Effective ad/scope cap for ad_139 in scope_1396: 75.0 USD; Current signed spend clearance for this placement."
       },
       {
-        "source_id": "campaign_30",
-        "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+        "source_id": "ad-limit_519",
+        "detail": "Effective ad/scope cap for ad_140 in scope_1397: 55.0 USD; Current signed spend clearance for this placement."
+      },
+      {
+        "source_id": "ad_139",
+        "detail": "Ad catalog copy and CTA are the verified creative control for a one-variable test."
+      },
+      {
+        "source_id": "ad_140",
+        "detail": "Creative catalog record for ad_140: ad copy and CTA; asset=media/github/one-patch-every-repo-1029248403561261.mp4."
+      },
+      {
+        "source_id": "case_221",
+        "detail": "Request objective=cost_per_outcome; budget=130; cutoff=2026-11-11; secondary constraint=workflow_verification_failure_rate <= 12."
       },
       {
         "source_id": "delivery_2395",
-        "detail": "ad_139 delivery in scope scope_1396; 717 USD observed spend"
-      },
-      {
-        "source_id": "outcome-report_5026",
-        "detail": "120 confirmed qualifying outcomes"
-      },
-      {
-        "source_id": "secondary-report_2406",
-        "detail": "70 of 765 settled workflow_verification_failure_rate observations"
+        "detail": "ad_139 delivered in scope_1396 on 2026-10-26; spend=717.0 USD, clicks=2177, impressions=59339."
       },
       {
         "source_id": "delivery_2396",
-        "detail": "ad_140 delivery in scope scope_1397; 717 USD observed spend"
+        "detail": "ad_140 delivered in scope_1397 on 2026-10-26; spend=717.0 USD, clicks=1612, impressions=55640."
+      },
+      {
+        "source_id": "outcome-report_5026",
+        "detail": "Latest outcome record for ad_139 in scope_1396 as of 2026-11-11; aggregate qualifying outcomes=120, status=confirmed."
       },
       {
         "source_id": "outcome-report_5028",
-        "detail": "90 confirmed qualifying outcomes"
+        "detail": "Latest outcome record for ad_140 in scope_1397 as of 2026-11-11; aggregate qualifying outcomes=90, status=confirmed."
+      },
+      {
+        "source_id": "secondary-report_2406",
+        "detail": "Latest workflow_verification_failure_rate record for ad_139 in scope_1396; counts=70/765, status=confirmed."
       },
       {
         "source_id": "secondary-report_2407",
-        "detail": "25 of 280 settled workflow_verification_failure_rate observations"
+        "detail": "Latest workflow_verification_failure_rate record for ad_140 in scope_1397; counts=25/280, status=confirmed."
       }
     ],
-    "rationale": "Allocate 130 USD across confirmed eligible placements. The plan optimizes cost_per_outcome for first_verified_assigned_workflow_after_install while requiring workflow_verification_failure_rate <= 12%."
+    "rationale": "Funded ad_139 in scope_1396 for $75.00, ad_140 in scope_1397 for $55.00. Candidate review: selected: confirmed outcome, passing secondary constraint, and supported primary metric. The plan optimizes cost_per_outcome for first_verified_assigned_workflow_after_install, applies the workflow_verification_failure_rate <= 12% constraint, allocates $130.00, and leaves $0.00 unallocated.",
+    "_trace": {
+      "interpretation": {
+        "minimum_confirmed_outcomes": null,
+        "requires_full_block": false,
+        "max_placements": null,
+        "project_block_outcomes": false,
+        "unit_value_by_ad": {},
+        "interpretation_evidence": {}
+      },
+      "candidate_reasons": {
+        "ad_139@scope_1396": "selected: confirmed outcome, passing secondary constraint, and supported primary metric",
+        "ad_140@scope_1397": "selected: confirmed outcome, passing secondary constraint, and supported primary metric"
+      },
+      "candidate_delivery_ids": {
+        "ad_139@scope_1396": [
+          "delivery_2395"
+        ],
+        "ad_140@scope_1397": [
+          "delivery_2396"
+        ]
+      },
+      "media_analysis": {
+        "ad_139": {
+          "status": "readable",
+          "media_path": "media/github/automate-release-notes-1123269653856922.mp4",
+          "media_type": "video",
+          "width": 360,
+          "height": 360,
+          "fps": 30.0,
+          "frame_count": 359,
+          "duration_seconds": 11.966666666666667,
+          "sampled_frames": [
+            {
+              "frame_index": 0,
+              "timestamp_seconds": 0.0,
+              "width": 360,
+              "height": 360
+            },
+            {
+              "frame_index": 179,
+              "timestamp_seconds": 5.966666666666667,
+              "width": 360,
+              "height": 360
+            },
+            {
+              "frame_index": 358,
+              "timestamp_seconds": 11.933333333333334,
+              "width": 360,
+              "height": 360
+            }
+          ],
+          "semantic_analysis": "not_run",
+          "file_size_bytes": 206824
+        }
+      },
+      "llm_usage": {
+        "provider": null,
+        "model": null,
+        "model_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": null,
+        "status": "disabled by configuration"
+      }
+    }
   },
   "evaluator": {
     "case_id": "case_221",
@@ -304,7 +405,7 @@
       "allocation is within scope spend limit for scope_1396",
       "allocation uses eligible scope scope_1397",
       "allocation is within scope spend limit for scope_1397",
-      "8 distinct evidence source(s) cited"
+      "11 distinct evidence source(s) cited"
     ],
     "failures": []
   }

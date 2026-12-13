@@ -29,7 +29,7 @@
         "scope": {
           "scope_id": "scope_736"
         },
-        "allocation_usd": "145.0"
+        "allocation_usd": "145.00"
       }
     ],
     "decision_metrics": [
@@ -38,22 +38,27 @@
         "scope": {
           "scope_id": "scope_736"
         },
-        "spend_usd": "929.6",
+        "spend_usd": "929.60",
         "qualifying_outcomes": 80,
+        "delivery_ids": [
+          "delivery_1436"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 11.62,
+          "value": "11.62",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "stock_related_cancellation_rate",
-          "value": 5.56,
+          "value": "5.56",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 8.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "8",
+          "meets_limit": true,
+          "numerator": 34,
+          "denominator": 612
         }
       },
       {
@@ -61,22 +66,27 @@
         "scope": {
           "scope_id": "scope_736"
         },
-        "spend_usd": "929.6",
+        "spend_usd": "929.60",
         "qualifying_outcomes": 210,
+        "delivery_ids": [
+          "delivery_1437"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 4.43,
+          "value": "4.43",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "stock_related_cancellation_rate",
-          "value": 5.38,
+          "value": "5.38",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 8.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "8",
+          "meets_limit": true,
+          "numerator": 40,
+          "denominator": 744
         }
       }
     ],
@@ -84,36 +94,40 @@
   },
   "evidence_references": [
     {
-      "source_id": "case_173",
-      "detail": "cost_per_outcome for fulfilled_featured_multipack_order; budget 145 USD; cutoff 2026-12-19; stock_related_cancellation_rate limit <= 8%"
+      "source_id": "ad_67",
+      "detail": "Creative catalog record for ad_67: ad copy and CTA; asset=media/red-bull/festive-plans-1-1141689365129194.mp4."
     },
     {
-      "source_id": "campaign_15",
-      "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+      "source_id": "ad_68",
+      "detail": "Creative catalog record for ad_68: ad copy and CTA; asset=media/red-bull/festive-plans-2-4732549503647523.mp4."
+    },
+    {
+      "source_id": "case_173",
+      "detail": "Request objective=cost_per_outcome; budget=145; cutoff=2026-12-19; secondary constraint=stock_related_cancellation_rate <= 8."
     },
     {
       "source_id": "delivery_1436",
-      "detail": "ad_67 delivery in scope scope_736; 929.6 USD observed spend"
-    },
-    {
-      "source_id": "outcome-report_3023",
-      "detail": "80 confirmed qualifying outcomes"
-    },
-    {
-      "source_id": "secondary-report_1505",
-      "detail": "34 of 612 settled stock_related_cancellation_rate observations"
+      "detail": "ad_67 delivered in scope_736 on 2026-12-03; spend=929.6 USD, clicks=1983, impressions=68799."
     },
     {
       "source_id": "delivery_1437",
-      "detail": "ad_68 delivery in scope scope_736; 929.6 USD observed spend"
+      "detail": "ad_68 delivered in scope_736 on 2026-12-03; spend=929.6 USD, clicks=2193, impressions=54163."
+    },
+    {
+      "source_id": "outcome-report_3023",
+      "detail": "Latest outcome record for ad_67 in scope_736 as of 2026-12-19; aggregate qualifying outcomes=80, status=confirmed."
     },
     {
       "source_id": "outcome-report_3025",
-      "detail": "210 confirmed qualifying outcomes"
+      "detail": "Latest outcome record for ad_68 in scope_736 as of 2026-12-19; aggregate qualifying outcomes=210, status=confirmed."
+    },
+    {
+      "source_id": "secondary-report_1505",
+      "detail": "Latest stock_related_cancellation_rate record for ad_67 in scope_736; counts=34/612, status=confirmed."
     },
     {
       "source_id": "secondary-report_1506",
-      "detail": "40 of 744 settled stock_related_cancellation_rate observations"
+      "detail": "Latest stock_related_cancellation_rate record for ad_68 in scope_736; counts=40/744, status=confirmed."
     }
   ],
   "plan": {
@@ -124,32 +138,37 @@
         "scope": {
           "scope_id": "scope_736"
         },
-        "allocation_usd": "145.0"
+        "allocation_usd": "145.00"
       }
     ],
-    "unallocated_budget_usd": "0.0",
+    "unallocated_budget_usd": "0.00",
     "decision_metrics_json": [
       {
         "ad_variant_id": "ad_67",
         "scope": {
           "scope_id": "scope_736"
         },
-        "spend_usd": "929.6",
+        "spend_usd": "929.60",
         "qualifying_outcomes": 80,
+        "delivery_ids": [
+          "delivery_1436"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 11.62,
+          "value": "11.62",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "stock_related_cancellation_rate",
-          "value": 5.56,
+          "value": "5.56",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 8.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "8",
+          "meets_limit": true,
+          "numerator": 34,
+          "denominator": 612
         }
       },
       {
@@ -157,22 +176,27 @@
         "scope": {
           "scope_id": "scope_736"
         },
-        "spend_usd": "929.6",
+        "spend_usd": "929.60",
         "qualifying_outcomes": 210,
+        "delivery_ids": [
+          "delivery_1437"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 4.43,
+          "value": "4.43",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "stock_related_cancellation_rate",
-          "value": 5.38,
+          "value": "5.38",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 8.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "8",
+          "meets_limit": true,
+          "numerator": 40,
+          "denominator": 744
         }
       }
     ],
@@ -180,39 +204,74 @@
     "comparisons_json": [],
     "evidence_refs_json": [
       {
-        "source_id": "case_173",
-        "detail": "cost_per_outcome for fulfilled_featured_multipack_order; budget 145 USD; cutoff 2026-12-19; stock_related_cancellation_rate limit <= 8%"
+        "source_id": "ad_67",
+        "detail": "Creative catalog record for ad_67: ad copy and CTA; asset=media/red-bull/festive-plans-1-1141689365129194.mp4."
       },
       {
-        "source_id": "campaign_15",
-        "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+        "source_id": "ad_68",
+        "detail": "Creative catalog record for ad_68: ad copy and CTA; asset=media/red-bull/festive-plans-2-4732549503647523.mp4."
+      },
+      {
+        "source_id": "case_173",
+        "detail": "Request objective=cost_per_outcome; budget=145; cutoff=2026-12-19; secondary constraint=stock_related_cancellation_rate <= 8."
       },
       {
         "source_id": "delivery_1436",
-        "detail": "ad_67 delivery in scope scope_736; 929.6 USD observed spend"
-      },
-      {
-        "source_id": "outcome-report_3023",
-        "detail": "80 confirmed qualifying outcomes"
-      },
-      {
-        "source_id": "secondary-report_1505",
-        "detail": "34 of 612 settled stock_related_cancellation_rate observations"
+        "detail": "ad_67 delivered in scope_736 on 2026-12-03; spend=929.6 USD, clicks=1983, impressions=68799."
       },
       {
         "source_id": "delivery_1437",
-        "detail": "ad_68 delivery in scope scope_736; 929.6 USD observed spend"
+        "detail": "ad_68 delivered in scope_736 on 2026-12-03; spend=929.6 USD, clicks=2193, impressions=54163."
+      },
+      {
+        "source_id": "outcome-report_3023",
+        "detail": "Latest outcome record for ad_67 in scope_736 as of 2026-12-19; aggregate qualifying outcomes=80, status=confirmed."
       },
       {
         "source_id": "outcome-report_3025",
-        "detail": "210 confirmed qualifying outcomes"
+        "detail": "Latest outcome record for ad_68 in scope_736 as of 2026-12-19; aggregate qualifying outcomes=210, status=confirmed."
+      },
+      {
+        "source_id": "secondary-report_1505",
+        "detail": "Latest stock_related_cancellation_rate record for ad_67 in scope_736; counts=34/612, status=confirmed."
       },
       {
         "source_id": "secondary-report_1506",
-        "detail": "40 of 744 settled stock_related_cancellation_rate observations"
+        "detail": "Latest stock_related_cancellation_rate record for ad_68 in scope_736; counts=40/744, status=confirmed."
       }
     ],
-    "rationale": "Allocate 145 USD across confirmed eligible placements. The plan optimizes cost_per_outcome for fulfilled_featured_multipack_order while requiring stock_related_cancellation_rate <= 8%."
+    "rationale": "Funded ad_68 in scope_736 for $145.00. Candidate review: selected: confirmed outcome, passing secondary constraint, and supported primary metric. The plan optimizes cost_per_outcome for fulfilled_featured_multipack_order, applies the stock_related_cancellation_rate <= 8% constraint, allocates $145.00, and leaves $0.00 unallocated.",
+    "_trace": {
+      "interpretation": {
+        "minimum_confirmed_outcomes": null,
+        "requires_full_block": false,
+        "max_placements": null,
+        "project_block_outcomes": false,
+        "unit_value_by_ad": {},
+        "interpretation_evidence": {}
+      },
+      "candidate_reasons": {
+        "ad_68@scope_736": "selected: confirmed outcome, passing secondary constraint, and supported primary metric"
+      },
+      "candidate_delivery_ids": {
+        "ad_67@scope_736": [
+          "delivery_1436"
+        ],
+        "ad_68@scope_736": [
+          "delivery_1437"
+        ]
+      },
+      "media_analysis": {},
+      "llm_usage": {
+        "provider": null,
+        "model": null,
+        "model_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": null,
+        "status": "disabled by configuration"
+      }
+    }
   },
   "evaluator": {
     "case_id": "case_173",
@@ -229,7 +288,7 @@
       "total allocation is within the request budget",
       "allocation uses eligible scope scope_736",
       "allocation is within scope spend limit for scope_736",
-      "8 distinct evidence source(s) cited"
+      "9 distinct evidence source(s) cited"
     ],
     "failures": []
   }

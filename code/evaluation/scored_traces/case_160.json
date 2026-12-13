@@ -29,7 +29,7 @@
         "scope": {
           "scope_id": "scope_1144"
         },
-        "allocation_usd": "135.0"
+        "allocation_usd": "135.00"
       }
     ],
     "decision_metrics": [
@@ -38,22 +38,27 @@
         "scope": {
           "scope_id": "scope_1144"
         },
-        "spend_usd": "1135.4",
+        "spend_usd": "1135.40",
         "qualifying_outcomes": 140,
+        "delivery_ids": [
+          "delivery_2047"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 8.11,
+          "value": "8.11",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "rejected_eligible_area_claim_rate",
-          "value": 4.0,
+          "value": "4.00",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 8.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "8",
+          "meets_limit": true,
+          "numerator": 19,
+          "denominator": 475
         }
       },
       {
@@ -61,80 +66,68 @@
         "scope": {
           "scope_id": "scope_1144"
         },
-        "spend_usd": "1135.4",
+        "spend_usd": "1135.40",
         "qualifying_outcomes": 100,
+        "delivery_ids": [
+          "delivery_2048"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 11.35,
+          "value": "11.35",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "rejected_eligible_area_claim_rate",
-          "value": 5.77,
+          "value": "5.77",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 8.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "8",
+          "meets_limit": true,
+          "numerator": 30,
+          "denominator": 520
         }
       }
     ],
-    "comparisons": [
-      {
-        "status": "proposed",
-        "comparison_id": null,
-        "arms": [
-          "current creative",
-          "single proposed edit"
-        ],
-        "varied": [
-          "one isolated creative element"
-        ],
-        "held_fixed": [
-          "audience",
-          "placement",
-          "offer",
-          "copy",
-          "CTA",
-          "spend"
-        ],
-        "decision_rule": "Switch only if the edit improves confirmed_eligible_gift_claim and rejected_eligible_area_claim_rate meets <= 8%."
-      }
-    ]
+    "comparisons": []
   },
   "evidence_references": [
     {
-      "source_id": "case_160",
-      "detail": "cost_per_outcome for confirmed_eligible_gift_claim; budget 135 USD; cutoff 2026-12-13; rejected_eligible_area_claim_rate limit <= 8%"
+      "source_id": "ad_21",
+      "detail": "Creative catalog record for ad_21: ad copy and CTA; asset=media/cadbury/secret-santa-jeff-6s-1654608049659933.mp4."
     },
     {
-      "source_id": "campaign_04",
-      "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+      "source_id": "ad_23",
+      "detail": "Creative catalog record for ad_23: ad copy and CTA; asset=media/cadbury/secret-santa-shushing-santa-10s-4489686971290814.mp4."
+    },
+    {
+      "source_id": "case_160",
+      "detail": "Request objective=cost_per_outcome; budget=135; cutoff=2026-12-13; secondary constraint=rejected_eligible_area_claim_rate <= 8."
     },
     {
       "source_id": "delivery_2047",
-      "detail": "ad_21 delivery in scope scope_1144; 1135.4 USD observed spend"
-    },
-    {
-      "source_id": "outcome-report_4301",
-      "detail": "140 confirmed qualifying outcomes"
-    },
-    {
-      "source_id": "secondary-report_2104",
-      "detail": "19 of 475 settled rejected_eligible_area_claim_rate observations"
+      "detail": "ad_21 delivered in scope_1144 on 2026-12-02; spend=1135.4 USD, clicks=900, impressions=73910."
     },
     {
       "source_id": "delivery_2048",
-      "detail": "ad_23 delivery in scope scope_1144; 1135.4 USD observed spend"
+      "detail": "ad_23 delivered in scope_1144 on 2026-12-02; spend=1135.4 USD, clicks=1647, impressions=76913."
+    },
+    {
+      "source_id": "outcome-report_4301",
+      "detail": "Latest outcome record for ad_21 in scope_1144 as of 2026-12-13; aggregate qualifying outcomes=140, status=confirmed."
     },
     {
       "source_id": "outcome-report_4303",
-      "detail": "100 confirmed qualifying outcomes"
+      "detail": "Latest outcome record for ad_23 in scope_1144 as of 2026-12-13; aggregate qualifying outcomes=100, status=confirmed."
+    },
+    {
+      "source_id": "secondary-report_2104",
+      "detail": "Latest rejected_eligible_area_claim_rate record for ad_21 in scope_1144; counts=19/475, status=confirmed."
     },
     {
       "source_id": "secondary-report_2105",
-      "detail": "30 of 520 settled rejected_eligible_area_claim_rate observations"
+      "detail": "Latest rejected_eligible_area_claim_rate record for ad_23 in scope_1144; counts=30/520, status=confirmed."
     }
   ],
   "plan": {
@@ -145,32 +138,37 @@
         "scope": {
           "scope_id": "scope_1144"
         },
-        "allocation_usd": "135.0"
+        "allocation_usd": "135.00"
       }
     ],
-    "unallocated_budget_usd": "0.0",
+    "unallocated_budget_usd": "0.00",
     "decision_metrics_json": [
       {
         "ad_variant_id": "ad_21",
         "scope": {
           "scope_id": "scope_1144"
         },
-        "spend_usd": "1135.4",
+        "spend_usd": "1135.40",
         "qualifying_outcomes": 140,
+        "delivery_ids": [
+          "delivery_2047"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 8.11,
+          "value": "8.11",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "rejected_eligible_area_claim_rate",
-          "value": 4.0,
+          "value": "4.00",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 8.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "8",
+          "meets_limit": true,
+          "numerator": 19,
+          "denominator": 475
         }
       },
       {
@@ -178,92 +176,102 @@
         "scope": {
           "scope_id": "scope_1144"
         },
-        "spend_usd": "1135.4",
+        "spend_usd": "1135.40",
         "qualifying_outcomes": 100,
+        "delivery_ids": [
+          "delivery_2048"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 11.35,
+          "value": "11.35",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "rejected_eligible_area_claim_rate",
-          "value": 5.77,
+          "value": "5.77",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 8.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "8",
+          "meets_limit": true,
+          "numerator": 30,
+          "denominator": 520
         }
       }
     ],
-    "creative_recommendations_json": [
-      {
-        "ad_variant_id": "ad_21",
-        "element": "video opening",
-        "proposed_change": "Keep the currently supported ad creative; test only one isolated change before expanding spend.",
-        "reference": "What if you could send a free gift, in secret, to someone special? Look out for a poster near you…",
-        "reason": "Recommendation is limited to evidence available by the cutoff.",
-        "source_id": "ad_21"
-      }
-    ],
-    "comparisons_json": [
-      {
-        "status": "proposed",
-        "comparison_id": null,
-        "arms": [
-          "current creative",
-          "single proposed edit"
-        ],
-        "varied": [
-          "one isolated creative element"
-        ],
-        "held_fixed": [
-          "audience",
-          "placement",
-          "offer",
-          "copy",
-          "CTA",
-          "spend"
-        ],
-        "decision_rule": "Switch only if the edit improves confirmed_eligible_gift_claim and rejected_eligible_area_claim_rate meets <= 8%."
-      }
-    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
     "evidence_refs_json": [
       {
-        "source_id": "case_160",
-        "detail": "cost_per_outcome for confirmed_eligible_gift_claim; budget 135 USD; cutoff 2026-12-13; rejected_eligible_area_claim_rate limit <= 8%"
+        "source_id": "ad_21",
+        "detail": "Creative catalog record for ad_21: ad copy and CTA; asset=media/cadbury/secret-santa-jeff-6s-1654608049659933.mp4."
       },
       {
-        "source_id": "campaign_04",
-        "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+        "source_id": "ad_23",
+        "detail": "Creative catalog record for ad_23: ad copy and CTA; asset=media/cadbury/secret-santa-shushing-santa-10s-4489686971290814.mp4."
+      },
+      {
+        "source_id": "case_160",
+        "detail": "Request objective=cost_per_outcome; budget=135; cutoff=2026-12-13; secondary constraint=rejected_eligible_area_claim_rate <= 8."
       },
       {
         "source_id": "delivery_2047",
-        "detail": "ad_21 delivery in scope scope_1144; 1135.4 USD observed spend"
-      },
-      {
-        "source_id": "outcome-report_4301",
-        "detail": "140 confirmed qualifying outcomes"
-      },
-      {
-        "source_id": "secondary-report_2104",
-        "detail": "19 of 475 settled rejected_eligible_area_claim_rate observations"
+        "detail": "ad_21 delivered in scope_1144 on 2026-12-02; spend=1135.4 USD, clicks=900, impressions=73910."
       },
       {
         "source_id": "delivery_2048",
-        "detail": "ad_23 delivery in scope scope_1144; 1135.4 USD observed spend"
+        "detail": "ad_23 delivered in scope_1144 on 2026-12-02; spend=1135.4 USD, clicks=1647, impressions=76913."
+      },
+      {
+        "source_id": "outcome-report_4301",
+        "detail": "Latest outcome record for ad_21 in scope_1144 as of 2026-12-13; aggregate qualifying outcomes=140, status=confirmed."
       },
       {
         "source_id": "outcome-report_4303",
-        "detail": "100 confirmed qualifying outcomes"
+        "detail": "Latest outcome record for ad_23 in scope_1144 as of 2026-12-13; aggregate qualifying outcomes=100, status=confirmed."
+      },
+      {
+        "source_id": "secondary-report_2104",
+        "detail": "Latest rejected_eligible_area_claim_rate record for ad_21 in scope_1144; counts=19/475, status=confirmed."
       },
       {
         "source_id": "secondary-report_2105",
-        "detail": "30 of 520 settled rejected_eligible_area_claim_rate observations"
+        "detail": "Latest rejected_eligible_area_claim_rate record for ad_23 in scope_1144; counts=30/520, status=confirmed."
       }
     ],
-    "rationale": "Allocate 135 USD across confirmed eligible placements. The plan optimizes cost_per_outcome for confirmed_eligible_gift_claim while requiring rejected_eligible_area_claim_rate <= 8%."
+    "rationale": "Funded ad_21 in scope_1144 for $135.00. Candidate review: selected: confirmed outcome, passing secondary constraint, and supported primary metric. The plan optimizes cost_per_outcome for confirmed_eligible_gift_claim, applies the rejected_eligible_area_claim_rate <= 8% constraint, allocates $135.00, and leaves $0.00 unallocated.",
+    "_trace": {
+      "interpretation": {
+        "minimum_confirmed_outcomes": null,
+        "requires_full_block": false,
+        "max_placements": null,
+        "project_block_outcomes": false,
+        "unit_value_by_ad": {},
+        "interpretation_evidence": {}
+      },
+      "candidate_reasons": {
+        "ad_21@scope_1144": "selected: confirmed outcome, passing secondary constraint, and supported primary metric"
+      },
+      "candidate_delivery_ids": {
+        "ad_21@scope_1144": [
+          "delivery_2047"
+        ],
+        "ad_23@scope_1144": [
+          "delivery_2048"
+        ]
+      },
+      "media_analysis": {},
+      "llm_usage": {
+        "provider": null,
+        "model": null,
+        "model_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": null,
+        "status": "disabled by configuration"
+      }
+    }
   },
   "evaluator": {
     "case_id": "case_160",
@@ -280,7 +288,7 @@
       "total allocation is within the request budget",
       "allocation uses eligible scope scope_1144",
       "allocation is within scope spend limit for scope_1144",
-      "8 distinct evidence source(s) cited"
+      "9 distinct evidence source(s) cited"
     ],
     "failures": []
   }

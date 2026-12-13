@@ -29,7 +29,7 @@
         "scope": {
           "scope_id": "scope_500"
         },
-        "allocation_usd": "160.0"
+        "allocation_usd": "160.00"
       }
     ],
     "decision_metrics": [
@@ -40,21 +40,28 @@
         },
         "spend_usd": "683.04",
         "qualifying_outcomes": 176,
+        "delivery_ids": [
+          "delivery_1075"
+        ],
         "primary": {
-          "name": "net_value_per_historical_ad_dollar",
-          "value": 3.88,
+          "name": "projected_net_value",
+          "value": "57.30",
           "unit": "USD",
-          "status": "confirmed"
+          "status": "projected"
         },
         "secondary": {
           "name": "substitution_rate",
-          "value": 8.0,
+          "value": "8.00",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 10.0,
           "operator": "<=",
-          "meets_limit": true
-        }
+          "limit": "10",
+          "meets_limit": true,
+          "numerator": 52,
+          "denominator": 650
+        },
+        "projected_outcomes": 41,
+        "projection_block_usd": "160.0"
       },
       {
         "ad_variant_id": "ad_82",
@@ -63,57 +70,76 @@
         },
         "spend_usd": "683.04",
         "qualifying_outcomes": 128,
+        "delivery_ids": [
+          "delivery_1076"
+        ],
         "primary": {
-          "name": "net_value_per_historical_ad_dollar",
-          "value": 5.34,
+          "name": "projected_net_value",
+          "value": "89.40",
           "unit": "USD",
-          "status": "confirmed"
+          "status": "projected"
         },
         "secondary": {
           "name": "substitution_rate",
-          "value": 7.23,
+          "value": "7.23",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 10.0,
           "operator": "<=",
-          "meets_limit": true
-        }
+          "limit": "10",
+          "meets_limit": true,
+          "numerator": 48,
+          "denominator": 664
+        },
+        "projected_outcomes": 29,
+        "projection_block_usd": "160.0"
       }
     ],
     "comparisons": []
   },
   "evidence_references": [
     {
-      "source_id": "case_343",
-      "detail": "net_value for fulfilled_eligible_first_grocery_order; budget 160 USD; cutoff 2026-07-03; substitution_rate limit <= 10%"
+      "source_id": "ad-limit_755",
+      "detail": "Signed contribution term for ad_81: Signed account finance terms for this full $160 booking. Contribution is $6.10 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only."
     },
     {
-      "source_id": "campaign_18",
-      "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+      "source_id": "ad-limit_757",
+      "detail": "Signed contribution term for ad_82: Signed account finance terms for this full $160 booking. Contribution is $9.40 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only."
+    },
+    {
+      "source_id": "ad_81",
+      "detail": "Creative catalog record for ad_81: ad copy and CTA; asset=media/amazon/grocery-feeding-a-household-1075967455322605.mp4."
+    },
+    {
+      "source_id": "ad_82",
+      "detail": "Creative catalog record for ad_82: ad copy and CTA; asset=media/amazon/grocery-fiber-staples-1651592216504856.mp4."
+    },
+    {
+      "source_id": "case_343",
+      "detail": "Request objective=net_value; budget=160; cutoff=2026-07-03; secondary constraint=substitution_rate <= 10."
     },
     {
       "source_id": "delivery_1075",
-      "detail": "ad_81 delivery in scope scope_500; 683.04 USD observed spend"
-    },
-    {
-      "source_id": "outcome-report_2230",
-      "detail": "176 confirmed qualifying outcomes"
-    },
-    {
-      "source_id": "secondary-report_1144",
-      "detail": "52 of 650 settled substitution_rate observations"
+      "detail": "ad_81 delivered in scope_500 on 2026-06-20; spend=683.04 USD, clicks=1324, impressions=44410."
     },
     {
       "source_id": "delivery_1076",
-      "detail": "ad_82 delivery in scope scope_500; 683.04 USD observed spend"
+      "detail": "ad_82 delivered in scope_500 on 2026-06-20; spend=683.04 USD, clicks=1628, impressions=41741."
+    },
+    {
+      "source_id": "outcome-report_2230",
+      "detail": "Latest outcome record for ad_81 in scope_500 as of 2026-07-03; aggregate qualifying outcomes=176, status=confirmed."
     },
     {
       "source_id": "outcome-report_2232",
-      "detail": "128 confirmed qualifying outcomes"
+      "detail": "Latest outcome record for ad_82 in scope_500 as of 2026-07-03; aggregate qualifying outcomes=128, status=confirmed."
+    },
+    {
+      "source_id": "secondary-report_1144",
+      "detail": "Latest substitution_rate record for ad_81 in scope_500; counts=52/650, status=confirmed."
     },
     {
       "source_id": "secondary-report_1145",
-      "detail": "48 of 664 settled substitution_rate observations"
+      "detail": "Latest substitution_rate record for ad_82 in scope_500; counts=48/664, status=confirmed."
     }
   ],
   "plan": {
@@ -124,10 +150,10 @@
         "scope": {
           "scope_id": "scope_500"
         },
-        "allocation_usd": "160.0"
+        "allocation_usd": "160.00"
       }
     ],
-    "unallocated_budget_usd": "0.0",
+    "unallocated_budget_usd": "0.00",
     "decision_metrics_json": [
       {
         "ad_variant_id": "ad_81",
@@ -136,21 +162,28 @@
         },
         "spend_usd": "683.04",
         "qualifying_outcomes": 176,
+        "delivery_ids": [
+          "delivery_1075"
+        ],
         "primary": {
-          "name": "net_value_per_historical_ad_dollar",
-          "value": 3.88,
+          "name": "projected_net_value",
+          "value": "57.30",
           "unit": "USD",
-          "status": "confirmed"
+          "status": "projected"
         },
         "secondary": {
           "name": "substitution_rate",
-          "value": 8.0,
+          "value": "8.00",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 10.0,
           "operator": "<=",
-          "meets_limit": true
-        }
+          "limit": "10",
+          "meets_limit": true,
+          "numerator": 52,
+          "denominator": 650
+        },
+        "projected_outcomes": 41,
+        "projection_block_usd": "160.0"
       },
       {
         "ad_variant_id": "ad_82",
@@ -159,69 +192,112 @@
         },
         "spend_usd": "683.04",
         "qualifying_outcomes": 128,
+        "delivery_ids": [
+          "delivery_1076"
+        ],
         "primary": {
-          "name": "net_value_per_historical_ad_dollar",
-          "value": 5.34,
+          "name": "projected_net_value",
+          "value": "89.40",
           "unit": "USD",
-          "status": "confirmed"
+          "status": "projected"
         },
         "secondary": {
           "name": "substitution_rate",
-          "value": 7.23,
+          "value": "7.23",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 10.0,
           "operator": "<=",
-          "meets_limit": true
-        }
+          "limit": "10",
+          "meets_limit": true,
+          "numerator": 48,
+          "denominator": 664
+        },
+        "projected_outcomes": 29,
+        "projection_block_usd": "160.0"
       }
     ],
-    "creative_recommendations_json": [
-      {
-        "ad_variant_id": "ad_82",
-        "element": "video opening",
-        "proposed_change": "Keep the currently supported ad creative; test only one isolated change before expanding spend.",
-        "reference": "Restock the pantry with your first Amazon Grocery order. See which grocery staples are available for delivery where you live.",
-        "reason": "Recommendation is limited to evidence available by the cutoff.",
-        "source_id": "ad_82"
-      }
-    ],
+    "creative_recommendations_json": [],
     "comparisons_json": [],
     "evidence_refs_json": [
       {
-        "source_id": "case_343",
-        "detail": "net_value for fulfilled_eligible_first_grocery_order; budget 160 USD; cutoff 2026-07-03; substitution_rate limit <= 10%"
+        "source_id": "ad-limit_755",
+        "detail": "Signed contribution term for ad_81: Signed account finance terms for this full $160 booking. Contribution is $6.10 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only."
       },
       {
-        "source_id": "campaign_18",
-        "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+        "source_id": "ad-limit_757",
+        "detail": "Signed contribution term for ad_82: Signed account finance terms for this full $160 booking. Contribution is $9.40 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only."
+      },
+      {
+        "source_id": "ad_81",
+        "detail": "Creative catalog record for ad_81: ad copy and CTA; asset=media/amazon/grocery-feeding-a-household-1075967455322605.mp4."
+      },
+      {
+        "source_id": "ad_82",
+        "detail": "Creative catalog record for ad_82: ad copy and CTA; asset=media/amazon/grocery-fiber-staples-1651592216504856.mp4."
+      },
+      {
+        "source_id": "case_343",
+        "detail": "Request objective=net_value; budget=160; cutoff=2026-07-03; secondary constraint=substitution_rate <= 10."
       },
       {
         "source_id": "delivery_1075",
-        "detail": "ad_81 delivery in scope scope_500; 683.04 USD observed spend"
-      },
-      {
-        "source_id": "outcome-report_2230",
-        "detail": "176 confirmed qualifying outcomes"
-      },
-      {
-        "source_id": "secondary-report_1144",
-        "detail": "52 of 650 settled substitution_rate observations"
+        "detail": "ad_81 delivered in scope_500 on 2026-06-20; spend=683.04 USD, clicks=1324, impressions=44410."
       },
       {
         "source_id": "delivery_1076",
-        "detail": "ad_82 delivery in scope scope_500; 683.04 USD observed spend"
+        "detail": "ad_82 delivered in scope_500 on 2026-06-20; spend=683.04 USD, clicks=1628, impressions=41741."
+      },
+      {
+        "source_id": "outcome-report_2230",
+        "detail": "Latest outcome record for ad_81 in scope_500 as of 2026-07-03; aggregate qualifying outcomes=176, status=confirmed."
       },
       {
         "source_id": "outcome-report_2232",
-        "detail": "128 confirmed qualifying outcomes"
+        "detail": "Latest outcome record for ad_82 in scope_500 as of 2026-07-03; aggregate qualifying outcomes=128, status=confirmed."
+      },
+      {
+        "source_id": "secondary-report_1144",
+        "detail": "Latest substitution_rate record for ad_81 in scope_500; counts=52/650, status=confirmed."
       },
       {
         "source_id": "secondary-report_1145",
-        "detail": "48 of 664 settled substitution_rate observations"
+        "detail": "Latest substitution_rate record for ad_82 in scope_500; counts=48/664, status=confirmed."
       }
     ],
-    "rationale": "Allocate 160 USD across confirmed eligible placements. The plan optimizes net_value for fulfilled_eligible_first_grocery_order while requiring substitution_rate <= 10%."
+    "rationale": "Funded ad_82 in scope_500 for $160.00. Candidate review: selected: confirmed outcome, passing secondary constraint, and supported primary metric. The plan optimizes net_value for fulfilled_eligible_first_grocery_order, applies the substitution_rate <= 10% constraint, allocates $160.00, and leaves $0.00 unallocated.",
+    "_trace": {
+      "interpretation": {
+        "minimum_confirmed_outcomes": null,
+        "requires_full_block": true,
+        "max_placements": 1,
+        "project_block_outcomes": true,
+        "unit_value_by_ad": {
+          "__incentive__": "0.80"
+        },
+        "interpretation_evidence": {}
+      },
+      "candidate_reasons": {
+        "ad_82@scope_500": "selected: confirmed outcome, passing secondary constraint, and supported primary metric"
+      },
+      "candidate_delivery_ids": {
+        "ad_81@scope_500": [
+          "delivery_1075"
+        ],
+        "ad_82@scope_500": [
+          "delivery_1076"
+        ]
+      },
+      "media_analysis": {},
+      "llm_usage": {
+        "provider": null,
+        "model": null,
+        "model_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": null,
+        "status": "disabled by configuration"
+      }
+    }
   },
   "evaluator": {
     "case_id": "case_343",
@@ -238,7 +314,7 @@
       "total allocation is within the request budget",
       "allocation uses eligible scope scope_500",
       "allocation is within scope spend limit for scope_500",
-      "8 distinct evidence source(s) cited"
+      "11 distinct evidence source(s) cited"
     ],
     "failures": []
   }

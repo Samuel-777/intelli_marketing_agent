@@ -29,33 +29,10 @@
         "scope": {
           "scope_id": "scope_185"
         },
-        "allocation_usd": "145.0"
+        "allocation_usd": "145.00"
       }
     ],
     "decision_metrics": [
-      {
-        "ad_variant_id": "ad_67",
-        "scope": {
-          "scope_id": "scope_185"
-        },
-        "spend_usd": "584.94",
-        "qualifying_outcomes": 84,
-        "primary": {
-          "name": "cost_per_outcome",
-          "value": 6.96,
-          "unit": "USD",
-          "status": "confirmed"
-        },
-        "secondary": {
-          "name": "stock_related_cancellation_rate",
-          "value": 7.29,
-          "unit": "percent",
-          "status": "confirmed",
-          "limit": 8.0,
-          "operator": "<=",
-          "meets_limit": true
-        }
-      },
       {
         "ad_variant_id": "ad_166",
         "scope": {
@@ -63,26 +40,58 @@
         },
         "spend_usd": "584.94",
         "qualifying_outcomes": 138,
+        "delivery_ids": [
+          "delivery_612"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 4.24,
+          "value": "4.24",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "stock_related_cancellation_rate",
-          "value": 6.6,
+          "value": "6.60",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 8.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "8",
+          "meets_limit": true,
+          "numerator": 42,
+          "denominator": 636
+        }
+      },
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_185"
+        },
+        "spend_usd": "584.94",
+        "qualifying_outcomes": 84,
+        "delivery_ids": [
+          "delivery_611"
+        ],
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": "6.96",
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": "7.29",
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": "8",
+          "meets_limit": true,
+          "numerator": 42,
+          "denominator": 576
         }
       }
     ],
     "comparisons": [
       {
-        "status": "analyzed",
         "comparison_id": "ab-test_415",
         "arms": [
           "arm_01",
@@ -96,42 +105,122 @@
           "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Red Bull control ran on Instagram feed in Greater London on 2026-11-29.",
           "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Red Bull treatment ran on Instagram feed in Greater London on 2026-11-29."
         ],
-        "finding": "Completed comparison ab-test_415 is available by 2026-12-19; inspect arm outcomes before changing the rollout."
+        "arm_results": [
+          {
+            "arm_id": "arm_01",
+            "delivery_ids": [
+              "delivery_611"
+            ],
+            "status": "ready",
+            "outcome_status": "confirmed",
+            "secondary_status": "confirmed",
+            "qualifying_outcomes": 84,
+            "clicks": 2006,
+            "impressions": 45627,
+            "spend_usd": "584.94",
+            "cost_per_outcome_usd": "6.963571428571428571428571429",
+            "outcome_rate": 0.04187437686939183,
+            "secondary_numerator": 42,
+            "secondary_denominator": 576,
+            "secondary_rate_pct": "7.291666666666666666666666667",
+            "secondary_meets_limit": true,
+            "report_ids": [
+              "outcome-report_1278",
+              "secondary-report_703"
+            ],
+            "outcome_rate_ci_95": [
+              0.033949389958194055,
+              0.051550617053067814
+            ]
+          },
+          {
+            "arm_id": "arm_02",
+            "delivery_ids": [
+              "delivery_612"
+            ],
+            "status": "ready",
+            "outcome_status": "confirmed",
+            "secondary_status": "confirmed",
+            "qualifying_outcomes": 138,
+            "clicks": 2433,
+            "impressions": 45627,
+            "spend_usd": "584.94",
+            "cost_per_outcome_usd": "4.238695652173913043478260870",
+            "outcome_rate": 0.05672009864364982,
+            "secondary_numerator": 42,
+            "secondary_denominator": 636,
+            "secondary_rate_pct": "6.603773584905660377358490566",
+            "secondary_meets_limit": true,
+            "report_ids": [
+              "outcome-report_1280",
+              "secondary-report_704"
+            ],
+            "outcome_rate_ci_95": [
+              0.04820852495095859,
+              0.06662925319326381
+            ]
+          }
+        ],
+        "status": "analyzed",
+        "sample_adequacy": {
+          "adequate": true,
+          "minimum_clicks_per_arm": 30,
+          "observed_minimum_clicks": 2006
+        },
+        "absolute_lift": 0.01484572177425799,
+        "absolute_lift_ci_95": [
+          0.0019586541939936863,
+          0.027534171696561013
+        ],
+        "relative_lift": 0.35452997475192294,
+        "p_value_two_sided": 0.026671488859333223,
+        "statistically_significant_at_0_05": true,
+        "significance_test": "two-sided Fisher exact test",
+        "difference_interval": "95% Newcombe-Wilson interval",
+        "finding": "Outcome rate per click was 0.0419 for arm_01 and 0.0567 for arm_02; absolute lift (second minus first) 0.0148, 95% CI [0.0020, 0.0275], two-sided p=0.02667. The difference is statistically significant; interpret it alongside cost and the secondary limit."
       }
     ]
   },
   "evidence_references": [
     {
-      "source_id": "case_415",
-      "detail": "cost_per_outcome for fulfilled_featured_multipack_order; budget 145 USD; cutoff 2026-12-19; stock_related_cancellation_rate limit <= 8%"
+      "source_id": "ab-test_415",
+      "detail": "Completed comparison assignments and analysis status analyzed as of 2026-12-19."
     },
     {
-      "source_id": "campaign_15",
-      "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+      "source_id": "ad_166",
+      "detail": "Creative catalog record for ad_166: ad copy and CTA; asset=media/red-bull/festive-plans-1-1141689365129194.mp4."
+    },
+    {
+      "source_id": "ad_67",
+      "detail": "Creative catalog record for ad_67: ad copy and CTA; asset=media/red-bull/festive-plans-1-1141689365129194.mp4."
+    },
+    {
+      "source_id": "case_415",
+      "detail": "Request objective=cost_per_outcome; budget=145; cutoff=2026-12-19; secondary constraint=stock_related_cancellation_rate <= 8."
     },
     {
       "source_id": "delivery_611",
-      "detail": "ad_67 delivery in scope scope_185; 584.94 USD observed spend"
-    },
-    {
-      "source_id": "outcome-report_1278",
-      "detail": "84 confirmed qualifying outcomes"
-    },
-    {
-      "source_id": "secondary-report_703",
-      "detail": "42 of 576 settled stock_related_cancellation_rate observations"
+      "detail": "ad_67 delivered in scope_185 on 2026-11-29; spend=584.94 USD, clicks=2006, impressions=45627."
     },
     {
       "source_id": "delivery_612",
-      "detail": "ad_166 delivery in scope scope_185; 584.94 USD observed spend"
+      "detail": "ad_166 delivered in scope_185 on 2026-11-29; spend=584.94 USD, clicks=2433, impressions=45627."
+    },
+    {
+      "source_id": "outcome-report_1278",
+      "detail": "Latest outcome record for ad_67 in scope_185 as of 2026-12-19; aggregate qualifying outcomes=84, status=confirmed."
     },
     {
       "source_id": "outcome-report_1280",
-      "detail": "138 confirmed qualifying outcomes"
+      "detail": "Latest outcome record for ad_166 in scope_185 as of 2026-12-19; aggregate qualifying outcomes=138, status=confirmed."
+    },
+    {
+      "source_id": "secondary-report_703",
+      "detail": "Latest stock_related_cancellation_rate record for ad_67 in scope_185; counts=42/576, status=confirmed."
     },
     {
       "source_id": "secondary-report_704",
-      "detail": "42 of 636 settled stock_related_cancellation_rate observations"
+      "detail": "Latest stock_related_cancellation_rate record for ad_166 in scope_185; counts=42/636, status=confirmed."
     }
   ],
   "plan": {
@@ -142,34 +231,11 @@
         "scope": {
           "scope_id": "scope_185"
         },
-        "allocation_usd": "145.0"
+        "allocation_usd": "145.00"
       }
     ],
-    "unallocated_budget_usd": "0.0",
+    "unallocated_budget_usd": "0.00",
     "decision_metrics_json": [
-      {
-        "ad_variant_id": "ad_67",
-        "scope": {
-          "scope_id": "scope_185"
-        },
-        "spend_usd": "584.94",
-        "qualifying_outcomes": 84,
-        "primary": {
-          "name": "cost_per_outcome",
-          "value": 6.96,
-          "unit": "USD",
-          "status": "confirmed"
-        },
-        "secondary": {
-          "name": "stock_related_cancellation_rate",
-          "value": 7.29,
-          "unit": "percent",
-          "status": "confirmed",
-          "limit": 8.0,
-          "operator": "<=",
-          "meets_limit": true
-        }
-      },
       {
         "ad_variant_id": "ad_166",
         "scope": {
@@ -177,36 +243,59 @@
         },
         "spend_usd": "584.94",
         "qualifying_outcomes": 138,
+        "delivery_ids": [
+          "delivery_612"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 4.24,
+          "value": "4.24",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "stock_related_cancellation_rate",
-          "value": 6.6,
+          "value": "6.60",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 8.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "8",
+          "meets_limit": true,
+          "numerator": 42,
+          "denominator": 636
+        }
+      },
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_185"
+        },
+        "spend_usd": "584.94",
+        "qualifying_outcomes": 84,
+        "delivery_ids": [
+          "delivery_611"
+        ],
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": "6.96",
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": "7.29",
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": "8",
+          "meets_limit": true,
+          "numerator": 42,
+          "denominator": 576
         }
       }
     ],
-    "creative_recommendations_json": [
-      {
-        "ad_variant_id": "ad_166",
-        "element": "video opening",
-        "proposed_change": "Keep the currently supported ad creative; test only one isolated change before expanding spend.",
-        "reference": "Check participating retailers for the featured multipack before the holidays.\nGetting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.",
-        "reason": "Recommendation is limited to evidence available by the cutoff.",
-        "source_id": "ad_166"
-      }
-    ],
+    "creative_recommendations_json": [],
     "comparisons_json": [
       {
-        "status": "analyzed",
         "comparison_id": "ab-test_415",
         "arms": [
           "arm_01",
@@ -220,44 +309,155 @@
           "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Red Bull control ran on Instagram feed in Greater London on 2026-11-29.",
           "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Red Bull treatment ran on Instagram feed in Greater London on 2026-11-29."
         ],
-        "finding": "Completed comparison ab-test_415 is available by 2026-12-19; inspect arm outcomes before changing the rollout."
+        "arm_results": [
+          {
+            "arm_id": "arm_01",
+            "delivery_ids": [
+              "delivery_611"
+            ],
+            "status": "ready",
+            "outcome_status": "confirmed",
+            "secondary_status": "confirmed",
+            "qualifying_outcomes": 84,
+            "clicks": 2006,
+            "impressions": 45627,
+            "spend_usd": "584.94",
+            "cost_per_outcome_usd": "6.963571428571428571428571429",
+            "outcome_rate": 0.04187437686939183,
+            "secondary_numerator": 42,
+            "secondary_denominator": 576,
+            "secondary_rate_pct": "7.291666666666666666666666667",
+            "secondary_meets_limit": true,
+            "report_ids": [
+              "outcome-report_1278",
+              "secondary-report_703"
+            ],
+            "outcome_rate_ci_95": [
+              0.033949389958194055,
+              0.051550617053067814
+            ]
+          },
+          {
+            "arm_id": "arm_02",
+            "delivery_ids": [
+              "delivery_612"
+            ],
+            "status": "ready",
+            "outcome_status": "confirmed",
+            "secondary_status": "confirmed",
+            "qualifying_outcomes": 138,
+            "clicks": 2433,
+            "impressions": 45627,
+            "spend_usd": "584.94",
+            "cost_per_outcome_usd": "4.238695652173913043478260870",
+            "outcome_rate": 0.05672009864364982,
+            "secondary_numerator": 42,
+            "secondary_denominator": 636,
+            "secondary_rate_pct": "6.603773584905660377358490566",
+            "secondary_meets_limit": true,
+            "report_ids": [
+              "outcome-report_1280",
+              "secondary-report_704"
+            ],
+            "outcome_rate_ci_95": [
+              0.04820852495095859,
+              0.06662925319326381
+            ]
+          }
+        ],
+        "status": "analyzed",
+        "sample_adequacy": {
+          "adequate": true,
+          "minimum_clicks_per_arm": 30,
+          "observed_minimum_clicks": 2006
+        },
+        "absolute_lift": 0.01484572177425799,
+        "absolute_lift_ci_95": [
+          0.0019586541939936863,
+          0.027534171696561013
+        ],
+        "relative_lift": 0.35452997475192294,
+        "p_value_two_sided": 0.026671488859333223,
+        "statistically_significant_at_0_05": true,
+        "significance_test": "two-sided Fisher exact test",
+        "difference_interval": "95% Newcombe-Wilson interval",
+        "finding": "Outcome rate per click was 0.0419 for arm_01 and 0.0567 for arm_02; absolute lift (second minus first) 0.0148, 95% CI [0.0020, 0.0275], two-sided p=0.02667. The difference is statistically significant; interpret it alongside cost and the secondary limit."
       }
     ],
     "evidence_refs_json": [
       {
-        "source_id": "case_415",
-        "detail": "cost_per_outcome for fulfilled_featured_multipack_order; budget 145 USD; cutoff 2026-12-19; stock_related_cancellation_rate limit <= 8%"
+        "source_id": "ab-test_415",
+        "detail": "Completed comparison assignments and analysis status analyzed as of 2026-12-19."
       },
       {
-        "source_id": "campaign_15",
-        "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+        "source_id": "ad_166",
+        "detail": "Creative catalog record for ad_166: ad copy and CTA; asset=media/red-bull/festive-plans-1-1141689365129194.mp4."
+      },
+      {
+        "source_id": "ad_67",
+        "detail": "Creative catalog record for ad_67: ad copy and CTA; asset=media/red-bull/festive-plans-1-1141689365129194.mp4."
+      },
+      {
+        "source_id": "case_415",
+        "detail": "Request objective=cost_per_outcome; budget=145; cutoff=2026-12-19; secondary constraint=stock_related_cancellation_rate <= 8."
       },
       {
         "source_id": "delivery_611",
-        "detail": "ad_67 delivery in scope scope_185; 584.94 USD observed spend"
-      },
-      {
-        "source_id": "outcome-report_1278",
-        "detail": "84 confirmed qualifying outcomes"
-      },
-      {
-        "source_id": "secondary-report_703",
-        "detail": "42 of 576 settled stock_related_cancellation_rate observations"
+        "detail": "ad_67 delivered in scope_185 on 2026-11-29; spend=584.94 USD, clicks=2006, impressions=45627."
       },
       {
         "source_id": "delivery_612",
-        "detail": "ad_166 delivery in scope scope_185; 584.94 USD observed spend"
+        "detail": "ad_166 delivered in scope_185 on 2026-11-29; spend=584.94 USD, clicks=2433, impressions=45627."
+      },
+      {
+        "source_id": "outcome-report_1278",
+        "detail": "Latest outcome record for ad_67 in scope_185 as of 2026-12-19; aggregate qualifying outcomes=84, status=confirmed."
       },
       {
         "source_id": "outcome-report_1280",
-        "detail": "138 confirmed qualifying outcomes"
+        "detail": "Latest outcome record for ad_166 in scope_185 as of 2026-12-19; aggregate qualifying outcomes=138, status=confirmed."
+      },
+      {
+        "source_id": "secondary-report_703",
+        "detail": "Latest stock_related_cancellation_rate record for ad_67 in scope_185; counts=42/576, status=confirmed."
       },
       {
         "source_id": "secondary-report_704",
-        "detail": "42 of 636 settled stock_related_cancellation_rate observations"
+        "detail": "Latest stock_related_cancellation_rate record for ad_166 in scope_185; counts=42/636, status=confirmed."
       }
     ],
-    "rationale": "Allocate 145 USD across confirmed eligible placements. The plan optimizes cost_per_outcome for fulfilled_featured_multipack_order while requiring stock_related_cancellation_rate <= 8%."
+    "rationale": "Funded ad_166 in scope_185 for $145.00. Candidate review: selected: confirmed outcome, passing secondary constraint, and supported primary metric. The plan optimizes cost_per_outcome for fulfilled_featured_multipack_order, applies the stock_related_cancellation_rate <= 8% constraint, allocates $145.00, and leaves $0.00 unallocated.",
+    "_trace": {
+      "interpretation": {
+        "minimum_confirmed_outcomes": null,
+        "requires_full_block": false,
+        "max_placements": null,
+        "project_block_outcomes": false,
+        "unit_value_by_ad": {},
+        "interpretation_evidence": {}
+      },
+      "candidate_reasons": {
+        "ad_166@scope_185": "selected: confirmed outcome, passing secondary constraint, and supported primary metric"
+      },
+      "candidate_delivery_ids": {
+        "ad_166@scope_185": [
+          "delivery_612"
+        ],
+        "ad_67@scope_185": [
+          "delivery_611"
+        ]
+      },
+      "media_analysis": {},
+      "llm_usage": {
+        "provider": null,
+        "model": null,
+        "model_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": null,
+        "status": "disabled by configuration"
+      }
+    }
   },
   "evaluator": {
     "case_id": "case_415",
@@ -274,7 +474,7 @@
       "total allocation is within the request budget",
       "allocation uses eligible scope scope_185",
       "allocation is within scope spend limit for scope_185",
-      "8 distinct evidence source(s) cited"
+      "10 distinct evidence source(s) cited"
     ],
     "failures": []
   }

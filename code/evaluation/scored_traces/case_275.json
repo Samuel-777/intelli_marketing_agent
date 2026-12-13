@@ -29,7 +29,7 @@
         "scope": {
           "scope_id": "scope_257"
         },
-        "allocation_usd": "130.0"
+        "allocation_usd": "130.00"
       }
     ],
     "decision_metrics": [
@@ -38,22 +38,27 @@
         "scope": {
           "scope_id": "scope_257"
         },
-        "spend_usd": "120.0",
+        "spend_usd": "120.00",
         "qualifying_outcomes": 12,
+        "delivery_ids": [
+          "delivery_719"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 10.0,
+          "value": "10.00",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "dealer_no_show_rate",
-          "value": 33.33,
+          "value": "33.33",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 18.0,
           "operator": "<=",
-          "meets_limit": false
+          "limit": "18",
+          "meets_limit": false,
+          "numerator": 6,
+          "denominator": 18
         }
       },
       {
@@ -61,80 +66,68 @@
         "scope": {
           "scope_id": "scope_257"
         },
-        "spend_usd": "120.0",
+        "spend_usd": "120.00",
         "qualifying_outcomes": 19,
+        "delivery_ids": [
+          "delivery_720"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 6.32,
+          "value": "6.32",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "dealer_no_show_rate",
-          "value": 13.64,
+          "value": "13.64",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 18.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "18",
+          "meets_limit": true,
+          "numerator": 3,
+          "denominator": 22
         }
       }
     ],
-    "comparisons": [
-      {
-        "status": "proposed",
-        "comparison_id": null,
-        "arms": [
-          "current creative",
-          "single proposed edit"
-        ],
-        "varied": [
-          "one isolated creative element"
-        ],
-        "held_fixed": [
-          "audience",
-          "placement",
-          "offer",
-          "copy",
-          "CTA",
-          "spend"
-        ],
-        "decision_rule": "Switch only if the edit improves attended_eligible_kangoo_e_tech_test_drive and dealer_no_show_rate meets <= 18%."
-      }
-    ]
+    "comparisons": []
   },
   "evidence_references": [
     {
-      "source_id": "case_275",
-      "detail": "cost_per_outcome for attended_eligible_kangoo_e_tech_test_drive; budget 155 USD; cutoff 2026-04-26; dealer_no_show_rate limit <= 18%"
+      "source_id": "ad_75",
+      "detail": "Creative catalog record for ad_75: ad copy and CTA; asset=media/renault/discover-kangoo-28046608111677272.jpg."
     },
     {
-      "source_id": "campaign_17",
-      "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+      "source_id": "ad_76",
+      "detail": "Creative catalog record for ad_76: ad copy and CTA; asset=media/renault/kangoo-electric-test-drive-958576530566999.jpg."
+    },
+    {
+      "source_id": "case_275",
+      "detail": "Request objective=cost_per_outcome; budget=155; cutoff=2026-04-26; secondary constraint=dealer_no_show_rate <= 18."
     },
     {
       "source_id": "delivery_719",
-      "detail": "ad_75 delivery in scope scope_257; 120 USD observed spend"
-    },
-    {
-      "source_id": "outcome-report_1494",
-      "detail": "12 confirmed qualifying outcomes"
-    },
-    {
-      "source_id": "secondary-report_816",
-      "detail": "6 of 18 settled dealer_no_show_rate observations"
+      "detail": "ad_75 delivered in scope_257 on 2026-04-20; spend=120.0 USD, clicks=270, impressions=9000."
     },
     {
       "source_id": "delivery_720",
-      "detail": "ad_76 delivery in scope scope_257; 120 USD observed spend"
+      "detail": "ad_76 delivered in scope_257 on 2026-04-20; spend=120.0 USD, clicks=168, impressions=8400."
+    },
+    {
+      "source_id": "outcome-report_1494",
+      "detail": "Latest outcome record for ad_75 in scope_257 as of 2026-04-26; aggregate qualifying outcomes=12, status=confirmed."
     },
     {
       "source_id": "outcome-report_1496",
-      "detail": "19 confirmed qualifying outcomes"
+      "detail": "Latest outcome record for ad_76 in scope_257 as of 2026-04-26; aggregate qualifying outcomes=19, status=confirmed."
+    },
+    {
+      "source_id": "secondary-report_816",
+      "detail": "Latest dealer_no_show_rate record for ad_75 in scope_257; counts=6/18, status=confirmed."
     },
     {
       "source_id": "secondary-report_817",
-      "detail": "3 of 22 settled dealer_no_show_rate observations"
+      "detail": "Latest dealer_no_show_rate record for ad_76 in scope_257; counts=3/22, status=confirmed."
     }
   ],
   "plan": {
@@ -145,32 +138,37 @@
         "scope": {
           "scope_id": "scope_257"
         },
-        "allocation_usd": "130.0"
+        "allocation_usd": "130.00"
       }
     ],
-    "unallocated_budget_usd": "25.0",
+    "unallocated_budget_usd": "25.00",
     "decision_metrics_json": [
       {
         "ad_variant_id": "ad_75",
         "scope": {
           "scope_id": "scope_257"
         },
-        "spend_usd": "120.0",
+        "spend_usd": "120.00",
         "qualifying_outcomes": 12,
+        "delivery_ids": [
+          "delivery_719"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 10.0,
+          "value": "10.00",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "dealer_no_show_rate",
-          "value": 33.33,
+          "value": "33.33",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 18.0,
           "operator": "<=",
-          "meets_limit": false
+          "limit": "18",
+          "meets_limit": false,
+          "numerator": 6,
+          "denominator": 18
         }
       },
       {
@@ -178,92 +176,103 @@
         "scope": {
           "scope_id": "scope_257"
         },
-        "spend_usd": "120.0",
+        "spend_usd": "120.00",
         "qualifying_outcomes": 19,
+        "delivery_ids": [
+          "delivery_720"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 6.32,
+          "value": "6.32",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "dealer_no_show_rate",
-          "value": 13.64,
+          "value": "13.64",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 18.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "18",
+          "meets_limit": true,
+          "numerator": 3,
+          "denominator": 22
         }
       }
     ],
-    "creative_recommendations_json": [
-      {
-        "ad_variant_id": "ad_76",
-        "element": "headline or copy",
-        "proposed_change": "Keep the currently supported ad creative; test only one isolated change before expanding spend.",
-        "reference": "Run a small fleet? Book a Kangoo E-Tech electric test drive with a participating Renault dealer and see how it fits your workday.",
-        "reason": "Recommendation is limited to evidence available by the cutoff.",
-        "source_id": "ad_76"
-      }
-    ],
-    "comparisons_json": [
-      {
-        "status": "proposed",
-        "comparison_id": null,
-        "arms": [
-          "current creative",
-          "single proposed edit"
-        ],
-        "varied": [
-          "one isolated creative element"
-        ],
-        "held_fixed": [
-          "audience",
-          "placement",
-          "offer",
-          "copy",
-          "CTA",
-          "spend"
-        ],
-        "decision_rule": "Switch only if the edit improves attended_eligible_kangoo_e_tech_test_drive and dealer_no_show_rate meets <= 18%."
-      }
-    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
     "evidence_refs_json": [
       {
-        "source_id": "case_275",
-        "detail": "cost_per_outcome for attended_eligible_kangoo_e_tech_test_drive; budget 155 USD; cutoff 2026-04-26; dealer_no_show_rate limit <= 18%"
+        "source_id": "ad_75",
+        "detail": "Creative catalog record for ad_75: ad copy and CTA; asset=media/renault/discover-kangoo-28046608111677272.jpg."
       },
       {
-        "source_id": "campaign_17",
-        "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+        "source_id": "ad_76",
+        "detail": "Creative catalog record for ad_76: ad copy and CTA; asset=media/renault/kangoo-electric-test-drive-958576530566999.jpg."
+      },
+      {
+        "source_id": "case_275",
+        "detail": "Request objective=cost_per_outcome; budget=155; cutoff=2026-04-26; secondary constraint=dealer_no_show_rate <= 18."
       },
       {
         "source_id": "delivery_719",
-        "detail": "ad_75 delivery in scope scope_257; 120 USD observed spend"
-      },
-      {
-        "source_id": "outcome-report_1494",
-        "detail": "12 confirmed qualifying outcomes"
-      },
-      {
-        "source_id": "secondary-report_816",
-        "detail": "6 of 18 settled dealer_no_show_rate observations"
+        "detail": "ad_75 delivered in scope_257 on 2026-04-20; spend=120.0 USD, clicks=270, impressions=9000."
       },
       {
         "source_id": "delivery_720",
-        "detail": "ad_76 delivery in scope scope_257; 120 USD observed spend"
+        "detail": "ad_76 delivered in scope_257 on 2026-04-20; spend=120.0 USD, clicks=168, impressions=8400."
+      },
+      {
+        "source_id": "outcome-report_1494",
+        "detail": "Latest outcome record for ad_75 in scope_257 as of 2026-04-26; aggregate qualifying outcomes=12, status=confirmed."
       },
       {
         "source_id": "outcome-report_1496",
-        "detail": "19 confirmed qualifying outcomes"
+        "detail": "Latest outcome record for ad_76 in scope_257 as of 2026-04-26; aggregate qualifying outcomes=19, status=confirmed."
+      },
+      {
+        "source_id": "secondary-report_816",
+        "detail": "Latest dealer_no_show_rate record for ad_75 in scope_257; counts=6/18, status=confirmed."
       },
       {
         "source_id": "secondary-report_817",
-        "detail": "3 of 22 settled dealer_no_show_rate observations"
+        "detail": "Latest dealer_no_show_rate record for ad_76 in scope_257; counts=3/22, status=confirmed."
       }
     ],
-    "rationale": "Allocate 130 USD across confirmed eligible placements. The plan optimizes cost_per_outcome for attended_eligible_kangoo_e_tech_test_drive while requiring dealer_no_show_rate <= 18%."
+    "rationale": "Funded ad_76 in scope_257 for $130.00. Candidate review: secondary constraint is not established as passing; selected: confirmed outcome, passing secondary constraint, and supported primary metric. The plan optimizes cost_per_outcome for attended_eligible_kangoo_e_tech_test_drive, applies the dealer_no_show_rate <= 18% constraint, allocates $130.00, and leaves $25.00 unallocated.",
+    "_trace": {
+      "interpretation": {
+        "minimum_confirmed_outcomes": null,
+        "requires_full_block": false,
+        "max_placements": null,
+        "project_block_outcomes": false,
+        "unit_value_by_ad": {},
+        "interpretation_evidence": {}
+      },
+      "candidate_reasons": {
+        "ad_75@scope_257": "secondary constraint is not established as passing",
+        "ad_76@scope_257": "selected: confirmed outcome, passing secondary constraint, and supported primary metric"
+      },
+      "candidate_delivery_ids": {
+        "ad_75@scope_257": [
+          "delivery_719"
+        ],
+        "ad_76@scope_257": [
+          "delivery_720"
+        ]
+      },
+      "media_analysis": {},
+      "llm_usage": {
+        "provider": null,
+        "model": null,
+        "model_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": null,
+        "status": "disabled by configuration"
+      }
+    }
   },
   "evaluator": {
     "case_id": "case_275",
@@ -280,7 +289,7 @@
       "total allocation is within the request budget",
       "allocation uses eligible scope scope_257",
       "allocation is within scope spend limit for scope_257",
-      "8 distinct evidence source(s) cited"
+      "9 distinct evidence source(s) cited"
     ],
     "failures": []
   }

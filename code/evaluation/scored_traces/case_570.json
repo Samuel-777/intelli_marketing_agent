@@ -25,37 +25,14 @@
     "secondary_limit_pct": "10",
     "allocations": [
       {
-        "ad_variant_id": "ad_13",
+        "ad_variant_id": "ad_12",
         "scope": {
           "scope_id": "scope_1335"
         },
-        "allocation_usd": "130.0"
+        "allocation_usd": "130.00"
       }
     ],
     "decision_metrics": [
-      {
-        "ad_variant_id": "ad_13",
-        "scope": {
-          "scope_id": "scope_1335"
-        },
-        "spend_usd": "732.08",
-        "qualifying_outcomes": 104,
-        "primary": {
-          "name": "cost_per_outcome",
-          "value": 7.04,
-          "unit": "USD",
-          "status": "confirmed"
-        },
-        "secondary": {
-          "name": "seven_day_uninstall_rate",
-          "value": 7.84,
-          "unit": "percent",
-          "status": "confirmed",
-          "limit": 10.0,
-          "operator": "<=",
-          "meets_limit": true
-        }
-      },
       {
         "ad_variant_id": "ad_12",
         "scope": {
@@ -63,116 +40,117 @@
         },
         "spend_usd": "732.08",
         "qualifying_outcomes": 104,
+        "delivery_ids": [
+          "delivery_2313"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 7.04,
+          "value": "7.04",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "seven_day_uninstall_rate",
-          "value": 6.52,
+          "value": "6.52",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 10.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "10",
+          "meets_limit": true,
+          "numerator": 21,
+          "denominator": 322
+        }
+      },
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_1335"
+        },
+        "spend_usd": "732.08",
+        "qualifying_outcomes": 104,
+        "delivery_ids": [
+          "delivery_2312"
+        ],
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": "7.04",
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": "7.84",
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": "10",
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 306
         }
       }
     ],
-    "comparisons": [
-      {
-        "status": "proposed",
-        "comparison_id": null,
-        "arms": [
-          "current creative",
-          "single proposed edit"
-        ],
-        "varied": [
-          "one isolated creative element"
-        ],
-        "held_fixed": [
-          "audience",
-          "placement",
-          "offer",
-          "copy",
-          "CTA",
-          "spend"
-        ],
-        "decision_rule": "Switch only if the edit improves first_fulfilled_attributed_app_order and seven_day_uninstall_rate meets <= 10%."
-      }
-    ]
+    "comparisons": []
   },
   "evidence_references": [
     {
-      "source_id": "case_570",
-      "detail": "cost_per_outcome for first_fulfilled_attributed_app_order; budget 130 USD; cutoff 2026-06-04; seven_day_uninstall_rate limit <= 10%"
+      "source_id": "ad-limit_632",
+      "detail": "Effective ad/scope cap for ad_12 in scope_1335: 130.0 USD; Inventory confirmed a caption-only placement. Show the pickup-time promise in copy with Install Now and send no attached image or video."
     },
     {
-      "source_id": "campaign_03",
-      "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+      "source_id": "ad-limit_635",
+      "detail": "Effective ad/scope cap for ad_13 in scope_1335: 130.0 USD; Cross-check this unit against the same placement sign-off. Inventory confirmed a caption-only placement. Show the pickup-time promise in copy with Install Now and send no attached image or video."
+    },
+    {
+      "source_id": "ad_12",
+      "detail": "Creative catalog record for ad_12: ad copy and CTA; asset=not attached."
+    },
+    {
+      "source_id": "ad_13",
+      "detail": "Creative catalog record for ad_13: ad copy and CTA; asset=media/starbucks/scheduled-pickup-1094349916323568.mp4."
+    },
+    {
+      "source_id": "case_570",
+      "detail": "Request objective=cost_per_outcome; budget=130; cutoff=2026-06-04; secondary constraint=seven_day_uninstall_rate <= 10."
     },
     {
       "source_id": "delivery_2312",
-      "detail": "ad_13 delivery in scope scope_1335; 732.08 USD observed spend"
-    },
-    {
-      "source_id": "outcome-report_4857",
-      "detail": "104 confirmed qualifying outcomes"
-    },
-    {
-      "source_id": "secondary-report_2329",
-      "detail": "24 of 306 settled seven_day_uninstall_rate observations"
+      "detail": "ad_13 delivered in scope_1335 on 2026-04-19; spend=732.08 USD, clicks=1345, impressions=53830."
     },
     {
       "source_id": "delivery_2313",
-      "detail": "ad_12 delivery in scope scope_1335; 732.08 USD observed spend"
+      "detail": "ad_12 delivered in scope_1335 on 2026-04-19; spend=732.08 USD, clicks=1266, impressions=56746."
+    },
+    {
+      "source_id": "outcome-report_4857",
+      "detail": "Latest outcome record for ad_13 in scope_1335 as of 2026-06-04; aggregate qualifying outcomes=104, status=confirmed."
     },
     {
       "source_id": "outcome-report_4859",
-      "detail": "104 confirmed qualifying outcomes"
+      "detail": "Latest outcome record for ad_12 in scope_1335 as of 2026-06-04; aggregate qualifying outcomes=104, status=confirmed."
+    },
+    {
+      "source_id": "secondary-report_2329",
+      "detail": "Latest seven_day_uninstall_rate record for ad_13 in scope_1335; counts=24/306, status=confirmed."
     },
     {
       "source_id": "secondary-report_2330",
-      "detail": "21 of 322 settled seven_day_uninstall_rate observations"
+      "detail": "Latest seven_day_uninstall_rate record for ad_12 in scope_1335; counts=21/322, status=confirmed."
     }
   ],
   "plan": {
     "case_id": "case_570",
     "allocations_json": [
       {
-        "ad_variant_id": "ad_13",
+        "ad_variant_id": "ad_12",
         "scope": {
           "scope_id": "scope_1335"
         },
-        "allocation_usd": "130.0"
+        "allocation_usd": "130.00"
       }
     ],
-    "unallocated_budget_usd": "0.0",
+    "unallocated_budget_usd": "0.00",
     "decision_metrics_json": [
-      {
-        "ad_variant_id": "ad_13",
-        "scope": {
-          "scope_id": "scope_1335"
-        },
-        "spend_usd": "732.08",
-        "qualifying_outcomes": 104,
-        "primary": {
-          "name": "cost_per_outcome",
-          "value": 7.04,
-          "unit": "USD",
-          "status": "confirmed"
-        },
-        "secondary": {
-          "name": "seven_day_uninstall_rate",
-          "value": 7.84,
-          "unit": "percent",
-          "status": "confirmed",
-          "limit": 10.0,
-          "operator": "<=",
-          "meets_limit": true
-        }
-      },
       {
         "ad_variant_id": "ad_12",
         "scope": {
@@ -180,90 +158,136 @@
         },
         "spend_usd": "732.08",
         "qualifying_outcomes": 104,
+        "delivery_ids": [
+          "delivery_2313"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 7.04,
+          "value": "7.04",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "seven_day_uninstall_rate",
-          "value": 6.52,
+          "value": "6.52",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 10.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "10",
+          "meets_limit": true,
+          "numerator": 21,
+          "denominator": 322
+        }
+      },
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_1335"
+        },
+        "spend_usd": "732.08",
+        "qualifying_outcomes": 104,
+        "delivery_ids": [
+          "delivery_2312"
+        ],
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": "7.04",
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": "7.84",
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": "10",
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 306
         }
       }
     ],
-    "creative_recommendations_json": [
-      {
-        "ad_variant_id": "ad_13",
-        "element": "video opening",
-        "proposed_change": "Keep the currently supported ad creative; test only one isolated change before expanding spend.",
-        "reference": "On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.",
-        "reason": "Recommendation is limited to evidence available by the cutoff.",
-        "source_id": "ad_13"
-      }
-    ],
-    "comparisons_json": [
-      {
-        "status": "proposed",
-        "comparison_id": null,
-        "arms": [
-          "current creative",
-          "single proposed edit"
-        ],
-        "varied": [
-          "one isolated creative element"
-        ],
-        "held_fixed": [
-          "audience",
-          "placement",
-          "offer",
-          "copy",
-          "CTA",
-          "spend"
-        ],
-        "decision_rule": "Switch only if the edit improves first_fulfilled_attributed_app_order and seven_day_uninstall_rate meets <= 10%."
-      }
-    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
     "evidence_refs_json": [
       {
-        "source_id": "case_570",
-        "detail": "cost_per_outcome for first_fulfilled_attributed_app_order; budget 130 USD; cutoff 2026-06-04; seven_day_uninstall_rate limit <= 10%"
+        "source_id": "ad-limit_632",
+        "detail": "Effective ad/scope cap for ad_12 in scope_1335: 130.0 USD; Inventory confirmed a caption-only placement. Show the pickup-time promise in copy with Install Now and send no attached image or video."
       },
       {
-        "source_id": "campaign_03",
-        "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+        "source_id": "ad-limit_635",
+        "detail": "Effective ad/scope cap for ad_13 in scope_1335: 130.0 USD; Cross-check this unit against the same placement sign-off. Inventory confirmed a caption-only placement. Show the pickup-time promise in copy with Install Now and send no attached image or video."
+      },
+      {
+        "source_id": "ad_12",
+        "detail": "Creative catalog record for ad_12: ad copy and CTA; asset=not attached."
+      },
+      {
+        "source_id": "ad_13",
+        "detail": "Creative catalog record for ad_13: ad copy and CTA; asset=media/starbucks/scheduled-pickup-1094349916323568.mp4."
+      },
+      {
+        "source_id": "case_570",
+        "detail": "Request objective=cost_per_outcome; budget=130; cutoff=2026-06-04; secondary constraint=seven_day_uninstall_rate <= 10."
       },
       {
         "source_id": "delivery_2312",
-        "detail": "ad_13 delivery in scope scope_1335; 732.08 USD observed spend"
-      },
-      {
-        "source_id": "outcome-report_4857",
-        "detail": "104 confirmed qualifying outcomes"
-      },
-      {
-        "source_id": "secondary-report_2329",
-        "detail": "24 of 306 settled seven_day_uninstall_rate observations"
+        "detail": "ad_13 delivered in scope_1335 on 2026-04-19; spend=732.08 USD, clicks=1345, impressions=53830."
       },
       {
         "source_id": "delivery_2313",
-        "detail": "ad_12 delivery in scope scope_1335; 732.08 USD observed spend"
+        "detail": "ad_12 delivered in scope_1335 on 2026-04-19; spend=732.08 USD, clicks=1266, impressions=56746."
+      },
+      {
+        "source_id": "outcome-report_4857",
+        "detail": "Latest outcome record for ad_13 in scope_1335 as of 2026-06-04; aggregate qualifying outcomes=104, status=confirmed."
       },
       {
         "source_id": "outcome-report_4859",
-        "detail": "104 confirmed qualifying outcomes"
+        "detail": "Latest outcome record for ad_12 in scope_1335 as of 2026-06-04; aggregate qualifying outcomes=104, status=confirmed."
+      },
+      {
+        "source_id": "secondary-report_2329",
+        "detail": "Latest seven_day_uninstall_rate record for ad_13 in scope_1335; counts=24/306, status=confirmed."
       },
       {
         "source_id": "secondary-report_2330",
-        "detail": "21 of 322 settled seven_day_uninstall_rate observations"
+        "detail": "Latest seven_day_uninstall_rate record for ad_12 in scope_1335; counts=21/322, status=confirmed."
       }
     ],
-    "rationale": "Allocate 130 USD across confirmed eligible placements. The plan optimizes cost_per_outcome for first_fulfilled_attributed_app_order while requiring seven_day_uninstall_rate <= 10%."
+    "rationale": "Funded ad_12 in scope_1335 for $130.00. Candidate review: selected: confirmed outcome, passing secondary constraint, and supported primary metric. The plan optimizes cost_per_outcome for first_fulfilled_attributed_app_order, applies the seven_day_uninstall_rate <= 10% constraint, allocates $130.00, and leaves $0.00 unallocated.",
+    "_trace": {
+      "interpretation": {
+        "minimum_confirmed_outcomes": null,
+        "requires_full_block": false,
+        "max_placements": null,
+        "project_block_outcomes": false,
+        "unit_value_by_ad": {},
+        "interpretation_evidence": {}
+      },
+      "candidate_reasons": {
+        "ad_12@scope_1335": "selected: confirmed outcome, passing secondary constraint, and supported primary metric"
+      },
+      "candidate_delivery_ids": {
+        "ad_12@scope_1335": [
+          "delivery_2313"
+        ],
+        "ad_13@scope_1335": [
+          "delivery_2312"
+        ]
+      },
+      "media_analysis": {},
+      "llm_usage": {
+        "provider": null,
+        "model": null,
+        "model_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": null,
+        "status": "disabled by configuration"
+      }
+    }
   },
   "evaluator": {
     "case_id": "case_570",
@@ -280,7 +304,7 @@
       "total allocation is within the request budget",
       "allocation uses eligible scope scope_1335",
       "allocation is within scope spend limit for scope_1335",
-      "8 distinct evidence source(s) cited"
+      "11 distinct evidence source(s) cited"
     ],
     "failures": []
   }

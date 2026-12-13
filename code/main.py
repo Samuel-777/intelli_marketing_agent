@@ -122,6 +122,8 @@ def _validate_metric(
             raise ValueError(f"{case_id}: {field}.value must be numeric or null")
         if isinstance(value, float) and not math.isfinite(value):
             raise ValueError(f"{case_id}: {field}.value must be finite")
+        if isinstance(value, Decimal) and not value.is_finite():
+            raise ValueError(f"{case_id}: {field}.value must be finite")
     if secondary:
         if metric.get("operator") not in {"<=", ">=", "<", ">"}:
             raise ValueError(f"{case_id}: {field}.operator is invalid")
@@ -186,8 +188,11 @@ def _validate_plan_arrays(plan: Dict[str, Any], case_id: str) -> None:
     for index, comparison in enumerate(plan["comparisons_json"]):
         field = f"comparisons_json[{index}]"
         status = comparison.get("status")
-        if status not in {"analyzed", "proposed"}:
-            raise ValueError(f"{case_id}: {field}.status must be analyzed or proposed")
+        if status not in {"analyzed", "proposed", "inconclusive", "invalid"}:
+            raise ValueError(
+                f"{case_id}: {field}.status must be analyzed, proposed, "
+                "inconclusive, or invalid"
+            )
         comparison_id = comparison.get("comparison_id")
         if comparison_id is not None:
             _require_text(comparison_id, case_id, f"{field}.comparison_id")
@@ -197,7 +202,7 @@ def _validate_plan_arrays(plan: Dict[str, Any], case_id: str) -> None:
                 isinstance(value, str) and value.strip() for value in values
             ):
                 raise ValueError(f"{case_id}: {field}.{key} must be an array of non-empty strings")
-        finding_key = "finding" if status == "analyzed" else "decision_rule"
+        finding_key = "decision_rule" if status == "proposed" else "finding"
         _require_text(comparison.get(finding_key), case_id, f"{field}.{finding_key}")
 
     for index, reference in enumerate(plan["evidence_refs_json"]):
@@ -396,10 +401,17 @@ def write_usage_report(
         handle.write(f"- Total tokens: {total_tokens}\n")
         average = Decimal(total_tokens) / Decimal(request_count) if request_count else Decimal("0")
         handle.write(f"- Average tokens per request: {average:.2f}\n")
-        cost = Decimal(str(report.get("estimated_cost_usd", "0")))
-        handle.write(f"- Estimated API cost: ${cost:.6f}\n")
-        per_request = cost / Decimal(request_count) if request_count else Decimal("0")
-        handle.write(f"- Estimated API cost per request: ${per_request:.6f}\n")
+        raw_cost = report.get("estimated_cost_usd")
+        if raw_cost is None:
+            handle.write("- Estimated API cost: not available (no verified pricing configured)\n")
+            handle.write("- Estimated API cost per request: not available\n")
+        else:
+            cost = Decimal(str(raw_cost))
+            handle.write(f"- Estimated API cost: ${cost:.6f}\n")
+            per_request = cost / Decimal(request_count) if request_count else Decimal("0")
+            handle.write(f"- Estimated API cost per request: ${per_request:.6f}\n")
+        if report.get("status"):
+            handle.write(f"- API status: {report['status']}\n")
 
 
 def _write_scored_traces(

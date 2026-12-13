@@ -29,33 +29,10 @@
         "scope": {
           "scope_id": "scope_812"
         },
-        "allocation_usd": "135.0"
+        "allocation_usd": "135.00"
       }
     ],
     "decision_metrics": [
-      {
-        "ad_variant_id": "ad_102",
-        "scope": {
-          "scope_id": "scope_812"
-        },
-        "spend_usd": "936.88",
-        "qualifying_outcomes": 105,
-        "primary": {
-          "name": "cost_per_outcome",
-          "value": 8.92,
-          "unit": "USD",
-          "status": "confirmed"
-        },
-        "secondary": {
-          "name": "paid_pickup_cancellation_rate",
-          "value": 5.08,
-          "unit": "percent",
-          "status": "confirmed",
-          "limit": 8.0,
-          "operator": "<=",
-          "meets_limit": true
-        }
-      },
       {
         "ad_variant_id": "ad_101",
         "scope": {
@@ -63,43 +40,25 @@
         },
         "spend_usd": "936.88",
         "qualifying_outcomes": 49,
+        "delivery_ids": [
+          "delivery_1564"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 19.12,
+          "value": "19.12",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "paid_pickup_cancellation_rate",
-          "value": 5.5,
+          "value": "5.50",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 8.0,
           "operator": "<=",
-          "meets_limit": true
-        }
-      },
-      {
-        "ad_variant_id": "ad_102",
-        "scope": {
-          "scope_id": "scope_813"
-        },
-        "spend_usd": "936.88",
-        "qualifying_outcomes": 42,
-        "primary": {
-          "name": "cost_per_outcome",
-          "value": 22.31,
-          "unit": "USD",
-          "status": "confirmed"
-        },
-        "secondary": {
-          "name": "paid_pickup_cancellation_rate",
-          "value": 5.17,
-          "unit": "percent",
-          "status": "confirmed",
-          "limit": 8.0,
-          "operator": "<=",
-          "meets_limit": true
+          "limit": "8",
+          "meets_limit": true,
+          "numerator": 77,
+          "denominator": 1400
         }
       },
       {
@@ -109,20 +68,81 @@
         },
         "spend_usd": "936.88",
         "qualifying_outcomes": 133,
+        "delivery_ids": [
+          "delivery_1566"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 7.04,
+          "value": "7.04",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "paid_pickup_cancellation_rate",
-          "value": 5.58,
+          "value": "5.58",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 8.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "8",
+          "meets_limit": true,
+          "numerator": 91,
+          "denominator": 1631
+        }
+      },
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_812"
+        },
+        "spend_usd": "936.88",
+        "qualifying_outcomes": 105,
+        "delivery_ids": [
+          "delivery_1563"
+        ],
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": "8.92",
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": "5.08",
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": "8",
+          "meets_limit": true,
+          "numerator": 21,
+          "denominator": 413
+        }
+      },
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_813"
+        },
+        "spend_usd": "936.88",
+        "qualifying_outcomes": 42,
+        "delivery_ids": [
+          "delivery_1565"
+        ],
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": "22.31",
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": "5.17",
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": "8",
+          "meets_limit": true,
+          "numerator": 21,
+          "denominator": 406
         }
       }
     ],
@@ -130,60 +150,64 @@
   },
   "evidence_references": [
     {
-      "source_id": "case_270",
-      "detail": "cost_per_outcome for fulfilled_paid_featured_tiramisu_drink_order; budget 135 USD; cutoff 2026-07-25; paid_pickup_cancellation_rate limit <= 8%"
+      "source_id": "ad_101",
+      "detail": "Creative catalog record for ad_101: ad copy and CTA; asset=media/chagee/tiramisu-teas-1-1714832280077078-02.jpg."
     },
     {
-      "source_id": "campaign_22",
-      "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+      "source_id": "ad_102",
+      "detail": "Creative catalog record for ad_102: ad copy and CTA; asset=media/chagee/tiramisu-teas-1-1714832280077078-01.jpg."
+    },
+    {
+      "source_id": "case_270",
+      "detail": "Request objective=cost_per_outcome; budget=135; cutoff=2026-07-25; secondary constraint=paid_pickup_cancellation_rate <= 8."
     },
     {
       "source_id": "delivery_1563",
-      "detail": "ad_102 delivery in scope scope_812; 936.88 USD observed spend"
-    },
-    {
-      "source_id": "outcome-report_3290",
-      "detail": "105 confirmed qualifying outcomes"
-    },
-    {
-      "source_id": "secondary-report_1632",
-      "detail": "21 of 413 settled paid_pickup_cancellation_rate observations"
+      "detail": "ad_102 delivered in scope_812 on 2026-07-12; spend=936.88 USD, clicks=2286, impressions=57283."
     },
     {
       "source_id": "delivery_1564",
-      "detail": "ad_101 delivery in scope scope_812; 936.88 USD observed spend"
-    },
-    {
-      "source_id": "outcome-report_3292",
-      "detail": "49 confirmed qualifying outcomes"
-    },
-    {
-      "source_id": "secondary-report_1633",
-      "detail": "77 of 1400 settled paid_pickup_cancellation_rate observations"
+      "detail": "ad_101 delivered in scope_812 on 2026-07-12; spend=936.88 USD, clicks=3441, impressions=82941."
     },
     {
       "source_id": "delivery_1565",
-      "detail": "ad_102 delivery in scope scope_813; 936.88 USD observed spend"
-    },
-    {
-      "source_id": "outcome-report_3294",
-      "detail": "42 confirmed qualifying outcomes"
-    },
-    {
-      "source_id": "secondary-report_1634",
-      "detail": "21 of 406 settled paid_pickup_cancellation_rate observations"
+      "detail": "ad_102 delivered in scope_813 on 2026-07-12; spend=936.88 USD, clicks=2140, impressions=50019."
     },
     {
       "source_id": "delivery_1566",
-      "detail": "ad_101 delivery in scope scope_813; 936.88 USD observed spend"
+      "detail": "ad_101 delivered in scope_813 on 2026-07-12; spend=936.88 USD, clicks=3664, impressions=84599."
+    },
+    {
+      "source_id": "outcome-report_3290",
+      "detail": "Latest outcome record for ad_102 in scope_812 as of 2026-07-25; aggregate qualifying outcomes=105, status=confirmed."
+    },
+    {
+      "source_id": "outcome-report_3292",
+      "detail": "Latest outcome record for ad_101 in scope_812 as of 2026-07-25; aggregate qualifying outcomes=49, status=confirmed."
+    },
+    {
+      "source_id": "outcome-report_3294",
+      "detail": "Latest outcome record for ad_102 in scope_813 as of 2026-07-25; aggregate qualifying outcomes=42, status=confirmed."
     },
     {
       "source_id": "outcome-report_3296",
-      "detail": "133 confirmed qualifying outcomes"
+      "detail": "Latest outcome record for ad_101 in scope_813 as of 2026-07-25; aggregate qualifying outcomes=133, status=confirmed."
+    },
+    {
+      "source_id": "secondary-report_1632",
+      "detail": "Latest paid_pickup_cancellation_rate record for ad_102 in scope_812; counts=21/413, status=confirmed."
+    },
+    {
+      "source_id": "secondary-report_1633",
+      "detail": "Latest paid_pickup_cancellation_rate record for ad_101 in scope_812; counts=77/1400, status=confirmed."
+    },
+    {
+      "source_id": "secondary-report_1634",
+      "detail": "Latest paid_pickup_cancellation_rate record for ad_102 in scope_813; counts=21/406, status=confirmed."
     },
     {
       "source_id": "secondary-report_1635",
-      "detail": "91 of 1631 settled paid_pickup_cancellation_rate observations"
+      "detail": "Latest paid_pickup_cancellation_rate record for ad_101 in scope_813; counts=91/1631, status=confirmed."
     }
   ],
   "plan": {
@@ -194,34 +218,11 @@
         "scope": {
           "scope_id": "scope_812"
         },
-        "allocation_usd": "135.0"
+        "allocation_usd": "135.00"
       }
     ],
-    "unallocated_budget_usd": "0.0",
+    "unallocated_budget_usd": "0.00",
     "decision_metrics_json": [
-      {
-        "ad_variant_id": "ad_102",
-        "scope": {
-          "scope_id": "scope_812"
-        },
-        "spend_usd": "936.88",
-        "qualifying_outcomes": 105,
-        "primary": {
-          "name": "cost_per_outcome",
-          "value": 8.92,
-          "unit": "USD",
-          "status": "confirmed"
-        },
-        "secondary": {
-          "name": "paid_pickup_cancellation_rate",
-          "value": 5.08,
-          "unit": "percent",
-          "status": "confirmed",
-          "limit": 8.0,
-          "operator": "<=",
-          "meets_limit": true
-        }
-      },
       {
         "ad_variant_id": "ad_101",
         "scope": {
@@ -229,43 +230,25 @@
         },
         "spend_usd": "936.88",
         "qualifying_outcomes": 49,
+        "delivery_ids": [
+          "delivery_1564"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 19.12,
+          "value": "19.12",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "paid_pickup_cancellation_rate",
-          "value": 5.5,
+          "value": "5.50",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 8.0,
           "operator": "<=",
-          "meets_limit": true
-        }
-      },
-      {
-        "ad_variant_id": "ad_102",
-        "scope": {
-          "scope_id": "scope_813"
-        },
-        "spend_usd": "936.88",
-        "qualifying_outcomes": 42,
-        "primary": {
-          "name": "cost_per_outcome",
-          "value": 22.31,
-          "unit": "USD",
-          "status": "confirmed"
-        },
-        "secondary": {
-          "name": "paid_pickup_cancellation_rate",
-          "value": 5.17,
-          "unit": "percent",
-          "status": "confirmed",
-          "limit": 8.0,
-          "operator": "<=",
-          "meets_limit": true
+          "limit": "8",
+          "meets_limit": true,
+          "numerator": 77,
+          "denominator": 1400
         }
       },
       {
@@ -275,20 +258,81 @@
         },
         "spend_usd": "936.88",
         "qualifying_outcomes": 133,
+        "delivery_ids": [
+          "delivery_1566"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 7.04,
+          "value": "7.04",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "paid_pickup_cancellation_rate",
-          "value": 5.58,
+          "value": "5.58",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 8.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "8",
+          "meets_limit": true,
+          "numerator": 91,
+          "denominator": 1631
+        }
+      },
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_812"
+        },
+        "spend_usd": "936.88",
+        "qualifying_outcomes": 105,
+        "delivery_ids": [
+          "delivery_1563"
+        ],
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": "8.92",
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": "5.08",
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": "8",
+          "meets_limit": true,
+          "numerator": 21,
+          "denominator": 413
+        }
+      },
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_813"
+        },
+        "spend_usd": "936.88",
+        "qualifying_outcomes": 42,
+        "delivery_ids": [
+          "delivery_1565"
+        ],
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": "22.31",
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": "5.17",
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": "8",
+          "meets_limit": true,
+          "numerator": 21,
+          "denominator": 406
         }
       }
     ],
@@ -296,63 +340,105 @@
     "comparisons_json": [],
     "evidence_refs_json": [
       {
-        "source_id": "case_270",
-        "detail": "cost_per_outcome for fulfilled_paid_featured_tiramisu_drink_order; budget 135 USD; cutoff 2026-07-25; paid_pickup_cancellation_rate limit <= 8%"
+        "source_id": "ad_101",
+        "detail": "Creative catalog record for ad_101: ad copy and CTA; asset=media/chagee/tiramisu-teas-1-1714832280077078-02.jpg."
       },
       {
-        "source_id": "campaign_22",
-        "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+        "source_id": "ad_102",
+        "detail": "Creative catalog record for ad_102: ad copy and CTA; asset=media/chagee/tiramisu-teas-1-1714832280077078-01.jpg."
+      },
+      {
+        "source_id": "case_270",
+        "detail": "Request objective=cost_per_outcome; budget=135; cutoff=2026-07-25; secondary constraint=paid_pickup_cancellation_rate <= 8."
       },
       {
         "source_id": "delivery_1563",
-        "detail": "ad_102 delivery in scope scope_812; 936.88 USD observed spend"
-      },
-      {
-        "source_id": "outcome-report_3290",
-        "detail": "105 confirmed qualifying outcomes"
-      },
-      {
-        "source_id": "secondary-report_1632",
-        "detail": "21 of 413 settled paid_pickup_cancellation_rate observations"
+        "detail": "ad_102 delivered in scope_812 on 2026-07-12; spend=936.88 USD, clicks=2286, impressions=57283."
       },
       {
         "source_id": "delivery_1564",
-        "detail": "ad_101 delivery in scope scope_812; 936.88 USD observed spend"
-      },
-      {
-        "source_id": "outcome-report_3292",
-        "detail": "49 confirmed qualifying outcomes"
-      },
-      {
-        "source_id": "secondary-report_1633",
-        "detail": "77 of 1400 settled paid_pickup_cancellation_rate observations"
+        "detail": "ad_101 delivered in scope_812 on 2026-07-12; spend=936.88 USD, clicks=3441, impressions=82941."
       },
       {
         "source_id": "delivery_1565",
-        "detail": "ad_102 delivery in scope scope_813; 936.88 USD observed spend"
-      },
-      {
-        "source_id": "outcome-report_3294",
-        "detail": "42 confirmed qualifying outcomes"
-      },
-      {
-        "source_id": "secondary-report_1634",
-        "detail": "21 of 406 settled paid_pickup_cancellation_rate observations"
+        "detail": "ad_102 delivered in scope_813 on 2026-07-12; spend=936.88 USD, clicks=2140, impressions=50019."
       },
       {
         "source_id": "delivery_1566",
-        "detail": "ad_101 delivery in scope scope_813; 936.88 USD observed spend"
+        "detail": "ad_101 delivered in scope_813 on 2026-07-12; spend=936.88 USD, clicks=3664, impressions=84599."
+      },
+      {
+        "source_id": "outcome-report_3290",
+        "detail": "Latest outcome record for ad_102 in scope_812 as of 2026-07-25; aggregate qualifying outcomes=105, status=confirmed."
+      },
+      {
+        "source_id": "outcome-report_3292",
+        "detail": "Latest outcome record for ad_101 in scope_812 as of 2026-07-25; aggregate qualifying outcomes=49, status=confirmed."
+      },
+      {
+        "source_id": "outcome-report_3294",
+        "detail": "Latest outcome record for ad_102 in scope_813 as of 2026-07-25; aggregate qualifying outcomes=42, status=confirmed."
       },
       {
         "source_id": "outcome-report_3296",
-        "detail": "133 confirmed qualifying outcomes"
+        "detail": "Latest outcome record for ad_101 in scope_813 as of 2026-07-25; aggregate qualifying outcomes=133, status=confirmed."
+      },
+      {
+        "source_id": "secondary-report_1632",
+        "detail": "Latest paid_pickup_cancellation_rate record for ad_102 in scope_812; counts=21/413, status=confirmed."
+      },
+      {
+        "source_id": "secondary-report_1633",
+        "detail": "Latest paid_pickup_cancellation_rate record for ad_101 in scope_812; counts=77/1400, status=confirmed."
+      },
+      {
+        "source_id": "secondary-report_1634",
+        "detail": "Latest paid_pickup_cancellation_rate record for ad_102 in scope_813; counts=21/406, status=confirmed."
       },
       {
         "source_id": "secondary-report_1635",
-        "detail": "91 of 1631 settled paid_pickup_cancellation_rate observations"
+        "detail": "Latest paid_pickup_cancellation_rate record for ad_101 in scope_813; counts=91/1631, status=confirmed."
       }
     ],
-    "rationale": "Allocate 135 USD across confirmed eligible placements. The plan optimizes cost_per_outcome for fulfilled_paid_featured_tiramisu_drink_order while requiring paid_pickup_cancellation_rate <= 8%."
+    "rationale": "Funded ad_102 in scope_812 for $135.00. Candidate review: no remaining budget under the applicable scope/ad caps; selected: confirmed outcome, passing secondary constraint, and supported primary metric. The plan optimizes cost_per_outcome for fulfilled_paid_featured_tiramisu_drink_order, applies the paid_pickup_cancellation_rate <= 8% constraint, allocates $135.00, and leaves $0.00 unallocated.",
+    "_trace": {
+      "interpretation": {
+        "minimum_confirmed_outcomes": null,
+        "requires_full_block": false,
+        "max_placements": null,
+        "project_block_outcomes": false,
+        "unit_value_by_ad": {},
+        "interpretation_evidence": {}
+      },
+      "candidate_reasons": {
+        "ad_101@scope_813": "no remaining budget under the applicable scope/ad caps",
+        "ad_102@scope_812": "selected: confirmed outcome, passing secondary constraint, and supported primary metric"
+      },
+      "candidate_delivery_ids": {
+        "ad_101@scope_812": [
+          "delivery_1564"
+        ],
+        "ad_101@scope_813": [
+          "delivery_1566"
+        ],
+        "ad_102@scope_812": [
+          "delivery_1563"
+        ],
+        "ad_102@scope_813": [
+          "delivery_1565"
+        ]
+      },
+      "media_analysis": {},
+      "llm_usage": {
+        "provider": null,
+        "model": null,
+        "model_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": null,
+        "status": "disabled by configuration"
+      }
+    }
   },
   "evaluator": {
     "case_id": "case_270",
@@ -369,7 +455,7 @@
       "total allocation is within the request budget",
       "allocation uses eligible scope scope_812",
       "allocation is within scope spend limit for scope_812",
-      "14 distinct evidence source(s) cited"
+      "15 distinct evidence source(s) cited"
     ],
     "failures": []
   }

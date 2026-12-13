@@ -29,7 +29,7 @@
         "scope": {
           "scope_id": "scope_509"
         },
-        "allocation_usd": "130.0"
+        "allocation_usd": "130.00"
       }
     ],
     "decision_metrics": [
@@ -38,22 +38,27 @@
         "scope": {
           "scope_id": "scope_509"
         },
-        "spend_usd": "496.0",
+        "spend_usd": "496.00",
         "qualifying_outcomes": 120,
+        "delivery_ids": [
+          "delivery_1089"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 4.13,
+          "value": "4.13",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "correct_practice_org_share_of_workflow_starts",
-          "value": 78.16,
+          "value": "78.16",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 82.0,
           "operator": ">=",
-          "meets_limit": false
+          "limit": "82",
+          "meets_limit": false,
+          "numerator": 68,
+          "denominator": 87
         }
       },
       {
@@ -61,22 +66,27 @@
         "scope": {
           "scope_id": "scope_509"
         },
-        "spend_usd": "496.0",
+        "spend_usd": "496.00",
         "qualifying_outcomes": 90,
+        "delivery_ids": [
+          "delivery_1090"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 5.51,
+          "value": "5.51",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "correct_practice_org_share_of_workflow_starts",
-          "value": 84.44,
+          "value": "84.44",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 82.0,
           "operator": ">=",
-          "meets_limit": true
+          "limit": "82",
+          "meets_limit": true,
+          "numerator": 76,
+          "denominator": 90
         }
       }
     ],
@@ -84,36 +94,40 @@
   },
   "evidence_references": [
     {
-      "source_id": "case_358",
-      "detail": "cost_per_outcome for first_verified_assigned_workflow_after_install; budget 130 USD; cutoff 2026-11-13; correct_practice_org_share_of_workflow_starts limit >= 82%"
+      "source_id": "ad_139",
+      "detail": "Creative catalog record for ad_139: ad copy and CTA; asset=media/github/automate-release-notes-1123269653856922.mp4."
     },
     {
-      "source_id": "campaign_30",
-      "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+      "source_id": "ad_140",
+      "detail": "Creative catalog record for ad_140: ad copy and CTA; asset=media/github/one-patch-every-repo-1029248403561261.mp4."
+    },
+    {
+      "source_id": "case_358",
+      "detail": "Request objective=cost_per_outcome; budget=130; cutoff=2026-11-13; secondary constraint=correct_practice_org_share_of_workflow_starts >= 82."
     },
     {
       "source_id": "delivery_1089",
-      "detail": "ad_139 delivery in scope scope_509; 496 USD observed spend"
-    },
-    {
-      "source_id": "outcome-report_2263",
-      "detail": "120 confirmed qualifying outcomes"
-    },
-    {
-      "source_id": "secondary-report_2520",
-      "detail": "68 of 87 settled correct_practice_org_share_of_workflow_starts observations"
+      "detail": "ad_139 delivered in scope_509 on 2026-10-29; spend=496.0 USD, clicks=1754, impressions=55073."
     },
     {
       "source_id": "delivery_1090",
-      "detail": "ad_140 delivery in scope scope_509; 496 USD observed spend"
+      "detail": "ad_140 delivered in scope_509 on 2026-10-29; spend=496.0 USD, clicks=893, impressions=34139."
+    },
+    {
+      "source_id": "outcome-report_2263",
+      "detail": "Latest outcome record for ad_139 in scope_509 as of 2026-11-13; aggregate qualifying outcomes=120, status=confirmed."
     },
     {
       "source_id": "outcome-report_2265",
-      "detail": "90 confirmed qualifying outcomes"
+      "detail": "Latest outcome record for ad_140 in scope_509 as of 2026-11-13; aggregate qualifying outcomes=90, status=confirmed."
+    },
+    {
+      "source_id": "secondary-report_2520",
+      "detail": "Latest correct_practice_org_share_of_workflow_starts record for ad_139 in scope_509; counts=68/87, status=confirmed."
     },
     {
       "source_id": "secondary-report_2521",
-      "detail": "76 of 90 settled correct_practice_org_share_of_workflow_starts observations"
+      "detail": "Latest correct_practice_org_share_of_workflow_starts record for ad_140 in scope_509; counts=76/90, status=confirmed."
     }
   ],
   "plan": {
@@ -124,32 +138,37 @@
         "scope": {
           "scope_id": "scope_509"
         },
-        "allocation_usd": "130.0"
+        "allocation_usd": "130.00"
       }
     ],
-    "unallocated_budget_usd": "0.0",
+    "unallocated_budget_usd": "0.00",
     "decision_metrics_json": [
       {
         "ad_variant_id": "ad_139",
         "scope": {
           "scope_id": "scope_509"
         },
-        "spend_usd": "496.0",
+        "spend_usd": "496.00",
         "qualifying_outcomes": 120,
+        "delivery_ids": [
+          "delivery_1089"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 4.13,
+          "value": "4.13",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "correct_practice_org_share_of_workflow_starts",
-          "value": 78.16,
+          "value": "78.16",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 82.0,
           "operator": ">=",
-          "meets_limit": false
+          "limit": "82",
+          "meets_limit": false,
+          "numerator": 68,
+          "denominator": 87
         }
       },
       {
@@ -157,71 +176,103 @@
         "scope": {
           "scope_id": "scope_509"
         },
-        "spend_usd": "496.0",
+        "spend_usd": "496.00",
         "qualifying_outcomes": 90,
+        "delivery_ids": [
+          "delivery_1090"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 5.51,
+          "value": "5.51",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "correct_practice_org_share_of_workflow_starts",
-          "value": 84.44,
+          "value": "84.44",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 82.0,
           "operator": ">=",
-          "meets_limit": true
+          "limit": "82",
+          "meets_limit": true,
+          "numerator": 76,
+          "denominator": 90
         }
       }
     ],
-    "creative_recommendations_json": [
-      {
-        "ad_variant_id": "ad_140",
-        "element": "video opening",
-        "proposed_change": "Keep the currently supported ad creative; test only one isolated change before expanding spend.",
-        "reference": "Install the GitHub Copilot app, open the assigned workflow in your practice organization, and verify its output.",
-        "reason": "Recommendation is limited to evidence available by the cutoff.",
-        "source_id": "ad_140"
-      }
-    ],
+    "creative_recommendations_json": [],
     "comparisons_json": [],
     "evidence_refs_json": [
       {
-        "source_id": "case_358",
-        "detail": "cost_per_outcome for first_verified_assigned_workflow_after_install; budget 130 USD; cutoff 2026-11-13; correct_practice_org_share_of_workflow_starts limit >= 82%"
+        "source_id": "ad_139",
+        "detail": "Creative catalog record for ad_139: ad copy and CTA; asset=media/github/automate-release-notes-1123269653856922.mp4."
       },
       {
-        "source_id": "campaign_30",
-        "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+        "source_id": "ad_140",
+        "detail": "Creative catalog record for ad_140: ad copy and CTA; asset=media/github/one-patch-every-repo-1029248403561261.mp4."
+      },
+      {
+        "source_id": "case_358",
+        "detail": "Request objective=cost_per_outcome; budget=130; cutoff=2026-11-13; secondary constraint=correct_practice_org_share_of_workflow_starts >= 82."
       },
       {
         "source_id": "delivery_1089",
-        "detail": "ad_139 delivery in scope scope_509; 496 USD observed spend"
-      },
-      {
-        "source_id": "outcome-report_2263",
-        "detail": "120 confirmed qualifying outcomes"
-      },
-      {
-        "source_id": "secondary-report_2520",
-        "detail": "68 of 87 settled correct_practice_org_share_of_workflow_starts observations"
+        "detail": "ad_139 delivered in scope_509 on 2026-10-29; spend=496.0 USD, clicks=1754, impressions=55073."
       },
       {
         "source_id": "delivery_1090",
-        "detail": "ad_140 delivery in scope scope_509; 496 USD observed spend"
+        "detail": "ad_140 delivered in scope_509 on 2026-10-29; spend=496.0 USD, clicks=893, impressions=34139."
+      },
+      {
+        "source_id": "outcome-report_2263",
+        "detail": "Latest outcome record for ad_139 in scope_509 as of 2026-11-13; aggregate qualifying outcomes=120, status=confirmed."
       },
       {
         "source_id": "outcome-report_2265",
-        "detail": "90 confirmed qualifying outcomes"
+        "detail": "Latest outcome record for ad_140 in scope_509 as of 2026-11-13; aggregate qualifying outcomes=90, status=confirmed."
+      },
+      {
+        "source_id": "secondary-report_2520",
+        "detail": "Latest correct_practice_org_share_of_workflow_starts record for ad_139 in scope_509; counts=68/87, status=confirmed."
       },
       {
         "source_id": "secondary-report_2521",
-        "detail": "76 of 90 settled correct_practice_org_share_of_workflow_starts observations"
+        "detail": "Latest correct_practice_org_share_of_workflow_starts record for ad_140 in scope_509; counts=76/90, status=confirmed."
       }
     ],
-    "rationale": "Allocate 130 USD across confirmed eligible placements. The plan optimizes cost_per_outcome for first_verified_assigned_workflow_after_install while requiring correct_practice_org_share_of_workflow_starts >= 82%."
+    "rationale": "Funded ad_140 in scope_509 for $130.00. Candidate review: secondary constraint is not established as passing; selected: confirmed outcome, passing secondary constraint, and supported primary metric. The plan optimizes cost_per_outcome for first_verified_assigned_workflow_after_install, applies the correct_practice_org_share_of_workflow_starts >= 82% constraint, allocates $130.00, and leaves $0.00 unallocated.",
+    "_trace": {
+      "interpretation": {
+        "minimum_confirmed_outcomes": null,
+        "requires_full_block": false,
+        "max_placements": null,
+        "project_block_outcomes": false,
+        "unit_value_by_ad": {},
+        "interpretation_evidence": {}
+      },
+      "candidate_reasons": {
+        "ad_139@scope_509": "secondary constraint is not established as passing",
+        "ad_140@scope_509": "selected: confirmed outcome, passing secondary constraint, and supported primary metric"
+      },
+      "candidate_delivery_ids": {
+        "ad_139@scope_509": [
+          "delivery_1089"
+        ],
+        "ad_140@scope_509": [
+          "delivery_1090"
+        ]
+      },
+      "media_analysis": {},
+      "llm_usage": {
+        "provider": null,
+        "model": null,
+        "model_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": null,
+        "status": "disabled by configuration"
+      }
+    }
   },
   "evaluator": {
     "case_id": "case_358",
@@ -238,7 +289,7 @@
       "total allocation is within the request budget",
       "allocation uses eligible scope scope_509",
       "allocation is within scope spend limit for scope_509",
-      "8 distinct evidence source(s) cited"
+      "9 distinct evidence source(s) cited"
     ],
     "failures": []
   }

@@ -29,7 +29,7 @@
         "scope": {
           "scope_id": "scope_129"
         },
-        "allocation_usd": "120.0"
+        "allocation_usd": "120.00"
       }
     ],
     "decision_metrics": [
@@ -40,20 +40,25 @@
         },
         "spend_usd": "464.45",
         "qualifying_outcomes": 60,
+        "delivery_ids": [
+          "delivery_526"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 7.74,
+          "value": "7.74",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "kit_eligibility_rejection_rate",
-          "value": 10.71,
+          "value": "10.71",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 12.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "12",
+          "meets_limit": true,
+          "numerator": 45,
+          "denominator": 420
         }
       },
       {
@@ -63,26 +68,30 @@
         },
         "spend_usd": "464.45",
         "qualifying_outcomes": 130,
+        "delivery_ids": [
+          "delivery_527"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 3.57,
+          "value": "3.57",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "kit_eligibility_rejection_rate",
-          "value": 10.89,
+          "value": "10.89",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 12.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "12",
+          "meets_limit": true,
+          "numerator": 55,
+          "denominator": 505
         }
       }
     ],
     "comparisons": [
       {
-        "status": "analyzed",
         "comparison_id": "ab-test_393",
         "arms": [
           "arm_01",
@@ -96,42 +105,122 @@
           "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend. The IKEA control ran on Instagram feed in New York City on 2025-12-06.",
           "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend. The IKEA treatment ran on Instagram feed in New York City on 2025-12-06."
         ],
-        "finding": "Completed comparison ab-test_393 is available by 2026-01-30; inspect arm outcomes before changing the rollout."
+        "arm_results": [
+          {
+            "arm_id": "arm_01",
+            "delivery_ids": [
+              "delivery_526"
+            ],
+            "status": "ready",
+            "outcome_status": "confirmed",
+            "secondary_status": "confirmed",
+            "qualifying_outcomes": 60,
+            "clicks": 1090,
+            "impressions": 27504,
+            "spend_usd": "464.45",
+            "cost_per_outcome_usd": "7.740833333333333333333333333",
+            "outcome_rate": 0.05504587155963303,
+            "secondary_numerator": 45,
+            "secondary_denominator": 420,
+            "secondary_rate_pct": "10.71428571428571428571428571",
+            "secondary_meets_limit": true,
+            "report_ids": [
+              "outcome-report_1108",
+              "secondary-report_615"
+            ],
+            "outcome_rate_ci_95": [
+              0.04300276879428735,
+              0.07021424069282026
+            ]
+          },
+          {
+            "arm_id": "arm_02",
+            "delivery_ids": [
+              "delivery_527"
+            ],
+            "status": "ready",
+            "outcome_status": "confirmed",
+            "secondary_status": "confirmed",
+            "qualifying_outcomes": 130,
+            "clicks": 1245,
+            "impressions": 27504,
+            "spend_usd": "464.45",
+            "cost_per_outcome_usd": "3.572692307692307692307692308",
+            "outcome_rate": 0.10441767068273092,
+            "secondary_numerator": 55,
+            "secondary_denominator": 505,
+            "secondary_rate_pct": "10.89108910891089108910891089",
+            "secondary_meets_limit": true,
+            "report_ids": [
+              "outcome-report_1110",
+              "secondary-report_616"
+            ],
+            "outcome_rate_ci_95": [
+              0.08863056877987267,
+              0.1226384093255186
+            ]
+          }
+        ],
+        "status": "analyzed",
+        "sample_adequacy": {
+          "adequate": true,
+          "minimum_clicks_per_arm": 30,
+          "observed_minimum_clicks": 1090
+        },
+        "absolute_lift": 0.04937179912309789,
+        "absolute_lift_ci_95": [
+          0.027478603635644316,
+          0.0712128531476969
+        ],
+        "relative_lift": 0.8969210174029449,
+        "p_value_two_sided": 1.3476608153116639e-05,
+        "statistically_significant_at_0_05": true,
+        "significance_test": "two-sided Fisher exact test",
+        "difference_interval": "95% Newcombe-Wilson interval",
+        "finding": "Outcome rate per click was 0.0550 for arm_01 and 0.1044 for arm_02; absolute lift (second minus first) 0.0494, 95% CI [0.0275, 0.0712], two-sided p=1.348e-05. The difference is statistically significant; interpret it alongside cost and the secondary limit."
       }
     ]
   },
   "evidence_references": [
     {
-      "source_id": "case_393",
-      "detail": "cost_per_outcome for confirmed_eligible_kit_request; budget 120 USD; cutoff 2026-01-30; kit_eligibility_rejection_rate limit <= 12%"
+      "source_id": "ab-test_393",
+      "detail": "Completed comparison assignments and analysis status analyzed as of 2026-01-30."
     },
     {
-      "source_id": "campaign_01",
-      "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+      "source_id": "ad_01",
+      "detail": "Creative catalog record for ad_01: ad copy and CTA; asset=media/ikea/free-kit-family-context-1336231831609815.jpg."
+    },
+    {
+      "source_id": "ad_144",
+      "detail": "Creative catalog record for ad_144: ad copy and CTA; asset=media/ikea/free-kit-family-context-1336231831609815.jpg."
+    },
+    {
+      "source_id": "case_393",
+      "detail": "Request objective=cost_per_outcome; budget=120; cutoff=2026-01-30; secondary constraint=kit_eligibility_rejection_rate <= 12."
     },
     {
       "source_id": "delivery_526",
-      "detail": "ad_01 delivery in scope scope_129; 464.45 USD observed spend"
-    },
-    {
-      "source_id": "outcome-report_1108",
-      "detail": "60 confirmed qualifying outcomes"
-    },
-    {
-      "source_id": "secondary-report_615",
-      "detail": "45 of 420 settled kit_eligibility_rejection_rate observations"
+      "detail": "ad_01 delivered in scope_129 on 2025-12-06; spend=464.45 USD, clicks=1090, impressions=27504."
     },
     {
       "source_id": "delivery_527",
-      "detail": "ad_144 delivery in scope scope_129; 464.45 USD observed spend"
+      "detail": "ad_144 delivered in scope_129 on 2025-12-06; spend=464.45 USD, clicks=1245, impressions=27504."
+    },
+    {
+      "source_id": "outcome-report_1108",
+      "detail": "Latest outcome record for ad_01 in scope_129 as of 2026-01-30; aggregate qualifying outcomes=60, status=confirmed."
     },
     {
       "source_id": "outcome-report_1110",
-      "detail": "130 confirmed qualifying outcomes"
+      "detail": "Latest outcome record for ad_144 in scope_129 as of 2026-01-30; aggregate qualifying outcomes=130, status=confirmed."
+    },
+    {
+      "source_id": "secondary-report_615",
+      "detail": "Latest kit_eligibility_rejection_rate record for ad_01 in scope_129; counts=45/420, status=confirmed."
     },
     {
       "source_id": "secondary-report_616",
-      "detail": "55 of 505 settled kit_eligibility_rejection_rate observations"
+      "detail": "Latest kit_eligibility_rejection_rate record for ad_144 in scope_129; counts=55/505, status=confirmed."
     }
   ],
   "plan": {
@@ -142,10 +231,10 @@
         "scope": {
           "scope_id": "scope_129"
         },
-        "allocation_usd": "120.0"
+        "allocation_usd": "120.00"
       }
     ],
-    "unallocated_budget_usd": "0.0",
+    "unallocated_budget_usd": "0.00",
     "decision_metrics_json": [
       {
         "ad_variant_id": "ad_01",
@@ -154,20 +243,25 @@
         },
         "spend_usd": "464.45",
         "qualifying_outcomes": 60,
+        "delivery_ids": [
+          "delivery_526"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 7.74,
+          "value": "7.74",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "kit_eligibility_rejection_rate",
-          "value": 10.71,
+          "value": "10.71",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 12.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "12",
+          "meets_limit": true,
+          "numerator": 45,
+          "denominator": 420
         }
       },
       {
@@ -177,36 +271,31 @@
         },
         "spend_usd": "464.45",
         "qualifying_outcomes": 130,
+        "delivery_ids": [
+          "delivery_527"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 3.57,
+          "value": "3.57",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "kit_eligibility_rejection_rate",
-          "value": 10.89,
+          "value": "10.89",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 12.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "12",
+          "meets_limit": true,
+          "numerator": 55,
+          "denominator": 505
         }
       }
     ],
-    "creative_recommendations_json": [
-      {
-        "ad_variant_id": "ad_144",
-        "element": "headline or copy",
-        "proposed_change": "Keep the currently supported ad creative; test only one isolated change before expanding spend.",
-        "reference": "Check your dresser model before requesting the free anchoring kit.\nOwn an eligible IKEA dresser and need a replacement wall anchor? Check your model and request the free anchoring kit.",
-        "reason": "Recommendation is limited to evidence available by the cutoff.",
-        "source_id": "ad_144"
-      }
-    ],
+    "creative_recommendations_json": [],
     "comparisons_json": [
       {
-        "status": "analyzed",
         "comparison_id": "ab-test_393",
         "arms": [
           "arm_01",
@@ -220,44 +309,155 @@
           "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend. The IKEA control ran on Instagram feed in New York City on 2025-12-06.",
           "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend. The IKEA treatment ran on Instagram feed in New York City on 2025-12-06."
         ],
-        "finding": "Completed comparison ab-test_393 is available by 2026-01-30; inspect arm outcomes before changing the rollout."
+        "arm_results": [
+          {
+            "arm_id": "arm_01",
+            "delivery_ids": [
+              "delivery_526"
+            ],
+            "status": "ready",
+            "outcome_status": "confirmed",
+            "secondary_status": "confirmed",
+            "qualifying_outcomes": 60,
+            "clicks": 1090,
+            "impressions": 27504,
+            "spend_usd": "464.45",
+            "cost_per_outcome_usd": "7.740833333333333333333333333",
+            "outcome_rate": 0.05504587155963303,
+            "secondary_numerator": 45,
+            "secondary_denominator": 420,
+            "secondary_rate_pct": "10.71428571428571428571428571",
+            "secondary_meets_limit": true,
+            "report_ids": [
+              "outcome-report_1108",
+              "secondary-report_615"
+            ],
+            "outcome_rate_ci_95": [
+              0.04300276879428735,
+              0.07021424069282026
+            ]
+          },
+          {
+            "arm_id": "arm_02",
+            "delivery_ids": [
+              "delivery_527"
+            ],
+            "status": "ready",
+            "outcome_status": "confirmed",
+            "secondary_status": "confirmed",
+            "qualifying_outcomes": 130,
+            "clicks": 1245,
+            "impressions": 27504,
+            "spend_usd": "464.45",
+            "cost_per_outcome_usd": "3.572692307692307692307692308",
+            "outcome_rate": 0.10441767068273092,
+            "secondary_numerator": 55,
+            "secondary_denominator": 505,
+            "secondary_rate_pct": "10.89108910891089108910891089",
+            "secondary_meets_limit": true,
+            "report_ids": [
+              "outcome-report_1110",
+              "secondary-report_616"
+            ],
+            "outcome_rate_ci_95": [
+              0.08863056877987267,
+              0.1226384093255186
+            ]
+          }
+        ],
+        "status": "analyzed",
+        "sample_adequacy": {
+          "adequate": true,
+          "minimum_clicks_per_arm": 30,
+          "observed_minimum_clicks": 1090
+        },
+        "absolute_lift": 0.04937179912309789,
+        "absolute_lift_ci_95": [
+          0.027478603635644316,
+          0.0712128531476969
+        ],
+        "relative_lift": 0.8969210174029449,
+        "p_value_two_sided": 1.3476608153116639e-05,
+        "statistically_significant_at_0_05": true,
+        "significance_test": "two-sided Fisher exact test",
+        "difference_interval": "95% Newcombe-Wilson interval",
+        "finding": "Outcome rate per click was 0.0550 for arm_01 and 0.1044 for arm_02; absolute lift (second minus first) 0.0494, 95% CI [0.0275, 0.0712], two-sided p=1.348e-05. The difference is statistically significant; interpret it alongside cost and the secondary limit."
       }
     ],
     "evidence_refs_json": [
       {
-        "source_id": "case_393",
-        "detail": "cost_per_outcome for confirmed_eligible_kit_request; budget 120 USD; cutoff 2026-01-30; kit_eligibility_rejection_rate limit <= 12%"
+        "source_id": "ab-test_393",
+        "detail": "Completed comparison assignments and analysis status analyzed as of 2026-01-30."
       },
       {
-        "source_id": "campaign_01",
-        "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+        "source_id": "ad_01",
+        "detail": "Creative catalog record for ad_01: ad copy and CTA; asset=media/ikea/free-kit-family-context-1336231831609815.jpg."
+      },
+      {
+        "source_id": "ad_144",
+        "detail": "Creative catalog record for ad_144: ad copy and CTA; asset=media/ikea/free-kit-family-context-1336231831609815.jpg."
+      },
+      {
+        "source_id": "case_393",
+        "detail": "Request objective=cost_per_outcome; budget=120; cutoff=2026-01-30; secondary constraint=kit_eligibility_rejection_rate <= 12."
       },
       {
         "source_id": "delivery_526",
-        "detail": "ad_01 delivery in scope scope_129; 464.45 USD observed spend"
-      },
-      {
-        "source_id": "outcome-report_1108",
-        "detail": "60 confirmed qualifying outcomes"
-      },
-      {
-        "source_id": "secondary-report_615",
-        "detail": "45 of 420 settled kit_eligibility_rejection_rate observations"
+        "detail": "ad_01 delivered in scope_129 on 2025-12-06; spend=464.45 USD, clicks=1090, impressions=27504."
       },
       {
         "source_id": "delivery_527",
-        "detail": "ad_144 delivery in scope scope_129; 464.45 USD observed spend"
+        "detail": "ad_144 delivered in scope_129 on 2025-12-06; spend=464.45 USD, clicks=1245, impressions=27504."
+      },
+      {
+        "source_id": "outcome-report_1108",
+        "detail": "Latest outcome record for ad_01 in scope_129 as of 2026-01-30; aggregate qualifying outcomes=60, status=confirmed."
       },
       {
         "source_id": "outcome-report_1110",
-        "detail": "130 confirmed qualifying outcomes"
+        "detail": "Latest outcome record for ad_144 in scope_129 as of 2026-01-30; aggregate qualifying outcomes=130, status=confirmed."
+      },
+      {
+        "source_id": "secondary-report_615",
+        "detail": "Latest kit_eligibility_rejection_rate record for ad_01 in scope_129; counts=45/420, status=confirmed."
       },
       {
         "source_id": "secondary-report_616",
-        "detail": "55 of 505 settled kit_eligibility_rejection_rate observations"
+        "detail": "Latest kit_eligibility_rejection_rate record for ad_144 in scope_129; counts=55/505, status=confirmed."
       }
     ],
-    "rationale": "Allocate 120 USD across confirmed eligible placements. The plan optimizes cost_per_outcome for confirmed_eligible_kit_request while requiring kit_eligibility_rejection_rate <= 12%."
+    "rationale": "Funded ad_144 in scope_129 for $120.00. Candidate review: selected: confirmed outcome, passing secondary constraint, and supported primary metric. The plan optimizes cost_per_outcome for confirmed_eligible_kit_request, applies the kit_eligibility_rejection_rate <= 12% constraint, allocates $120.00, and leaves $0.00 unallocated.",
+    "_trace": {
+      "interpretation": {
+        "minimum_confirmed_outcomes": null,
+        "requires_full_block": false,
+        "max_placements": null,
+        "project_block_outcomes": false,
+        "unit_value_by_ad": {},
+        "interpretation_evidence": {}
+      },
+      "candidate_reasons": {
+        "ad_144@scope_129": "selected: confirmed outcome, passing secondary constraint, and supported primary metric"
+      },
+      "candidate_delivery_ids": {
+        "ad_01@scope_129": [
+          "delivery_526"
+        ],
+        "ad_144@scope_129": [
+          "delivery_527"
+        ]
+      },
+      "media_analysis": {},
+      "llm_usage": {
+        "provider": null,
+        "model": null,
+        "model_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": null,
+        "status": "disabled by configuration"
+      }
+    }
   },
   "evaluator": {
     "case_id": "case_393",
@@ -274,7 +474,7 @@
       "total allocation is within the request budget",
       "allocation uses eligible scope scope_129",
       "allocation is within scope spend limit for scope_129",
-      "8 distinct evidence source(s) cited"
+      "10 distinct evidence source(s) cited"
     ],
     "failures": []
   }

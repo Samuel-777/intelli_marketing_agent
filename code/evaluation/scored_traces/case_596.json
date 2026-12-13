@@ -29,33 +29,10 @@
         "scope": {
           "scope_id": "scope_162"
         },
-        "allocation_usd": "160.0"
+        "allocation_usd": "160.00"
       }
     ],
     "decision_metrics": [
-      {
-        "ad_variant_id": "ad_41",
-        "scope": {
-          "scope_id": "scope_162"
-        },
-        "spend_usd": "582.48",
-        "qualifying_outcomes": 80,
-        "primary": {
-          "name": "cost_per_outcome",
-          "value": 7.28,
-          "unit": "USD",
-          "status": "confirmed"
-        },
-        "secondary": {
-          "name": "eligible_fold8_return_rate",
-          "value": 8.7,
-          "unit": "percent",
-          "status": "confirmed",
-          "limit": 10.0,
-          "operator": "<=",
-          "meets_limit": true
-        }
-      },
       {
         "ad_variant_id": "ad_156",
         "scope": {
@@ -63,26 +40,58 @@
         },
         "spend_usd": "349.44",
         "qualifying_outcomes": 40,
+        "delivery_ids": [
+          "delivery_578"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 8.74,
+          "value": "8.74",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "eligible_fold8_return_rate",
-          "value": 8.0,
+          "value": "8.00",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 10.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "10",
+          "meets_limit": true,
+          "numerator": 48,
+          "denominator": 600
+        }
+      },
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_162"
+        },
+        "spend_usd": "582.48",
+        "qualifying_outcomes": 80,
+        "delivery_ids": [
+          "delivery_577"
+        ],
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": "7.28",
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": "8.70",
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": "10",
+          "meets_limit": true,
+          "numerator": 48,
+          "denominator": 552
         }
       }
     ],
     "comparisons": [
       {
-        "status": "analyzed",
         "comparison_id": "ab-test_596",
         "arms": [
           "arm_01",
@@ -95,42 +104,133 @@
         "held_fixed": [
           "Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates."
         ],
-        "finding": "Completed comparison ab-test_596 is available by 2026-03-27; inspect arm outcomes before changing the rollout."
+        "arm_results": [
+          {
+            "arm_id": "arm_01",
+            "delivery_ids": [
+              "delivery_577"
+            ],
+            "status": "ready",
+            "outcome_status": "confirmed",
+            "secondary_status": "confirmed",
+            "qualifying_outcomes": 80,
+            "clicks": 1642,
+            "impressions": 42497,
+            "spend_usd": "582.48",
+            "cost_per_outcome_usd": "7.281",
+            "outcome_rate": 0.048721071863580996,
+            "secondary_numerator": 48,
+            "secondary_denominator": 552,
+            "secondary_rate_pct": "8.695652173913043478260869565",
+            "secondary_meets_limit": true,
+            "report_ids": [
+              "outcome-report_1210",
+              "secondary-report_668"
+            ],
+            "outcome_rate_ci_95": [
+              0.03932038312669435,
+              0.060228366203081626
+            ]
+          },
+          {
+            "arm_id": "arm_02",
+            "delivery_ids": [
+              "delivery_578",
+              "delivery_579"
+            ],
+            "status": "ready",
+            "outcome_status": "confirmed",
+            "secondary_status": "confirmed",
+            "qualifying_outcomes": 168,
+            "clicks": 2223,
+            "impressions": 42497,
+            "spend_usd": "582.48",
+            "cost_per_outcome_usd": "3.467142857142857142857142857",
+            "outcome_rate": 0.07557354925775979,
+            "secondary_numerator": 80,
+            "secondary_denominator": 936,
+            "secondary_rate_pct": "8.547008547008547008547008547",
+            "secondary_meets_limit": true,
+            "report_ids": [
+              "outcome-report_1212",
+              "outcome-report_1214",
+              "secondary-report_669",
+              "secondary-report_670"
+            ],
+            "outcome_rate_ci_95": [
+              0.06530329351084664,
+              0.08730813622275897
+            ]
+          }
+        ],
+        "status": "analyzed",
+        "sample_adequacy": {
+          "adequate": true,
+          "minimum_clicks_per_arm": 30,
+          "observed_minimum_clicks": 1642
+        },
+        "absolute_lift": 0.026852477394178793,
+        "absolute_lift_ci_95": [
+          0.01142860057533374,
+          0.04188821748128312
+        ],
+        "relative_lift": 0.5511470985155198,
+        "p_value_two_sided": 0.0006966939872699903,
+        "statistically_significant_at_0_05": true,
+        "significance_test": "two-sided Fisher exact test",
+        "difference_interval": "95% Newcombe-Wilson interval",
+        "finding": "Outcome rate per click was 0.0487 for arm_01 and 0.0756 for arm_02; absolute lift (second minus first) 0.0269, 95% CI [0.0114, 0.0419], two-sided p=0.0006967. The difference is statistically significant; interpret it alongside cost and the secondary limit."
       }
     ]
   },
   "evidence_references": [
     {
-      "source_id": "case_596",
-      "detail": "cost_per_outcome for retained_eligible_fold8_switcher_order; budget 160 USD; cutoff 2026-03-27; eligible_fold8_return_rate limit <= 10%"
+      "source_id": "ab-test_596",
+      "detail": "Completed comparison assignments and analysis status analyzed as of 2026-03-27."
     },
     {
-      "source_id": "campaign_09",
-      "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+      "source_id": "ad_156",
+      "detail": "Creative catalog record for ad_156: ad copy and CTA; asset=media/samsung/fold8-keep-group-chats-1127073049896464.mp4."
+    },
+    {
+      "source_id": "ad_41",
+      "detail": "Creative catalog record for ad_41: ad copy and CTA; asset=media/samsung/fold8-keep-group-chats-1127073049896464.mp4."
+    },
+    {
+      "source_id": "case_596",
+      "detail": "Request objective=cost_per_outcome; budget=160; cutoff=2026-03-27; secondary constraint=eligible_fold8_return_rate <= 10."
     },
     {
       "source_id": "delivery_577",
-      "detail": "ad_41 delivery in scope scope_162; 582.48 USD observed spend"
-    },
-    {
-      "source_id": "outcome-report_1210",
-      "detail": "80 confirmed qualifying outcomes"
-    },
-    {
-      "source_id": "secondary-report_668",
-      "detail": "48 of 552 settled eligible_fold8_return_rate observations"
+      "detail": "ad_41 delivered in scope_162 on 2026-03-06; spend=582.48 USD, clicks=1642, impressions=42497."
     },
     {
       "source_id": "delivery_578",
-      "detail": "ad_156 delivery in scope scope_162; 349.44 USD observed spend"
+      "detail": "ad_156 delivered in scope_162 on 2026-03-06; spend=349.44 USD, clicks=1383, impressions=25500."
+    },
+    {
+      "source_id": "outcome-report_1210",
+      "detail": "Latest outcome record for ad_41 in scope_162 as of 2026-03-27; aggregate qualifying outcomes=80, status=confirmed."
     },
     {
       "source_id": "outcome-report_1212",
-      "detail": "40 confirmed qualifying outcomes"
+      "detail": "Latest outcome record for ad_156 in scope_162 as of 2026-03-27; aggregate qualifying outcomes=40, status=confirmed."
+    },
+    {
+      "source_id": "outcome-report_1214",
+      "detail": "Outcome or secondary report used in the cutoff-aware comparison analysis."
+    },
+    {
+      "source_id": "secondary-report_668",
+      "detail": "Latest eligible_fold8_return_rate record for ad_41 in scope_162; counts=48/552, status=confirmed."
     },
     {
       "source_id": "secondary-report_669",
-      "detail": "48 of 600 settled eligible_fold8_return_rate observations"
+      "detail": "Latest eligible_fold8_return_rate record for ad_156 in scope_162; counts=48/600, status=confirmed."
+    },
+    {
+      "source_id": "secondary-report_670",
+      "detail": "Outcome or secondary report used in the cutoff-aware comparison analysis."
     }
   ],
   "plan": {
@@ -141,34 +241,11 @@
         "scope": {
           "scope_id": "scope_162"
         },
-        "allocation_usd": "160.0"
+        "allocation_usd": "160.00"
       }
     ],
-    "unallocated_budget_usd": "0.0",
+    "unallocated_budget_usd": "0.00",
     "decision_metrics_json": [
-      {
-        "ad_variant_id": "ad_41",
-        "scope": {
-          "scope_id": "scope_162"
-        },
-        "spend_usd": "582.48",
-        "qualifying_outcomes": 80,
-        "primary": {
-          "name": "cost_per_outcome",
-          "value": 7.28,
-          "unit": "USD",
-          "status": "confirmed"
-        },
-        "secondary": {
-          "name": "eligible_fold8_return_rate",
-          "value": 8.7,
-          "unit": "percent",
-          "status": "confirmed",
-          "limit": 10.0,
-          "operator": "<=",
-          "meets_limit": true
-        }
-      },
       {
         "ad_variant_id": "ad_156",
         "scope": {
@@ -176,27 +253,59 @@
         },
         "spend_usd": "349.44",
         "qualifying_outcomes": 40,
+        "delivery_ids": [
+          "delivery_578"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 8.74,
+          "value": "8.74",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "eligible_fold8_return_rate",
-          "value": 8.0,
+          "value": "8.00",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 10.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "10",
+          "meets_limit": true,
+          "numerator": 48,
+          "denominator": 600
+        }
+      },
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_162"
+        },
+        "spend_usd": "582.48",
+        "qualifying_outcomes": 80,
+        "delivery_ids": [
+          "delivery_577"
+        ],
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": "7.28",
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": "8.70",
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": "10",
+          "meets_limit": true,
+          "numerator": 48,
+          "denominator": 552
         }
       }
     ],
     "creative_recommendations_json": [],
     "comparisons_json": [
       {
-        "status": "analyzed",
         "comparison_id": "ab-test_596",
         "arms": [
           "arm_01",
@@ -209,44 +318,166 @@
         "held_fixed": [
           "Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates."
         ],
-        "finding": "Completed comparison ab-test_596 is available by 2026-03-27; inspect arm outcomes before changing the rollout."
+        "arm_results": [
+          {
+            "arm_id": "arm_01",
+            "delivery_ids": [
+              "delivery_577"
+            ],
+            "status": "ready",
+            "outcome_status": "confirmed",
+            "secondary_status": "confirmed",
+            "qualifying_outcomes": 80,
+            "clicks": 1642,
+            "impressions": 42497,
+            "spend_usd": "582.48",
+            "cost_per_outcome_usd": "7.281",
+            "outcome_rate": 0.048721071863580996,
+            "secondary_numerator": 48,
+            "secondary_denominator": 552,
+            "secondary_rate_pct": "8.695652173913043478260869565",
+            "secondary_meets_limit": true,
+            "report_ids": [
+              "outcome-report_1210",
+              "secondary-report_668"
+            ],
+            "outcome_rate_ci_95": [
+              0.03932038312669435,
+              0.060228366203081626
+            ]
+          },
+          {
+            "arm_id": "arm_02",
+            "delivery_ids": [
+              "delivery_578",
+              "delivery_579"
+            ],
+            "status": "ready",
+            "outcome_status": "confirmed",
+            "secondary_status": "confirmed",
+            "qualifying_outcomes": 168,
+            "clicks": 2223,
+            "impressions": 42497,
+            "spend_usd": "582.48",
+            "cost_per_outcome_usd": "3.467142857142857142857142857",
+            "outcome_rate": 0.07557354925775979,
+            "secondary_numerator": 80,
+            "secondary_denominator": 936,
+            "secondary_rate_pct": "8.547008547008547008547008547",
+            "secondary_meets_limit": true,
+            "report_ids": [
+              "outcome-report_1212",
+              "outcome-report_1214",
+              "secondary-report_669",
+              "secondary-report_670"
+            ],
+            "outcome_rate_ci_95": [
+              0.06530329351084664,
+              0.08730813622275897
+            ]
+          }
+        ],
+        "status": "analyzed",
+        "sample_adequacy": {
+          "adequate": true,
+          "minimum_clicks_per_arm": 30,
+          "observed_minimum_clicks": 1642
+        },
+        "absolute_lift": 0.026852477394178793,
+        "absolute_lift_ci_95": [
+          0.01142860057533374,
+          0.04188821748128312
+        ],
+        "relative_lift": 0.5511470985155198,
+        "p_value_two_sided": 0.0006966939872699903,
+        "statistically_significant_at_0_05": true,
+        "significance_test": "two-sided Fisher exact test",
+        "difference_interval": "95% Newcombe-Wilson interval",
+        "finding": "Outcome rate per click was 0.0487 for arm_01 and 0.0756 for arm_02; absolute lift (second minus first) 0.0269, 95% CI [0.0114, 0.0419], two-sided p=0.0006967. The difference is statistically significant; interpret it alongside cost and the secondary limit."
       }
     ],
     "evidence_refs_json": [
       {
-        "source_id": "case_596",
-        "detail": "cost_per_outcome for retained_eligible_fold8_switcher_order; budget 160 USD; cutoff 2026-03-27; eligible_fold8_return_rate limit <= 10%"
+        "source_id": "ab-test_596",
+        "detail": "Completed comparison assignments and analysis status analyzed as of 2026-03-27."
       },
       {
-        "source_id": "campaign_09",
-        "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+        "source_id": "ad_156",
+        "detail": "Creative catalog record for ad_156: ad copy and CTA; asset=media/samsung/fold8-keep-group-chats-1127073049896464.mp4."
+      },
+      {
+        "source_id": "ad_41",
+        "detail": "Creative catalog record for ad_41: ad copy and CTA; asset=media/samsung/fold8-keep-group-chats-1127073049896464.mp4."
+      },
+      {
+        "source_id": "case_596",
+        "detail": "Request objective=cost_per_outcome; budget=160; cutoff=2026-03-27; secondary constraint=eligible_fold8_return_rate <= 10."
       },
       {
         "source_id": "delivery_577",
-        "detail": "ad_41 delivery in scope scope_162; 582.48 USD observed spend"
-      },
-      {
-        "source_id": "outcome-report_1210",
-        "detail": "80 confirmed qualifying outcomes"
-      },
-      {
-        "source_id": "secondary-report_668",
-        "detail": "48 of 552 settled eligible_fold8_return_rate observations"
+        "detail": "ad_41 delivered in scope_162 on 2026-03-06; spend=582.48 USD, clicks=1642, impressions=42497."
       },
       {
         "source_id": "delivery_578",
-        "detail": "ad_156 delivery in scope scope_162; 349.44 USD observed spend"
+        "detail": "ad_156 delivered in scope_162 on 2026-03-06; spend=349.44 USD, clicks=1383, impressions=25500."
+      },
+      {
+        "source_id": "outcome-report_1210",
+        "detail": "Latest outcome record for ad_41 in scope_162 as of 2026-03-27; aggregate qualifying outcomes=80, status=confirmed."
       },
       {
         "source_id": "outcome-report_1212",
-        "detail": "40 confirmed qualifying outcomes"
+        "detail": "Latest outcome record for ad_156 in scope_162 as of 2026-03-27; aggregate qualifying outcomes=40, status=confirmed."
+      },
+      {
+        "source_id": "outcome-report_1214",
+        "detail": "Outcome or secondary report used in the cutoff-aware comparison analysis."
+      },
+      {
+        "source_id": "secondary-report_668",
+        "detail": "Latest eligible_fold8_return_rate record for ad_41 in scope_162; counts=48/552, status=confirmed."
       },
       {
         "source_id": "secondary-report_669",
-        "detail": "48 of 600 settled eligible_fold8_return_rate observations"
+        "detail": "Latest eligible_fold8_return_rate record for ad_156 in scope_162; counts=48/600, status=confirmed."
+      },
+      {
+        "source_id": "secondary-report_670",
+        "detail": "Outcome or secondary report used in the cutoff-aware comparison analysis."
       }
     ],
-    "rationale": "Allocate 160 USD across confirmed eligible placements. The plan optimizes cost_per_outcome for retained_eligible_fold8_switcher_order while requiring eligible_fold8_return_rate <= 10%."
+    "rationale": "Funded ad_41 in scope_162 for $160.00. Candidate review: selected: confirmed outcome, passing secondary constraint, and supported primary metric. The plan optimizes cost_per_outcome for retained_eligible_fold8_switcher_order, applies the eligible_fold8_return_rate <= 10% constraint, allocates $160.00, and leaves $0.00 unallocated.",
+    "_trace": {
+      "interpretation": {
+        "minimum_confirmed_outcomes": null,
+        "requires_full_block": false,
+        "max_placements": null,
+        "project_block_outcomes": false,
+        "unit_value_by_ad": {},
+        "interpretation_evidence": {}
+      },
+      "candidate_reasons": {
+        "ad_41@scope_162": "selected: confirmed outcome, passing secondary constraint, and supported primary metric"
+      },
+      "candidate_delivery_ids": {
+        "ad_156@scope_162": [
+          "delivery_578"
+        ],
+        "ad_41@scope_162": [
+          "delivery_577"
+        ]
+      },
+      "media_analysis": {},
+      "llm_usage": {
+        "provider": null,
+        "model": null,
+        "model_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": null,
+        "status": "disabled by configuration"
+      }
+    }
   },
   "evaluator": {
     "case_id": "case_596",
@@ -263,7 +494,7 @@
       "total allocation is within the request budget",
       "allocation uses eligible scope scope_162",
       "allocation is within scope spend limit for scope_162",
-      "8 distinct evidence source(s) cited"
+      "12 distinct evidence source(s) cited"
     ],
     "failures": []
   }

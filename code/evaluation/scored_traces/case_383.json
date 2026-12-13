@@ -29,14 +29,14 @@
         "scope": {
           "scope_id": "scope_1417"
         },
-        "allocation_usd": "70.0"
+        "allocation_usd": "70.00"
       },
       {
         "ad_variant_id": "ad_86",
         "scope": {
           "scope_id": "scope_1418"
         },
-        "allocation_usd": "50.0"
+        "allocation_usd": "50.00"
       }
     ],
     "decision_metrics": [
@@ -47,20 +47,25 @@
         },
         "spend_usd": "456.88",
         "qualifying_outcomes": 216,
+        "delivery_ids": [
+          "delivery_2422"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 2.12,
+          "value": "2.12",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "first_order_delivery_failure_rate",
-          "value": 7.97,
+          "value": "7.97",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 10.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "10",
+          "meets_limit": true,
+          "numerator": 80,
+          "denominator": 1004
         }
       },
       {
@@ -70,20 +75,25 @@
         },
         "spend_usd": "456.88",
         "qualifying_outcomes": 168,
+        "delivery_ids": [
+          "delivery_2423"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 2.72,
+          "value": "2.72",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "first_order_delivery_failure_rate",
-          "value": 7.79,
+          "value": "7.79",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 10.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "10",
+          "meets_limit": true,
+          "numerator": 48,
+          "denominator": 616
         }
       }
     ],
@@ -92,11 +102,11 @@
         "status": "proposed",
         "comparison_id": null,
         "arms": [
-          "current creative",
-          "single proposed edit"
+          "current funded creative",
+          "one controlled creative edit"
         ],
         "varied": [
-          "one isolated creative element"
+          "ad copy or CTA"
         ],
         "held_fixed": [
           "audience",
@@ -106,42 +116,54 @@
           "CTA",
           "spend"
         ],
-        "decision_rule": "Switch only if the edit improves first_paid_delivered_eligible_app_order and first_order_delivery_failure_rate meets <= 10%."
+        "decision_rule": "Adopt the edit only if it improves first_paid_delivered_eligible_app_order and first_order_delivery_failure_rate meets <= 10% after both arms settle."
       }
     ]
   },
   "evidence_references": [
     {
-      "source_id": "case_383",
-      "detail": "cost_per_outcome for first_paid_delivered_eligible_app_order; budget 120 USD; cutoff 2026-11-17; first_order_delivery_failure_rate limit <= 10%"
+      "source_id": "ad-limit_558",
+      "detail": "Effective ad/scope cap for ad_85 in scope_1417: 70.0 USD; Current signed spend clearance for this placement."
     },
     {
-      "source_id": "campaign_19",
-      "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+      "source_id": "ad-limit_559",
+      "detail": "Effective ad/scope cap for ad_86 in scope_1418: 50.0 USD; Current signed spend clearance for this placement."
+    },
+    {
+      "source_id": "ad_85",
+      "detail": "Ad catalog copy and CTA are the verified creative control for a one-variable test."
+    },
+    {
+      "source_id": "ad_86",
+      "detail": "Creative catalog record for ad_86: ad copy and CTA; asset=media/flipkart/pet-accessory-first-order-4829636330599991.jpg."
+    },
+    {
+      "source_id": "case_383",
+      "detail": "Request objective=cost_per_outcome; budget=120; cutoff=2026-11-17; secondary constraint=first_order_delivery_failure_rate <= 10."
     },
     {
       "source_id": "delivery_2422",
-      "detail": "ad_85 delivery in scope scope_1417; 456.88 USD observed spend"
-    },
-    {
-      "source_id": "outcome-report_5080",
-      "detail": "216 confirmed qualifying outcomes"
-    },
-    {
-      "source_id": "secondary-report_2433",
-      "detail": "80 of 1004 settled first_order_delivery_failure_rate observations"
+      "detail": "ad_85 delivered in scope_1417 on 2026-03-20; spend=456.88 USD, clicks=3839, impressions=104363."
     },
     {
       "source_id": "delivery_2423",
-      "detail": "ad_86 delivery in scope scope_1418; 456.88 USD observed spend"
+      "detail": "ad_86 delivered in scope_1418 on 2026-03-20; spend=456.88 USD, clicks=3679, impressions=96525."
+    },
+    {
+      "source_id": "outcome-report_5080",
+      "detail": "Latest outcome record for ad_85 in scope_1417 as of 2026-11-17; aggregate qualifying outcomes=216, status=confirmed."
     },
     {
       "source_id": "outcome-report_5082",
-      "detail": "168 confirmed qualifying outcomes"
+      "detail": "Latest outcome record for ad_86 in scope_1418 as of 2026-11-17; aggregate qualifying outcomes=168, status=confirmed."
+    },
+    {
+      "source_id": "secondary-report_2433",
+      "detail": "Latest first_order_delivery_failure_rate record for ad_85 in scope_1417; counts=80/1004, status=confirmed."
     },
     {
       "source_id": "secondary-report_2434",
-      "detail": "48 of 616 settled first_order_delivery_failure_rate observations"
+      "detail": "Latest first_order_delivery_failure_rate record for ad_86 in scope_1418; counts=48/616, status=confirmed."
     }
   ],
   "plan": {
@@ -152,17 +174,17 @@
         "scope": {
           "scope_id": "scope_1417"
         },
-        "allocation_usd": "70.0"
+        "allocation_usd": "70.00"
       },
       {
         "ad_variant_id": "ad_86",
         "scope": {
           "scope_id": "scope_1418"
         },
-        "allocation_usd": "50.0"
+        "allocation_usd": "50.00"
       }
     ],
-    "unallocated_budget_usd": "0.0",
+    "unallocated_budget_usd": "0.00",
     "decision_metrics_json": [
       {
         "ad_variant_id": "ad_85",
@@ -171,20 +193,25 @@
         },
         "spend_usd": "456.88",
         "qualifying_outcomes": 216,
+        "delivery_ids": [
+          "delivery_2422"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 2.12,
+          "value": "2.12",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "first_order_delivery_failure_rate",
-          "value": 7.97,
+          "value": "7.97",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 10.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "10",
+          "meets_limit": true,
+          "numerator": 80,
+          "denominator": 1004
         }
       },
       {
@@ -194,39 +221,36 @@
         },
         "spend_usd": "456.88",
         "qualifying_outcomes": 168,
+        "delivery_ids": [
+          "delivery_2423"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 2.72,
+          "value": "2.72",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "first_order_delivery_failure_rate",
-          "value": 7.79,
+          "value": "7.79",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 10.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "10",
+          "meets_limit": true,
+          "numerator": 48,
+          "denominator": 616
         }
       }
     ],
     "creative_recommendations_json": [
       {
         "ad_variant_id": "ad_85",
-        "element": "headline or copy",
-        "proposed_change": "Keep the currently supported ad creative; test only one isolated change before expanding spend.",
-        "reference": "New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.",
-        "reason": "Recommendation is limited to evidence available by the cutoff.",
+        "element": "ad copy or CTA",
+        "proposed_change": "Use the supplied copy and CTA as the control; test one single message or CTA change and keep the other fixed.",
+        "reference": "current copy: New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.; current CTA: Shop Now",
+        "reason": "These are the actual catalog fields for the funded variant. No semantic image/video interpretation was used.",
         "source_id": "ad_85"
-      },
-      {
-        "ad_variant_id": "ad_86",
-        "element": "headline or copy",
-        "proposed_change": "Keep the currently supported ad creative; test only one isolated change before expanding spend.",
-        "reference": "Start with something for your home. Check delivery to your PIN code and review the first-order offer in the Flipkart app.",
-        "reason": "Recommendation is limited to evidence available by the cutoff.",
-        "source_id": "ad_86"
       }
     ],
     "comparisons_json": [
@@ -234,11 +258,11 @@
         "status": "proposed",
         "comparison_id": null,
         "arms": [
-          "current creative",
-          "single proposed edit"
+          "current funded creative",
+          "one controlled creative edit"
         ],
         "varied": [
-          "one isolated creative element"
+          "ad copy or CTA"
         ],
         "held_fixed": [
           "audience",
@@ -248,44 +272,100 @@
           "CTA",
           "spend"
         ],
-        "decision_rule": "Switch only if the edit improves first_paid_delivered_eligible_app_order and first_order_delivery_failure_rate meets <= 10%."
+        "decision_rule": "Adopt the edit only if it improves first_paid_delivered_eligible_app_order and first_order_delivery_failure_rate meets <= 10% after both arms settle."
       }
     ],
     "evidence_refs_json": [
       {
-        "source_id": "case_383",
-        "detail": "cost_per_outcome for first_paid_delivered_eligible_app_order; budget 120 USD; cutoff 2026-11-17; first_order_delivery_failure_rate limit <= 10%"
+        "source_id": "ad-limit_558",
+        "detail": "Effective ad/scope cap for ad_85 in scope_1417: 70.0 USD; Current signed spend clearance for this placement."
       },
       {
-        "source_id": "campaign_19",
-        "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+        "source_id": "ad-limit_559",
+        "detail": "Effective ad/scope cap for ad_86 in scope_1418: 50.0 USD; Current signed spend clearance for this placement."
+      },
+      {
+        "source_id": "ad_85",
+        "detail": "Ad catalog copy and CTA are the verified creative control for a one-variable test."
+      },
+      {
+        "source_id": "ad_86",
+        "detail": "Creative catalog record for ad_86: ad copy and CTA; asset=media/flipkart/pet-accessory-first-order-4829636330599991.jpg."
+      },
+      {
+        "source_id": "case_383",
+        "detail": "Request objective=cost_per_outcome; budget=120; cutoff=2026-11-17; secondary constraint=first_order_delivery_failure_rate <= 10."
       },
       {
         "source_id": "delivery_2422",
-        "detail": "ad_85 delivery in scope scope_1417; 456.88 USD observed spend"
-      },
-      {
-        "source_id": "outcome-report_5080",
-        "detail": "216 confirmed qualifying outcomes"
-      },
-      {
-        "source_id": "secondary-report_2433",
-        "detail": "80 of 1004 settled first_order_delivery_failure_rate observations"
+        "detail": "ad_85 delivered in scope_1417 on 2026-03-20; spend=456.88 USD, clicks=3839, impressions=104363."
       },
       {
         "source_id": "delivery_2423",
-        "detail": "ad_86 delivery in scope scope_1418; 456.88 USD observed spend"
+        "detail": "ad_86 delivered in scope_1418 on 2026-03-20; spend=456.88 USD, clicks=3679, impressions=96525."
+      },
+      {
+        "source_id": "outcome-report_5080",
+        "detail": "Latest outcome record for ad_85 in scope_1417 as of 2026-11-17; aggregate qualifying outcomes=216, status=confirmed."
       },
       {
         "source_id": "outcome-report_5082",
-        "detail": "168 confirmed qualifying outcomes"
+        "detail": "Latest outcome record for ad_86 in scope_1418 as of 2026-11-17; aggregate qualifying outcomes=168, status=confirmed."
+      },
+      {
+        "source_id": "secondary-report_2433",
+        "detail": "Latest first_order_delivery_failure_rate record for ad_85 in scope_1417; counts=80/1004, status=confirmed."
       },
       {
         "source_id": "secondary-report_2434",
-        "detail": "48 of 616 settled first_order_delivery_failure_rate observations"
+        "detail": "Latest first_order_delivery_failure_rate record for ad_86 in scope_1418; counts=48/616, status=confirmed."
       }
     ],
-    "rationale": "Allocate 120 USD across confirmed eligible placements. The plan optimizes cost_per_outcome for first_paid_delivered_eligible_app_order while requiring first_order_delivery_failure_rate <= 10%."
+    "rationale": "Funded ad_85 in scope_1417 for $70.00, ad_86 in scope_1418 for $50.00. Candidate review: selected: confirmed outcome, passing secondary constraint, and supported primary metric. The plan optimizes cost_per_outcome for first_paid_delivered_eligible_app_order, applies the first_order_delivery_failure_rate <= 10% constraint, allocates $120.00, and leaves $0.00 unallocated.",
+    "_trace": {
+      "interpretation": {
+        "minimum_confirmed_outcomes": null,
+        "requires_full_block": false,
+        "max_placements": null,
+        "project_block_outcomes": false,
+        "unit_value_by_ad": {},
+        "interpretation_evidence": {}
+      },
+      "candidate_reasons": {
+        "ad_85@scope_1417": "selected: confirmed outcome, passing secondary constraint, and supported primary metric",
+        "ad_86@scope_1418": "selected: confirmed outcome, passing secondary constraint, and supported primary metric"
+      },
+      "candidate_delivery_ids": {
+        "ad_85@scope_1417": [
+          "delivery_2422"
+        ],
+        "ad_86@scope_1418": [
+          "delivery_2423"
+        ]
+      },
+      "media_analysis": {
+        "ad_85": {
+          "status": "readable",
+          "media_path": "media/flipkart/apparel-first-order-2747340085716616.jpg",
+          "media_type": "image",
+          "format": "JPEG",
+          "width": 600,
+          "height": 600,
+          "mode": "RGB",
+          "file_size_bytes": 15465,
+          "semantic_analysis": "not_run"
+        }
+      },
+      "llm_usage": {
+        "provider": null,
+        "model": null,
+        "model_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": null,
+        "status": "disabled by configuration"
+      }
+    }
   },
   "evaluator": {
     "case_id": "case_383",
@@ -304,7 +384,7 @@
       "allocation is within scope spend limit for scope_1417",
       "allocation uses eligible scope scope_1418",
       "allocation is within scope spend limit for scope_1418",
-      "8 distinct evidence source(s) cited"
+      "11 distinct evidence source(s) cited"
     ],
     "failures": []
   }

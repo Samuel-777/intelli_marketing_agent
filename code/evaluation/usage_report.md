@@ -9,5 +9,6 @@ External model/API usage: not applicable; no API calls were made.
 - Output tokens: 0
 - Total tokens: 0
 - Average tokens per request: 0.00
-- Estimated API cost: $0.000000
-- Estimated API cost per request: $0.000000
+- Estimated API cost: not available (no verified pricing configured)
+- Estimated API cost per request: not available
+- API status: disabled by configuration

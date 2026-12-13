@@ -29,7 +29,7 @@
         "scope": {
           "scope_id": "scope_1027"
         },
-        "allocation_usd": "150.0"
+        "allocation_usd": "150.00"
       }
     ],
     "decision_metrics": [
@@ -40,20 +40,25 @@
         },
         "spend_usd": "618.48",
         "qualifying_outcomes": 136,
+        "delivery_ids": [
+          "delivery_1875"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 4.55,
+          "value": "4.55",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "eligible_case_return_rate",
-          "value": 5.71,
+          "value": "5.71",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 10.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "10",
+          "meets_limit": true,
+          "numerator": 16,
+          "denominator": 280
         }
       },
       {
@@ -63,20 +68,25 @@
         },
         "spend_usd": "618.48",
         "qualifying_outcomes": 88,
+        "delivery_ids": [
+          "delivery_1876"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 7.03,
+          "value": "7.03",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "eligible_case_return_rate",
-          "value": 7.14,
+          "value": "7.14",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 10.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "10",
+          "meets_limit": true,
+          "numerator": 40,
+          "denominator": 560
         }
       }
     ],
@@ -84,36 +94,48 @@
   },
   "evidence_references": [
     {
-      "source_id": "case_574",
-      "detail": "cost_per_outcome for retained_eligible_stack_case_order; budget 150 USD; cutoff 2026-05-14; eligible_case_return_rate limit <= 10%"
+      "source_id": "ad-limit_447",
+      "detail": "Effective ad/scope cap for ad_33 in scope_1027: 150.0 USD; Updated operations approval for compatible case models in serviceable pin codes. Availability is local and cannot be transferred."
     },
     {
-      "source_id": "campaign_07",
-      "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+      "source_id": "ad-limit_449",
+      "detail": "Effective ad/scope cap for ad_34 in scope_1028: 75.0 USD; Approved local backup capacity."
+    },
+    {
+      "source_id": "ad_33",
+      "detail": "Creative catalog record for ad_33: ad copy and CTA; asset=media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-01.jpg\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-02.jpg\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-03.jpg\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-04.jpg\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-05.jpg\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-06.jpg\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-07.jpg\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-08.jpg."
+    },
+    {
+      "source_id": "ad_34",
+      "detail": "Creative catalog record for ad_34: ad copy and CTA; asset=media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-03.jpg."
+    },
+    {
+      "source_id": "case_574",
+      "detail": "Request objective=cost_per_outcome; budget=150; cutoff=2026-05-14; secondary constraint=eligible_case_return_rate <= 10."
     },
     {
       "source_id": "delivery_1875",
-      "detail": "ad_33 delivery in scope scope_1027; 618.48 USD observed spend"
-    },
-    {
-      "source_id": "outcome-report_3942",
-      "detail": "136 confirmed qualifying outcomes"
-    },
-    {
-      "source_id": "secondary-report_1944",
-      "detail": "16 of 280 settled eligible_case_return_rate observations"
+      "detail": "ad_33 delivered in scope_1027 on 2026-02-22; spend=618.48 USD, clicks=2000, impressions=111717."
     },
     {
       "source_id": "delivery_1876",
-      "detail": "ad_34 delivery in scope scope_1028; 618.48 USD observed spend"
+      "detail": "ad_34 delivered in scope_1028 on 2026-02-22; spend=618.48 USD, clicks=2867, impressions=140777."
+    },
+    {
+      "source_id": "outcome-report_3942",
+      "detail": "Latest outcome record for ad_33 in scope_1027 as of 2026-05-14; aggregate qualifying outcomes=136, status=confirmed."
     },
     {
       "source_id": "outcome-report_3944",
-      "detail": "88 confirmed qualifying outcomes"
+      "detail": "Latest outcome record for ad_34 in scope_1028 as of 2026-05-14; aggregate qualifying outcomes=88, status=confirmed."
+    },
+    {
+      "source_id": "secondary-report_1944",
+      "detail": "Latest eligible_case_return_rate record for ad_33 in scope_1027; counts=16/280, status=confirmed."
     },
     {
       "source_id": "secondary-report_1945",
-      "detail": "40 of 560 settled eligible_case_return_rate observations"
+      "detail": "Latest eligible_case_return_rate record for ad_34 in scope_1028; counts=40/560, status=confirmed."
     }
   ],
   "plan": {
@@ -124,10 +146,10 @@
         "scope": {
           "scope_id": "scope_1027"
         },
-        "allocation_usd": "150.0"
+        "allocation_usd": "150.00"
       }
     ],
-    "unallocated_budget_usd": "0.0",
+    "unallocated_budget_usd": "0.00",
     "decision_metrics_json": [
       {
         "ad_variant_id": "ad_33",
@@ -136,20 +158,25 @@
         },
         "spend_usd": "618.48",
         "qualifying_outcomes": 136,
+        "delivery_ids": [
+          "delivery_1875"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 4.55,
+          "value": "4.55",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "eligible_case_return_rate",
-          "value": 5.71,
+          "value": "5.71",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 10.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "10",
+          "meets_limit": true,
+          "numerator": 16,
+          "denominator": 280
         }
       },
       {
@@ -159,20 +186,25 @@
         },
         "spend_usd": "618.48",
         "qualifying_outcomes": 88,
+        "delivery_ids": [
+          "delivery_1876"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 7.03,
+          "value": "7.03",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "eligible_case_return_rate",
-          "value": 7.14,
+          "value": "7.14",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 10.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "10",
+          "meets_limit": true,
+          "numerator": 40,
+          "denominator": 560
         }
       }
     ],
@@ -180,39 +212,82 @@
     "comparisons_json": [],
     "evidence_refs_json": [
       {
-        "source_id": "case_574",
-        "detail": "cost_per_outcome for retained_eligible_stack_case_order; budget 150 USD; cutoff 2026-05-14; eligible_case_return_rate limit <= 10%"
+        "source_id": "ad-limit_447",
+        "detail": "Effective ad/scope cap for ad_33 in scope_1027: 150.0 USD; Updated operations approval for compatible case models in serviceable pin codes. Availability is local and cannot be transferred."
       },
       {
-        "source_id": "campaign_07",
-        "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+        "source_id": "ad-limit_449",
+        "detail": "Effective ad/scope cap for ad_34 in scope_1028: 75.0 USD; Approved local backup capacity."
+      },
+      {
+        "source_id": "ad_33",
+        "detail": "Creative catalog record for ad_33: ad copy and CTA; asset=media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-01.jpg\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-02.jpg\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-03.jpg\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-04.jpg\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-05.jpg\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-06.jpg\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-07.jpg\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-08.jpg."
+      },
+      {
+        "source_id": "ad_34",
+        "detail": "Creative catalog record for ad_34: ad copy and CTA; asset=media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-03.jpg."
+      },
+      {
+        "source_id": "case_574",
+        "detail": "Request objective=cost_per_outcome; budget=150; cutoff=2026-05-14; secondary constraint=eligible_case_return_rate <= 10."
       },
       {
         "source_id": "delivery_1875",
-        "detail": "ad_33 delivery in scope scope_1027; 618.48 USD observed spend"
-      },
-      {
-        "source_id": "outcome-report_3942",
-        "detail": "136 confirmed qualifying outcomes"
-      },
-      {
-        "source_id": "secondary-report_1944",
-        "detail": "16 of 280 settled eligible_case_return_rate observations"
+        "detail": "ad_33 delivered in scope_1027 on 2026-02-22; spend=618.48 USD, clicks=2000, impressions=111717."
       },
       {
         "source_id": "delivery_1876",
-        "detail": "ad_34 delivery in scope scope_1028; 618.48 USD observed spend"
+        "detail": "ad_34 delivered in scope_1028 on 2026-02-22; spend=618.48 USD, clicks=2867, impressions=140777."
+      },
+      {
+        "source_id": "outcome-report_3942",
+        "detail": "Latest outcome record for ad_33 in scope_1027 as of 2026-05-14; aggregate qualifying outcomes=136, status=confirmed."
       },
       {
         "source_id": "outcome-report_3944",
-        "detail": "88 confirmed qualifying outcomes"
+        "detail": "Latest outcome record for ad_34 in scope_1028 as of 2026-05-14; aggregate qualifying outcomes=88, status=confirmed."
+      },
+      {
+        "source_id": "secondary-report_1944",
+        "detail": "Latest eligible_case_return_rate record for ad_33 in scope_1027; counts=16/280, status=confirmed."
       },
       {
         "source_id": "secondary-report_1945",
-        "detail": "40 of 560 settled eligible_case_return_rate observations"
+        "detail": "Latest eligible_case_return_rate record for ad_34 in scope_1028; counts=40/560, status=confirmed."
       }
     ],
-    "rationale": "Allocate 150 USD across confirmed eligible placements. The plan optimizes cost_per_outcome for retained_eligible_stack_case_order while requiring eligible_case_return_rate <= 10%."
+    "rationale": "Funded ad_33 in scope_1027 for $150.00. Candidate review: selected: confirmed outcome, passing secondary constraint, and supported primary metric. The plan optimizes cost_per_outcome for retained_eligible_stack_case_order, applies the eligible_case_return_rate <= 10% constraint, allocates $150.00, and leaves $0.00 unallocated.",
+    "_trace": {
+      "interpretation": {
+        "minimum_confirmed_outcomes": null,
+        "requires_full_block": false,
+        "max_placements": null,
+        "project_block_outcomes": false,
+        "unit_value_by_ad": {},
+        "interpretation_evidence": {}
+      },
+      "candidate_reasons": {
+        "ad_33@scope_1027": "selected: confirmed outcome, passing secondary constraint, and supported primary metric"
+      },
+      "candidate_delivery_ids": {
+        "ad_33@scope_1027": [
+          "delivery_1875"
+        ],
+        "ad_34@scope_1028": [
+          "delivery_1876"
+        ]
+      },
+      "media_analysis": {},
+      "llm_usage": {
+        "provider": null,
+        "model": null,
+        "model_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": null,
+        "status": "disabled by configuration"
+      }
+    }
   },
   "evaluator": {
     "case_id": "case_574",
@@ -229,7 +304,7 @@
       "total allocation is within the request budget",
       "allocation uses eligible scope scope_1027",
       "allocation is within scope spend limit for scope_1027",
-      "8 distinct evidence source(s) cited"
+      "11 distinct evidence source(s) cited"
     ],
     "failures": []
   }

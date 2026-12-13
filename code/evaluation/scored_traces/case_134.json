@@ -29,33 +29,10 @@
         "scope": {
           "scope_id": "scope_142"
         },
-        "allocation_usd": "135.0"
+        "allocation_usd": "135.00"
       }
     ],
     "decision_metrics": [
-      {
-        "ad_variant_id": "ad_21",
-        "scope": {
-          "scope_id": "scope_142"
-        },
-        "spend_usd": "506.16",
-        "qualifying_outcomes": 66,
-        "primary": {
-          "name": "cost_per_outcome",
-          "value": 7.67,
-          "unit": "USD",
-          "status": "confirmed"
-        },
-        "secondary": {
-          "name": "rejected_eligible_area_claim_rate",
-          "value": 7.27,
-          "unit": "percent",
-          "status": "confirmed",
-          "limit": 8.0,
-          "operator": "<=",
-          "meets_limit": true
-        }
-      },
       {
         "ad_variant_id": "ad_148",
         "scope": {
@@ -63,26 +40,58 @@
         },
         "spend_usd": "506.16",
         "qualifying_outcomes": 150,
+        "delivery_ids": [
+          "delivery_547"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 3.37,
+          "value": "3.37",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "rejected_eligible_area_claim_rate",
-          "value": 6.54,
+          "value": "6.54",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 8.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "8",
+          "meets_limit": true,
+          "numerator": 42,
+          "denominator": 642
+        }
+      },
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_142"
+        },
+        "spend_usd": "506.16",
+        "qualifying_outcomes": 66,
+        "delivery_ids": [
+          "delivery_546"
+        ],
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": "7.67",
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": "7.27",
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": "8",
+          "meets_limit": true,
+          "numerator": 48,
+          "denominator": 660
         }
       }
     ],
     "comparisons": [
       {
-        "status": "analyzed",
         "comparison_id": "ab-test_134",
         "arms": [
           "arm_01",
@@ -96,42 +105,122 @@
           "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend. The Cadbury control ran on Facebook feed in Greater London on 2026-11-25.",
           "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend. The Cadbury treatment ran on Facebook feed in Greater London on 2026-11-25."
         ],
-        "finding": "Completed comparison ab-test_134 is available by 2026-12-12; inspect arm outcomes before changing the rollout."
+        "arm_results": [
+          {
+            "arm_id": "arm_01",
+            "delivery_ids": [
+              "delivery_546"
+            ],
+            "status": "ready",
+            "outcome_status": "confirmed",
+            "secondary_status": "confirmed",
+            "qualifying_outcomes": 66,
+            "clicks": 1626,
+            "impressions": 41060,
+            "spend_usd": "506.16",
+            "cost_per_outcome_usd": "7.669090909090909090909090909",
+            "outcome_rate": 0.04059040590405904,
+            "secondary_numerator": 48,
+            "secondary_denominator": 660,
+            "secondary_rate_pct": "7.272727272727272727272727273",
+            "secondary_meets_limit": true,
+            "report_ids": [
+              "outcome-report_1148",
+              "secondary-report_636"
+            ],
+            "outcome_rate_ci_95": [
+              0.032031695136752796,
+              0.05131472980876616
+            ]
+          },
+          {
+            "arm_id": "arm_02",
+            "delivery_ids": [
+              "delivery_547"
+            ],
+            "status": "ready",
+            "outcome_status": "confirmed",
+            "secondary_status": "confirmed",
+            "qualifying_outcomes": 150,
+            "clicks": 1739,
+            "impressions": 41060,
+            "spend_usd": "506.16",
+            "cost_per_outcome_usd": "3.3744",
+            "outcome_rate": 0.08625646923519265,
+            "secondary_numerator": 42,
+            "secondary_denominator": 642,
+            "secondary_rate_pct": "6.542056074766355140186915888",
+            "secondary_meets_limit": true,
+            "report_ids": [
+              "outcome-report_1150",
+              "secondary-report_637"
+            ],
+            "outcome_rate_ci_95": [
+              0.07395654883752073,
+              0.10038028328391077
+            ]
+          }
+        ],
+        "status": "analyzed",
+        "sample_adequacy": {
+          "adequate": true,
+          "minimum_clicks_per_arm": 30,
+          "observed_minimum_clicks": 1626
+        },
+        "absolute_lift": 0.045666063331133606,
+        "absolute_lift_ci_95": [
+          0.02934738798654334,
+          0.062180712987761844
+        ],
+        "relative_lift": 1.1250457420670188,
+        "p_value_two_sided": 4.764573046484134e-08,
+        "statistically_significant_at_0_05": true,
+        "significance_test": "two-sided Fisher exact test",
+        "difference_interval": "95% Newcombe-Wilson interval",
+        "finding": "Outcome rate per click was 0.0406 for arm_01 and 0.0863 for arm_02; absolute lift (second minus first) 0.0457, 95% CI [0.0293, 0.0622], two-sided p=4.765e-08. The difference is statistically significant; interpret it alongside cost and the secondary limit."
       }
     ]
   },
   "evidence_references": [
     {
-      "source_id": "case_134",
-      "detail": "cost_per_outcome for confirmed_eligible_gift_claim; budget 135 USD; cutoff 2026-12-12; rejected_eligible_area_claim_rate limit <= 8%"
+      "source_id": "ab-test_134",
+      "detail": "Completed comparison assignments and analysis status analyzed as of 2026-12-12."
     },
     {
-      "source_id": "campaign_04",
-      "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+      "source_id": "ad_148",
+      "detail": "Creative catalog record for ad_148: ad copy and CTA; asset=media/cadbury/secret-santa-jeff-6s-1654608049659933.mp4."
+    },
+    {
+      "source_id": "ad_21",
+      "detail": "Creative catalog record for ad_21: ad copy and CTA; asset=media/cadbury/secret-santa-jeff-6s-1654608049659933.mp4."
+    },
+    {
+      "source_id": "case_134",
+      "detail": "Request objective=cost_per_outcome; budget=135; cutoff=2026-12-12; secondary constraint=rejected_eligible_area_claim_rate <= 8."
     },
     {
       "source_id": "delivery_546",
-      "detail": "ad_21 delivery in scope scope_142; 506.16 USD observed spend"
-    },
-    {
-      "source_id": "outcome-report_1148",
-      "detail": "66 confirmed qualifying outcomes"
-    },
-    {
-      "source_id": "secondary-report_636",
-      "detail": "48 of 660 settled rejected_eligible_area_claim_rate observations"
+      "detail": "ad_21 delivered in scope_142 on 2026-11-25; spend=506.16 USD, clicks=1626, impressions=41060."
     },
     {
       "source_id": "delivery_547",
-      "detail": "ad_148 delivery in scope scope_142; 506.16 USD observed spend"
+      "detail": "ad_148 delivered in scope_142 on 2026-11-25; spend=506.16 USD, clicks=1739, impressions=41060."
+    },
+    {
+      "source_id": "outcome-report_1148",
+      "detail": "Latest outcome record for ad_21 in scope_142 as of 2026-12-12; aggregate qualifying outcomes=66, status=confirmed."
     },
     {
       "source_id": "outcome-report_1150",
-      "detail": "150 confirmed qualifying outcomes"
+      "detail": "Latest outcome record for ad_148 in scope_142 as of 2026-12-12; aggregate qualifying outcomes=150, status=confirmed."
+    },
+    {
+      "source_id": "secondary-report_636",
+      "detail": "Latest rejected_eligible_area_claim_rate record for ad_21 in scope_142; counts=48/660, status=confirmed."
     },
     {
       "source_id": "secondary-report_637",
-      "detail": "42 of 642 settled rejected_eligible_area_claim_rate observations"
+      "detail": "Latest rejected_eligible_area_claim_rate record for ad_148 in scope_142; counts=42/642, status=confirmed."
     }
   ],
   "plan": {
@@ -142,34 +231,11 @@
         "scope": {
           "scope_id": "scope_142"
         },
-        "allocation_usd": "135.0"
+        "allocation_usd": "135.00"
       }
     ],
-    "unallocated_budget_usd": "0.0",
+    "unallocated_budget_usd": "0.00",
     "decision_metrics_json": [
-      {
-        "ad_variant_id": "ad_21",
-        "scope": {
-          "scope_id": "scope_142"
-        },
-        "spend_usd": "506.16",
-        "qualifying_outcomes": 66,
-        "primary": {
-          "name": "cost_per_outcome",
-          "value": 7.67,
-          "unit": "USD",
-          "status": "confirmed"
-        },
-        "secondary": {
-          "name": "rejected_eligible_area_claim_rate",
-          "value": 7.27,
-          "unit": "percent",
-          "status": "confirmed",
-          "limit": 8.0,
-          "operator": "<=",
-          "meets_limit": true
-        }
-      },
       {
         "ad_variant_id": "ad_148",
         "scope": {
@@ -177,36 +243,59 @@
         },
         "spend_usd": "506.16",
         "qualifying_outcomes": 150,
+        "delivery_ids": [
+          "delivery_547"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 3.37,
+          "value": "3.37",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "rejected_eligible_area_claim_rate",
-          "value": 6.54,
+          "value": "6.54",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 8.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "8",
+          "meets_limit": true,
+          "numerator": 42,
+          "denominator": 642
+        }
+      },
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_142"
+        },
+        "spend_usd": "506.16",
+        "qualifying_outcomes": 66,
+        "delivery_ids": [
+          "delivery_546"
+        ],
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": "7.67",
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": "7.27",
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": "8",
+          "meets_limit": true,
+          "numerator": 48,
+          "denominator": 660
         }
       }
     ],
-    "creative_recommendations_json": [
-      {
-        "ad_variant_id": "ad_148",
-        "element": "video opening",
-        "proposed_change": "Keep the currently supported ad creative; test only one isolated change before expanding spend.",
-        "reference": "Find a participating Secret Santa poster to start your gift claim.\nWhat if you could send a free gift, in secret, to someone special? Look out for a poster near you…",
-        "reason": "Recommendation is limited to evidence available by the cutoff.",
-        "source_id": "ad_148"
-      }
-    ],
+    "creative_recommendations_json": [],
     "comparisons_json": [
       {
-        "status": "analyzed",
         "comparison_id": "ab-test_134",
         "arms": [
           "arm_01",
@@ -220,44 +309,155 @@
           "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend. The Cadbury control ran on Facebook feed in Greater London on 2026-11-25.",
           "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend. The Cadbury treatment ran on Facebook feed in Greater London on 2026-11-25."
         ],
-        "finding": "Completed comparison ab-test_134 is available by 2026-12-12; inspect arm outcomes before changing the rollout."
+        "arm_results": [
+          {
+            "arm_id": "arm_01",
+            "delivery_ids": [
+              "delivery_546"
+            ],
+            "status": "ready",
+            "outcome_status": "confirmed",
+            "secondary_status": "confirmed",
+            "qualifying_outcomes": 66,
+            "clicks": 1626,
+            "impressions": 41060,
+            "spend_usd": "506.16",
+            "cost_per_outcome_usd": "7.669090909090909090909090909",
+            "outcome_rate": 0.04059040590405904,
+            "secondary_numerator": 48,
+            "secondary_denominator": 660,
+            "secondary_rate_pct": "7.272727272727272727272727273",
+            "secondary_meets_limit": true,
+            "report_ids": [
+              "outcome-report_1148",
+              "secondary-report_636"
+            ],
+            "outcome_rate_ci_95": [
+              0.032031695136752796,
+              0.05131472980876616
+            ]
+          },
+          {
+            "arm_id": "arm_02",
+            "delivery_ids": [
+              "delivery_547"
+            ],
+            "status": "ready",
+            "outcome_status": "confirmed",
+            "secondary_status": "confirmed",
+            "qualifying_outcomes": 150,
+            "clicks": 1739,
+            "impressions": 41060,
+            "spend_usd": "506.16",
+            "cost_per_outcome_usd": "3.3744",
+            "outcome_rate": 0.08625646923519265,
+            "secondary_numerator": 42,
+            "secondary_denominator": 642,
+            "secondary_rate_pct": "6.542056074766355140186915888",
+            "secondary_meets_limit": true,
+            "report_ids": [
+              "outcome-report_1150",
+              "secondary-report_637"
+            ],
+            "outcome_rate_ci_95": [
+              0.07395654883752073,
+              0.10038028328391077
+            ]
+          }
+        ],
+        "status": "analyzed",
+        "sample_adequacy": {
+          "adequate": true,
+          "minimum_clicks_per_arm": 30,
+          "observed_minimum_clicks": 1626
+        },
+        "absolute_lift": 0.045666063331133606,
+        "absolute_lift_ci_95": [
+          0.02934738798654334,
+          0.062180712987761844
+        ],
+        "relative_lift": 1.1250457420670188,
+        "p_value_two_sided": 4.764573046484134e-08,
+        "statistically_significant_at_0_05": true,
+        "significance_test": "two-sided Fisher exact test",
+        "difference_interval": "95% Newcombe-Wilson interval",
+        "finding": "Outcome rate per click was 0.0406 for arm_01 and 0.0863 for arm_02; absolute lift (second minus first) 0.0457, 95% CI [0.0293, 0.0622], two-sided p=4.765e-08. The difference is statistically significant; interpret it alongside cost and the secondary limit."
       }
     ],
     "evidence_refs_json": [
       {
-        "source_id": "case_134",
-        "detail": "cost_per_outcome for confirmed_eligible_gift_claim; budget 135 USD; cutoff 2026-12-12; rejected_eligible_area_claim_rate limit <= 8%"
+        "source_id": "ab-test_134",
+        "detail": "Completed comparison assignments and analysis status analyzed as of 2026-12-12."
       },
       {
-        "source_id": "campaign_04",
-        "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+        "source_id": "ad_148",
+        "detail": "Creative catalog record for ad_148: ad copy and CTA; asset=media/cadbury/secret-santa-jeff-6s-1654608049659933.mp4."
+      },
+      {
+        "source_id": "ad_21",
+        "detail": "Creative catalog record for ad_21: ad copy and CTA; asset=media/cadbury/secret-santa-jeff-6s-1654608049659933.mp4."
+      },
+      {
+        "source_id": "case_134",
+        "detail": "Request objective=cost_per_outcome; budget=135; cutoff=2026-12-12; secondary constraint=rejected_eligible_area_claim_rate <= 8."
       },
       {
         "source_id": "delivery_546",
-        "detail": "ad_21 delivery in scope scope_142; 506.16 USD observed spend"
-      },
-      {
-        "source_id": "outcome-report_1148",
-        "detail": "66 confirmed qualifying outcomes"
-      },
-      {
-        "source_id": "secondary-report_636",
-        "detail": "48 of 660 settled rejected_eligible_area_claim_rate observations"
+        "detail": "ad_21 delivered in scope_142 on 2026-11-25; spend=506.16 USD, clicks=1626, impressions=41060."
       },
       {
         "source_id": "delivery_547",
-        "detail": "ad_148 delivery in scope scope_142; 506.16 USD observed spend"
+        "detail": "ad_148 delivered in scope_142 on 2026-11-25; spend=506.16 USD, clicks=1739, impressions=41060."
+      },
+      {
+        "source_id": "outcome-report_1148",
+        "detail": "Latest outcome record for ad_21 in scope_142 as of 2026-12-12; aggregate qualifying outcomes=66, status=confirmed."
       },
       {
         "source_id": "outcome-report_1150",
-        "detail": "150 confirmed qualifying outcomes"
+        "detail": "Latest outcome record for ad_148 in scope_142 as of 2026-12-12; aggregate qualifying outcomes=150, status=confirmed."
+      },
+      {
+        "source_id": "secondary-report_636",
+        "detail": "Latest rejected_eligible_area_claim_rate record for ad_21 in scope_142; counts=48/660, status=confirmed."
       },
       {
         "source_id": "secondary-report_637",
-        "detail": "42 of 642 settled rejected_eligible_area_claim_rate observations"
+        "detail": "Latest rejected_eligible_area_claim_rate record for ad_148 in scope_142; counts=42/642, status=confirmed."
       }
     ],
-    "rationale": "Allocate 135 USD across confirmed eligible placements. The plan optimizes cost_per_outcome for confirmed_eligible_gift_claim while requiring rejected_eligible_area_claim_rate <= 8%."
+    "rationale": "Funded ad_148 in scope_142 for $135.00. Candidate review: selected: confirmed outcome, passing secondary constraint, and supported primary metric. The plan optimizes cost_per_outcome for confirmed_eligible_gift_claim, applies the rejected_eligible_area_claim_rate <= 8% constraint, allocates $135.00, and leaves $0.00 unallocated.",
+    "_trace": {
+      "interpretation": {
+        "minimum_confirmed_outcomes": null,
+        "requires_full_block": false,
+        "max_placements": null,
+        "project_block_outcomes": false,
+        "unit_value_by_ad": {},
+        "interpretation_evidence": {}
+      },
+      "candidate_reasons": {
+        "ad_148@scope_142": "selected: confirmed outcome, passing secondary constraint, and supported primary metric"
+      },
+      "candidate_delivery_ids": {
+        "ad_148@scope_142": [
+          "delivery_547"
+        ],
+        "ad_21@scope_142": [
+          "delivery_546"
+        ]
+      },
+      "media_analysis": {},
+      "llm_usage": {
+        "provider": null,
+        "model": null,
+        "model_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": null,
+        "status": "disabled by configuration"
+      }
+    }
   },
   "evaluator": {
     "case_id": "case_134",
@@ -274,7 +474,7 @@
       "total allocation is within the request budget",
       "allocation uses eligible scope scope_142",
       "allocation is within scope spend limit for scope_142",
-      "8 distinct evidence source(s) cited"
+      "10 distinct evidence source(s) cited"
     ],
     "failures": []
   }

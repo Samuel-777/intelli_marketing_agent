@@ -29,7 +29,7 @@
         "scope": {
           "scope_id": "scope_442"
         },
-        "allocation_usd": "65.0"
+        "allocation_usd": "65.00"
       }
     ],
     "decision_metrics": [
@@ -39,21 +39,26 @@
           "scope_id": "scope_442"
         },
         "spend_usd": "415.25",
-        "qualifying_outcomes": 0,
+        "qualifying_outcomes": null,
+        "delivery_ids": [
+          "delivery_986"
+        ],
         "primary": {
           "name": "cost_per_outcome",
           "value": null,
           "unit": "USD",
-          "status": "confirmed"
+          "status": "pending"
         },
         "secondary": {
           "name": "qualified_demo_no_show_rate",
-          "value": 17.65,
+          "value": "17.65",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 20.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "20",
+          "meets_limit": true,
+          "numerator": 30,
+          "denominator": 170
         }
       },
       {
@@ -61,22 +66,27 @@
         "scope": {
           "scope_id": "scope_442"
         },
-        "spend_usd": "493.1",
+        "spend_usd": "493.10",
         "qualifying_outcomes": 50,
+        "delivery_ids": [
+          "delivery_987"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 9.86,
+          "value": "9.86",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "qualified_demo_no_show_rate",
-          "value": 18.06,
+          "value": "18.06",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 20.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "20",
+          "meets_limit": true,
+          "numerator": 52,
+          "denominator": 288
         }
       }
     ],
@@ -85,11 +95,11 @@
         "status": "proposed",
         "comparison_id": null,
         "arms": [
-          "current creative",
-          "single proposed edit"
+          "current funded creative",
+          "one controlled creative edit"
         ],
         "varied": [
-          "one isolated creative element"
+          "ad copy or CTA"
         ],
         "held_fixed": [
           "audience",
@@ -99,42 +109,50 @@
           "CTA",
           "spend"
         ],
-        "decision_rule": "Switch only if the edit improves attended_qualified_token_spend_demo and qualified_demo_no_show_rate meets <= 20%."
+        "decision_rule": "Adopt the edit only if it improves attended_qualified_token_spend_demo and qualified_demo_no_show_rate meets <= 20% after both arms settle."
       }
     ]
   },
   "evidence_references": [
     {
-      "source_id": "case_235",
-      "detail": "cost_per_outcome for attended_qualified_token_spend_demo; budget 130 USD; cutoff 2026-01-13; qualified_demo_no_show_rate limit <= 20%"
+      "source_id": "ad-limit_94",
+      "detail": "Effective ad/scope cap for ad_55 in scope_442: 65.0 USD; Current approved ceiling for this delivery line."
     },
     {
-      "source_id": "campaign_12",
-      "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+      "source_id": "ad_54",
+      "detail": "Creative catalog record for ad_54: ad copy and CTA; asset=media/ramp/ai-cost-ownership-2699190287187759.jpg."
+    },
+    {
+      "source_id": "ad_55",
+      "detail": "Ad catalog copy and CTA are the verified creative control for a one-variable test."
+    },
+    {
+      "source_id": "case_235",
+      "detail": "Request objective=cost_per_outcome; budget=130; cutoff=2026-01-13; secondary constraint=qualified_demo_no_show_rate <= 20."
     },
     {
       "source_id": "delivery_986",
-      "detail": "ad_54 delivery in scope scope_442; 415.25 USD observed spend"
-    },
-    {
-      "source_id": "outcome-report_2026",
-      "detail": "Qualifying outcome evidence is pending"
-    },
-    {
-      "source_id": "secondary-report_1055",
-      "detail": "30 of 170 settled qualified_demo_no_show_rate observations"
+      "detail": "ad_54 delivered in scope_442 on 2025-12-30; spend=415.25 USD, clicks=681, impressions=31153."
     },
     {
       "source_id": "delivery_987",
-      "detail": "ad_55 delivery in scope scope_442; 493.1 USD observed spend"
+      "detail": "ad_55 delivered in scope_442 on 2025-12-30; spend=493.1 USD, clicks=1086, impressions=35158."
     },
     {
       "source_id": "outcome-report_2025",
-      "detail": "50 confirmed qualifying outcomes"
+      "detail": "Latest outcome record for ad_55 in scope_442 as of 2026-01-13; aggregate qualifying outcomes=50, status=confirmed."
+    },
+    {
+      "source_id": "outcome-report_2026",
+      "detail": "Latest outcome record for ad_54 in scope_442 as of 2026-01-13; aggregate qualifying outcomes=None, status=pending."
+    },
+    {
+      "source_id": "secondary-report_1055",
+      "detail": "Latest qualified_demo_no_show_rate record for ad_54 in scope_442; counts=30/170, status=confirmed."
     },
     {
       "source_id": "secondary-report_1056",
-      "detail": "52 of 288 settled qualified_demo_no_show_rate observations"
+      "detail": "Latest qualified_demo_no_show_rate record for ad_55 in scope_442; counts=52/288, status=confirmed."
     }
   ],
   "plan": {
@@ -145,10 +163,10 @@
         "scope": {
           "scope_id": "scope_442"
         },
-        "allocation_usd": "65.0"
+        "allocation_usd": "65.00"
       }
     ],
-    "unallocated_budget_usd": "65.0",
+    "unallocated_budget_usd": "65.00",
     "decision_metrics_json": [
       {
         "ad_variant_id": "ad_54",
@@ -156,21 +174,26 @@
           "scope_id": "scope_442"
         },
         "spend_usd": "415.25",
-        "qualifying_outcomes": 0,
+        "qualifying_outcomes": null,
+        "delivery_ids": [
+          "delivery_986"
+        ],
         "primary": {
           "name": "cost_per_outcome",
           "value": null,
           "unit": "USD",
-          "status": "confirmed"
+          "status": "pending"
         },
         "secondary": {
           "name": "qualified_demo_no_show_rate",
-          "value": 17.65,
+          "value": "17.65",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 20.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "20",
+          "meets_limit": true,
+          "numerator": 30,
+          "denominator": 170
         }
       },
       {
@@ -178,32 +201,37 @@
         "scope": {
           "scope_id": "scope_442"
         },
-        "spend_usd": "493.1",
+        "spend_usd": "493.10",
         "qualifying_outcomes": 50,
+        "delivery_ids": [
+          "delivery_987"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 9.86,
+          "value": "9.86",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "qualified_demo_no_show_rate",
-          "value": 18.06,
+          "value": "18.06",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 20.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "20",
+          "meets_limit": true,
+          "numerator": 52,
+          "denominator": 288
         }
       }
     ],
     "creative_recommendations_json": [
       {
         "ad_variant_id": "ad_55",
-        "element": "headline or copy",
-        "proposed_change": "Keep the currently supported ad creative; test only one isolated change before expanding spend.",
-        "reference": "Give Finance a clearer view of connected AI spend across supported providers with Ramp Token Spend Management. Explore it in a demo.",
-        "reason": "Recommendation is limited to evidence available by the cutoff.",
+        "element": "ad copy or CTA",
+        "proposed_change": "Use the supplied copy and CTA as the control; test one single message or CTA change and keep the other fixed.",
+        "reference": "current copy: Give Finance a clearer view of connected AI spend across supported providers with Ramp Token Spend Management. Explore it in a demo.; current CTA: Request a demo",
+        "reason": "These are the actual catalog fields for the funded variant. No semantic image/video interpretation was used.",
         "source_id": "ad_55"
       }
     ],
@@ -212,11 +240,11 @@
         "status": "proposed",
         "comparison_id": null,
         "arms": [
-          "current creative",
-          "single proposed edit"
+          "current funded creative",
+          "one controlled creative edit"
         ],
         "varied": [
-          "one isolated creative element"
+          "ad copy or CTA"
         ],
         "held_fixed": [
           "audience",
@@ -226,44 +254,96 @@
           "CTA",
           "spend"
         ],
-        "decision_rule": "Switch only if the edit improves attended_qualified_token_spend_demo and qualified_demo_no_show_rate meets <= 20%."
+        "decision_rule": "Adopt the edit only if it improves attended_qualified_token_spend_demo and qualified_demo_no_show_rate meets <= 20% after both arms settle."
       }
     ],
     "evidence_refs_json": [
       {
-        "source_id": "case_235",
-        "detail": "cost_per_outcome for attended_qualified_token_spend_demo; budget 130 USD; cutoff 2026-01-13; qualified_demo_no_show_rate limit <= 20%"
+        "source_id": "ad-limit_94",
+        "detail": "Effective ad/scope cap for ad_55 in scope_442: 65.0 USD; Current approved ceiling for this delivery line."
       },
       {
-        "source_id": "campaign_12",
-        "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+        "source_id": "ad_54",
+        "detail": "Creative catalog record for ad_54: ad copy and CTA; asset=media/ramp/ai-cost-ownership-2699190287187759.jpg."
+      },
+      {
+        "source_id": "ad_55",
+        "detail": "Ad catalog copy and CTA are the verified creative control for a one-variable test."
+      },
+      {
+        "source_id": "case_235",
+        "detail": "Request objective=cost_per_outcome; budget=130; cutoff=2026-01-13; secondary constraint=qualified_demo_no_show_rate <= 20."
       },
       {
         "source_id": "delivery_986",
-        "detail": "ad_54 delivery in scope scope_442; 415.25 USD observed spend"
-      },
-      {
-        "source_id": "outcome-report_2026",
-        "detail": "Qualifying outcome evidence is pending"
-      },
-      {
-        "source_id": "secondary-report_1055",
-        "detail": "30 of 170 settled qualified_demo_no_show_rate observations"
+        "detail": "ad_54 delivered in scope_442 on 2025-12-30; spend=415.25 USD, clicks=681, impressions=31153."
       },
       {
         "source_id": "delivery_987",
-        "detail": "ad_55 delivery in scope scope_442; 493.1 USD observed spend"
+        "detail": "ad_55 delivered in scope_442 on 2025-12-30; spend=493.1 USD, clicks=1086, impressions=35158."
       },
       {
         "source_id": "outcome-report_2025",
-        "detail": "50 confirmed qualifying outcomes"
+        "detail": "Latest outcome record for ad_55 in scope_442 as of 2026-01-13; aggregate qualifying outcomes=50, status=confirmed."
+      },
+      {
+        "source_id": "outcome-report_2026",
+        "detail": "Latest outcome record for ad_54 in scope_442 as of 2026-01-13; aggregate qualifying outcomes=None, status=pending."
+      },
+      {
+        "source_id": "secondary-report_1055",
+        "detail": "Latest qualified_demo_no_show_rate record for ad_54 in scope_442; counts=30/170, status=confirmed."
       },
       {
         "source_id": "secondary-report_1056",
-        "detail": "52 of 288 settled qualified_demo_no_show_rate observations"
+        "detail": "Latest qualified_demo_no_show_rate record for ad_55 in scope_442; counts=52/288, status=confirmed."
       }
     ],
-    "rationale": "Allocate 65 USD across confirmed eligible placements. The plan optimizes cost_per_outcome for attended_qualified_token_spend_demo while requiring qualified_demo_no_show_rate <= 20%."
+    "rationale": "Funded ad_55 in scope_442 for $65.00. Candidate review: qualifying outcomes are pending; selected: confirmed outcome, passing secondary constraint, and supported primary metric. The plan optimizes cost_per_outcome for attended_qualified_token_spend_demo, applies the qualified_demo_no_show_rate <= 20% constraint, allocates $65.00, and leaves $65.00 unallocated.",
+    "_trace": {
+      "interpretation": {
+        "minimum_confirmed_outcomes": null,
+        "requires_full_block": false,
+        "max_placements": null,
+        "project_block_outcomes": false,
+        "unit_value_by_ad": {},
+        "interpretation_evidence": {}
+      },
+      "candidate_reasons": {
+        "ad_54@scope_442": "qualifying outcomes are pending",
+        "ad_55@scope_442": "selected: confirmed outcome, passing secondary constraint, and supported primary metric"
+      },
+      "candidate_delivery_ids": {
+        "ad_54@scope_442": [
+          "delivery_986"
+        ],
+        "ad_55@scope_442": [
+          "delivery_987"
+        ]
+      },
+      "media_analysis": {
+        "ad_55": {
+          "status": "readable",
+          "media_path": "media/ramp/ai-spend-visibility-29895819873336825.jpg",
+          "media_type": "image",
+          "format": "JPEG",
+          "width": 480,
+          "height": 600,
+          "mode": "RGB",
+          "file_size_bytes": 23492,
+          "semantic_analysis": "not_run"
+        }
+      },
+      "llm_usage": {
+        "provider": null,
+        "model": null,
+        "model_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": null,
+        "status": "disabled by configuration"
+      }
+    }
   },
   "evaluator": {
     "case_id": "case_235",
@@ -279,7 +359,7 @@
       "allocations and unallocated budget reconcile",
       "total allocation is within the request budget",
       "allocation uses eligible scope scope_442",
-      "8 distinct evidence source(s) cited"
+      "10 distinct evidence source(s) cited"
     ],
     "failures": []
   }

@@ -29,7 +29,7 @@
         "scope": {
           "scope_id": "scope_630"
         },
-        "allocation_usd": "125.0"
+        "allocation_usd": "125.00"
       }
     ],
     "decision_metrics": [
@@ -40,20 +40,25 @@
         },
         "spend_usd": "1191.36",
         "qualifying_outcomes": 228,
+        "delivery_ids": [
+          "delivery_1275"
+        ],
         "primary": {
           "name": "net_value_per_historical_ad_dollar",
-          "value": 5.23,
-          "unit": "USD",
+          "value": "3.98",
+          "unit": "USD per USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "late_gift_delivery_rate",
-          "value": 9.0,
+          "value": "9.00",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 8.0,
           "operator": "<=",
-          "meets_limit": false
+          "limit": "8",
+          "meets_limit": false,
+          "numerator": 81,
+          "denominator": 900
         }
       },
       {
@@ -63,20 +68,25 @@
         },
         "spend_usd": "1191.36",
         "qualifying_outcomes": 168,
+        "delivery_ids": [
+          "delivery_1276"
+        ],
         "primary": {
           "name": "net_value_per_historical_ad_dollar",
-          "value": 7.09,
-          "unit": "USD",
+          "value": "2.67",
+          "unit": "USD per USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "late_gift_delivery_rate",
-          "value": 6.0,
+          "value": "6.00",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 8.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "8",
+          "meets_limit": true,
+          "numerator": 72,
+          "denominator": 1200
         }
       }
     ],
@@ -84,36 +94,40 @@
   },
   "evidence_references": [
     {
-      "source_id": "case_577",
-      "detail": "net_value for retained_eligible_playset_order; budget 125 USD; cutoff 2026-12-20; late_gift_delivery_rate limit <= 8%"
+      "source_id": "ad_50",
+      "detail": "Creative catalog record for ad_50: ad copy and CTA; asset=media/barnes-and-noble/calico-critters-cozy-cottage-1540755104503237.mp4."
     },
     {
-      "source_id": "campaign_11",
-      "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+      "source_id": "ad_51",
+      "detail": "Creative catalog record for ad_51: ad copy and CTA; asset=media/barnes-and-noble/calico-critters-country-home-1589523562945412.mp4."
+    },
+    {
+      "source_id": "case_577",
+      "detail": "Request objective=net_value; budget=125; cutoff=2026-12-20; secondary constraint=late_gift_delivery_rate <= 8. Interpreted signed unit value for * from request text: outcome_value_usd structured request field"
     },
     {
       "source_id": "delivery_1275",
-      "detail": "ad_50 delivery in scope scope_630; 1191.36 USD observed spend"
-    },
-    {
-      "source_id": "outcome-report_2679",
-      "detail": "228 confirmed qualifying outcomes"
-    },
-    {
-      "source_id": "secondary-report_1344",
-      "detail": "81 of 900 settled late_gift_delivery_rate observations"
+      "detail": "ad_50 delivered in scope_630 on 2026-11-17; spend=1191.36 USD, clicks=2115, impressions=65162."
     },
     {
       "source_id": "delivery_1276",
-      "detail": "ad_51 delivery in scope scope_630; 1191.36 USD observed spend"
+      "detail": "ad_51 delivered in scope_630 on 2026-11-17; spend=1191.36 USD, clicks=3085, impressions=69491."
+    },
+    {
+      "source_id": "outcome-report_2679",
+      "detail": "Latest outcome record for ad_50 in scope_630 as of 2026-12-20; aggregate qualifying outcomes=228, status=confirmed."
     },
     {
       "source_id": "outcome-report_2681",
-      "detail": "168 confirmed qualifying outcomes"
+      "detail": "Latest outcome record for ad_51 in scope_630 as of 2026-12-20; aggregate qualifying outcomes=168, status=confirmed."
+    },
+    {
+      "source_id": "secondary-report_1344",
+      "detail": "Latest late_gift_delivery_rate record for ad_50 in scope_630; counts=81/900, status=confirmed."
     },
     {
       "source_id": "secondary-report_1345",
-      "detail": "72 of 1200 settled late_gift_delivery_rate observations"
+      "detail": "Latest late_gift_delivery_rate record for ad_51 in scope_630; counts=72/1200, status=confirmed."
     }
   ],
   "plan": {
@@ -124,10 +138,10 @@
         "scope": {
           "scope_id": "scope_630"
         },
-        "allocation_usd": "125.0"
+        "allocation_usd": "125.00"
       }
     ],
-    "unallocated_budget_usd": "0.0",
+    "unallocated_budget_usd": "0.00",
     "decision_metrics_json": [
       {
         "ad_variant_id": "ad_50",
@@ -136,20 +150,25 @@
         },
         "spend_usd": "1191.36",
         "qualifying_outcomes": 228,
+        "delivery_ids": [
+          "delivery_1275"
+        ],
         "primary": {
           "name": "net_value_per_historical_ad_dollar",
-          "value": 5.23,
-          "unit": "USD",
+          "value": "3.98",
+          "unit": "USD per USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "late_gift_delivery_rate",
-          "value": 9.0,
+          "value": "9.00",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 8.0,
           "operator": "<=",
-          "meets_limit": false
+          "limit": "8",
+          "meets_limit": false,
+          "numerator": 81,
+          "denominator": 900
         }
       },
       {
@@ -159,69 +178,105 @@
         },
         "spend_usd": "1191.36",
         "qualifying_outcomes": 168,
+        "delivery_ids": [
+          "delivery_1276"
+        ],
         "primary": {
           "name": "net_value_per_historical_ad_dollar",
-          "value": 7.09,
-          "unit": "USD",
+          "value": "2.67",
+          "unit": "USD per USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "late_gift_delivery_rate",
-          "value": 6.0,
+          "value": "6.00",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 8.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "8",
+          "meets_limit": true,
+          "numerator": 72,
+          "denominator": 1200
         }
       }
     ],
-    "creative_recommendations_json": [
-      {
-        "ad_variant_id": "ad_51",
-        "element": "video opening",
-        "proposed_change": "Keep the currently supported ad creative; test only one isolated change before expanding spend.",
-        "reference": "Set the scene for a new story with the Calico Critters Country Home playset. See what comes in the set at Barnes & Noble.",
-        "reason": "Recommendation is limited to evidence available by the cutoff.",
-        "source_id": "ad_51"
-      }
-    ],
+    "creative_recommendations_json": [],
     "comparisons_json": [],
     "evidence_refs_json": [
       {
-        "source_id": "case_577",
-        "detail": "net_value for retained_eligible_playset_order; budget 125 USD; cutoff 2026-12-20; late_gift_delivery_rate limit <= 8%"
+        "source_id": "ad_50",
+        "detail": "Creative catalog record for ad_50: ad copy and CTA; asset=media/barnes-and-noble/calico-critters-cozy-cottage-1540755104503237.mp4."
       },
       {
-        "source_id": "campaign_11",
-        "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+        "source_id": "ad_51",
+        "detail": "Creative catalog record for ad_51: ad copy and CTA; asset=media/barnes-and-noble/calico-critters-country-home-1589523562945412.mp4."
+      },
+      {
+        "source_id": "case_577",
+        "detail": "Request objective=net_value; budget=125; cutoff=2026-12-20; secondary constraint=late_gift_delivery_rate <= 8. Interpreted signed unit value for * from request text: outcome_value_usd structured request field"
       },
       {
         "source_id": "delivery_1275",
-        "detail": "ad_50 delivery in scope scope_630; 1191.36 USD observed spend"
-      },
-      {
-        "source_id": "outcome-report_2679",
-        "detail": "228 confirmed qualifying outcomes"
-      },
-      {
-        "source_id": "secondary-report_1344",
-        "detail": "81 of 900 settled late_gift_delivery_rate observations"
+        "detail": "ad_50 delivered in scope_630 on 2026-11-17; spend=1191.36 USD, clicks=2115, impressions=65162."
       },
       {
         "source_id": "delivery_1276",
-        "detail": "ad_51 delivery in scope scope_630; 1191.36 USD observed spend"
+        "detail": "ad_51 delivered in scope_630 on 2026-11-17; spend=1191.36 USD, clicks=3085, impressions=69491."
+      },
+      {
+        "source_id": "outcome-report_2679",
+        "detail": "Latest outcome record for ad_50 in scope_630 as of 2026-12-20; aggregate qualifying outcomes=228, status=confirmed."
       },
       {
         "source_id": "outcome-report_2681",
-        "detail": "168 confirmed qualifying outcomes"
+        "detail": "Latest outcome record for ad_51 in scope_630 as of 2026-12-20; aggregate qualifying outcomes=168, status=confirmed."
+      },
+      {
+        "source_id": "secondary-report_1344",
+        "detail": "Latest late_gift_delivery_rate record for ad_50 in scope_630; counts=81/900, status=confirmed."
       },
       {
         "source_id": "secondary-report_1345",
-        "detail": "72 of 1200 settled late_gift_delivery_rate observations"
+        "detail": "Latest late_gift_delivery_rate record for ad_51 in scope_630; counts=72/1200, status=confirmed."
       }
     ],
-    "rationale": "Allocate 125 USD across confirmed eligible placements. The plan optimizes net_value for retained_eligible_playset_order while requiring late_gift_delivery_rate <= 8%."
+    "rationale": "Funded ad_51 in scope_630 for $125.00. Candidate review: secondary constraint is not established as passing; selected: confirmed outcome, passing secondary constraint, and supported primary metric. The plan optimizes net_value for retained_eligible_playset_order, applies the late_gift_delivery_rate <= 8% constraint, allocates $125.00, and leaves $0.00 unallocated.",
+    "_trace": {
+      "interpretation": {
+        "minimum_confirmed_outcomes": null,
+        "requires_full_block": false,
+        "max_placements": null,
+        "project_block_outcomes": false,
+        "unit_value_by_ad": {
+          "*": "26.0"
+        },
+        "interpretation_evidence": {
+          "*": "outcome_value_usd structured request field"
+        }
+      },
+      "candidate_reasons": {
+        "ad_50@scope_630": "secondary constraint is not established as passing",
+        "ad_51@scope_630": "selected: confirmed outcome, passing secondary constraint, and supported primary metric"
+      },
+      "candidate_delivery_ids": {
+        "ad_50@scope_630": [
+          "delivery_1275"
+        ],
+        "ad_51@scope_630": [
+          "delivery_1276"
+        ]
+      },
+      "media_analysis": {},
+      "llm_usage": {
+        "provider": null,
+        "model": null,
+        "model_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": null,
+        "status": "disabled by configuration"
+      }
+    }
   },
   "evaluator": {
     "case_id": "case_577",
@@ -238,7 +293,7 @@
       "total allocation is within the request budget",
       "allocation uses eligible scope scope_630",
       "allocation is within scope spend limit for scope_630",
-      "8 distinct evidence source(s) cited"
+      "9 distinct evidence source(s) cited"
     ],
     "failures": []
   }

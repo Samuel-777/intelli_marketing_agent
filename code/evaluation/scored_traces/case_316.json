@@ -29,7 +29,7 @@
         "scope": {
           "scope_id": "scope_843"
         },
-        "allocation_usd": "140.0"
+        "allocation_usd": "140.00"
       }
     ],
     "decision_metrics": [
@@ -40,20 +40,25 @@
         },
         "spend_usd": "269.55",
         "qualifying_outcomes": 115,
+        "delivery_ids": [
+          "delivery_1604"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 2.34,
+          "value": "2.34",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "failed_guide_delivery_rate",
-          "value": 6.35,
+          "value": "6.35",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 8.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "8",
+          "meets_limit": true,
+          "numerator": 20,
+          "denominator": 315
         }
       },
       {
@@ -63,20 +68,25 @@
         },
         "spend_usd": "269.55",
         "qualifying_outcomes": 75,
+        "delivery_ids": [
+          "delivery_1605"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 3.59,
+          "value": "3.59",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "failed_guide_delivery_rate",
-          "value": 5.56,
+          "value": "5.56",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 8.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "8",
+          "meets_limit": true,
+          "numerator": 25,
+          "denominator": 450
         }
       },
       {
@@ -86,20 +96,25 @@
         },
         "spend_usd": "269.55",
         "qualifying_outcomes": 105,
+        "delivery_ids": [
+          "delivery_1607"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 2.57,
+          "value": "2.57",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "failed_guide_delivery_rate",
-          "value": 5.0,
+          "value": "5.00",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 8.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "8",
+          "meets_limit": true,
+          "numerator": 25,
+          "denominator": 500
         }
       }
     ],
@@ -107,48 +122,52 @@
   },
   "evidence_references": [
     {
-      "source_id": "case_316",
-      "detail": "cost_per_outcome for unique_confirmed_intended_guide_download; budget 140 USD; cutoff 2026-02-21; failed_guide_delivery_rate limit <= 8%"
+      "source_id": "ad_24",
+      "detail": "Creative catalog record for ad_24: ad copy and CTA; asset=media/postman/api-platform-guide-908447204974668.jpg."
     },
     {
-      "source_id": "campaign_05",
-      "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+      "source_id": "ad_25",
+      "detail": "Creative catalog record for ad_25: ad copy and CTA; asset=media/postman/api-platform-finserv-guide-4126846444292440.jpg."
+    },
+    {
+      "source_id": "case_316",
+      "detail": "Request objective=cost_per_outcome; budget=140; cutoff=2026-02-21; secondary constraint=failed_guide_delivery_rate <= 8."
     },
     {
       "source_id": "delivery_1604",
-      "detail": "ad_24 delivery in scope scope_840; 269.55 USD observed spend"
-    },
-    {
-      "source_id": "outcome-report_3373",
-      "detail": "115 confirmed qualifying outcomes"
-    },
-    {
-      "source_id": "secondary-report_1673",
-      "detail": "20 of 315 settled failed_guide_delivery_rate observations"
+      "detail": "ad_24 delivered in scope_840 on 2026-02-05; spend=269.55 USD, clicks=841, impressions=18489."
     },
     {
       "source_id": "delivery_1605",
-      "detail": "ad_24 delivery in scope scope_841; 269.55 USD observed spend"
-    },
-    {
-      "source_id": "outcome-report_3375",
-      "detail": "75 confirmed qualifying outcomes"
-    },
-    {
-      "source_id": "secondary-report_1674",
-      "detail": "25 of 450 settled failed_guide_delivery_rate observations"
+      "detail": "ad_24 delivered in scope_841 on 2026-02-05; spend=269.55 USD, clicks=1385, impressions=24443."
     },
     {
       "source_id": "delivery_1607",
-      "detail": "ad_25 delivery in scope scope_843; 269.55 USD observed spend"
+      "detail": "ad_25 delivered in scope_843 on 2026-02-05; spend=269.55 USD, clicks=1349, impressions=28070."
+    },
+    {
+      "source_id": "outcome-report_3373",
+      "detail": "Latest outcome record for ad_24 in scope_840 as of 2026-02-21; aggregate qualifying outcomes=115, status=confirmed."
+    },
+    {
+      "source_id": "outcome-report_3375",
+      "detail": "Latest outcome record for ad_24 in scope_841 as of 2026-02-21; aggregate qualifying outcomes=75, status=confirmed."
     },
     {
       "source_id": "outcome-report_3379",
-      "detail": "105 confirmed qualifying outcomes"
+      "detail": "Latest outcome record for ad_25 in scope_843 as of 2026-02-21; aggregate qualifying outcomes=105, status=confirmed."
+    },
+    {
+      "source_id": "secondary-report_1673",
+      "detail": "Latest failed_guide_delivery_rate record for ad_24 in scope_840; counts=20/315, status=confirmed."
+    },
+    {
+      "source_id": "secondary-report_1674",
+      "detail": "Latest failed_guide_delivery_rate record for ad_24 in scope_841; counts=25/450, status=confirmed."
     },
     {
       "source_id": "secondary-report_1676",
-      "detail": "25 of 500 settled failed_guide_delivery_rate observations"
+      "detail": "Latest failed_guide_delivery_rate record for ad_25 in scope_843; counts=25/500, status=confirmed."
     }
   ],
   "plan": {
@@ -159,10 +178,10 @@
         "scope": {
           "scope_id": "scope_843"
         },
-        "allocation_usd": "140.0"
+        "allocation_usd": "140.00"
       }
     ],
-    "unallocated_budget_usd": "0.0",
+    "unallocated_budget_usd": "0.00",
     "decision_metrics_json": [
       {
         "ad_variant_id": "ad_24",
@@ -171,20 +190,25 @@
         },
         "spend_usd": "269.55",
         "qualifying_outcomes": 115,
+        "delivery_ids": [
+          "delivery_1604"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 2.34,
+          "value": "2.34",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "failed_guide_delivery_rate",
-          "value": 6.35,
+          "value": "6.35",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 8.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "8",
+          "meets_limit": true,
+          "numerator": 20,
+          "denominator": 315
         }
       },
       {
@@ -194,20 +218,25 @@
         },
         "spend_usd": "269.55",
         "qualifying_outcomes": 75,
+        "delivery_ids": [
+          "delivery_1605"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 3.59,
+          "value": "3.59",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "failed_guide_delivery_rate",
-          "value": 5.56,
+          "value": "5.56",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 8.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "8",
+          "meets_limit": true,
+          "numerator": 25,
+          "denominator": 450
         }
       },
       {
@@ -217,81 +246,116 @@
         },
         "spend_usd": "269.55",
         "qualifying_outcomes": 105,
+        "delivery_ids": [
+          "delivery_1607"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 2.57,
+          "value": "2.57",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "failed_guide_delivery_rate",
-          "value": 5.0,
+          "value": "5.00",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 8.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "8",
+          "meets_limit": true,
+          "numerator": 25,
+          "denominator": 500
         }
       }
     ],
-    "creative_recommendations_json": [
-      {
-        "ad_variant_id": "ad_25",
-        "element": "headline or copy",
-        "proposed_change": "Keep the currently supported ad creative; test only one isolated change before expanding spend.",
-        "reference": "Building APIs in financial services? Get the FinServ edition of Postman's guide to managing API sprawl and avoiding unexpected changes.",
-        "reason": "Recommendation is limited to evidence available by the cutoff.",
-        "source_id": "ad_25"
-      }
-    ],
+    "creative_recommendations_json": [],
     "comparisons_json": [],
     "evidence_refs_json": [
       {
-        "source_id": "case_316",
-        "detail": "cost_per_outcome for unique_confirmed_intended_guide_download; budget 140 USD; cutoff 2026-02-21; failed_guide_delivery_rate limit <= 8%"
+        "source_id": "ad_24",
+        "detail": "Creative catalog record for ad_24: ad copy and CTA; asset=media/postman/api-platform-guide-908447204974668.jpg."
       },
       {
-        "source_id": "campaign_05",
-        "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+        "source_id": "ad_25",
+        "detail": "Creative catalog record for ad_25: ad copy and CTA; asset=media/postman/api-platform-finserv-guide-4126846444292440.jpg."
+      },
+      {
+        "source_id": "case_316",
+        "detail": "Request objective=cost_per_outcome; budget=140; cutoff=2026-02-21; secondary constraint=failed_guide_delivery_rate <= 8."
       },
       {
         "source_id": "delivery_1604",
-        "detail": "ad_24 delivery in scope scope_840; 269.55 USD observed spend"
-      },
-      {
-        "source_id": "outcome-report_3373",
-        "detail": "115 confirmed qualifying outcomes"
-      },
-      {
-        "source_id": "secondary-report_1673",
-        "detail": "20 of 315 settled failed_guide_delivery_rate observations"
+        "detail": "ad_24 delivered in scope_840 on 2026-02-05; spend=269.55 USD, clicks=841, impressions=18489."
       },
       {
         "source_id": "delivery_1605",
-        "detail": "ad_24 delivery in scope scope_841; 269.55 USD observed spend"
-      },
-      {
-        "source_id": "outcome-report_3375",
-        "detail": "75 confirmed qualifying outcomes"
-      },
-      {
-        "source_id": "secondary-report_1674",
-        "detail": "25 of 450 settled failed_guide_delivery_rate observations"
+        "detail": "ad_24 delivered in scope_841 on 2026-02-05; spend=269.55 USD, clicks=1385, impressions=24443."
       },
       {
         "source_id": "delivery_1607",
-        "detail": "ad_25 delivery in scope scope_843; 269.55 USD observed spend"
+        "detail": "ad_25 delivered in scope_843 on 2026-02-05; spend=269.55 USD, clicks=1349, impressions=28070."
+      },
+      {
+        "source_id": "outcome-report_3373",
+        "detail": "Latest outcome record for ad_24 in scope_840 as of 2026-02-21; aggregate qualifying outcomes=115, status=confirmed."
+      },
+      {
+        "source_id": "outcome-report_3375",
+        "detail": "Latest outcome record for ad_24 in scope_841 as of 2026-02-21; aggregate qualifying outcomes=75, status=confirmed."
       },
       {
         "source_id": "outcome-report_3379",
-        "detail": "105 confirmed qualifying outcomes"
+        "detail": "Latest outcome record for ad_25 in scope_843 as of 2026-02-21; aggregate qualifying outcomes=105, status=confirmed."
+      },
+      {
+        "source_id": "secondary-report_1673",
+        "detail": "Latest failed_guide_delivery_rate record for ad_24 in scope_840; counts=20/315, status=confirmed."
+      },
+      {
+        "source_id": "secondary-report_1674",
+        "detail": "Latest failed_guide_delivery_rate record for ad_24 in scope_841; counts=25/450, status=confirmed."
       },
       {
         "source_id": "secondary-report_1676",
-        "detail": "25 of 500 settled failed_guide_delivery_rate observations"
+        "detail": "Latest failed_guide_delivery_rate record for ad_25 in scope_843; counts=25/500, status=confirmed."
       }
     ],
-    "rationale": "Allocate 140 USD across confirmed eligible placements. The plan optimizes cost_per_outcome for unique_confirmed_intended_guide_download while requiring failed_guide_delivery_rate <= 8%."
+    "rationale": "Funded ad_25 in scope_843 for $140.00. Candidate review: no remaining budget under the applicable scope/ad caps; selected: confirmed outcome, passing secondary constraint, and supported primary metric. The plan optimizes cost_per_outcome for unique_confirmed_intended_guide_download, applies the failed_guide_delivery_rate <= 8% constraint, allocates $140.00, and leaves $0.00 unallocated.",
+    "_trace": {
+      "interpretation": {
+        "minimum_confirmed_outcomes": null,
+        "requires_full_block": false,
+        "max_placements": null,
+        "project_block_outcomes": false,
+        "unit_value_by_ad": {},
+        "interpretation_evidence": {}
+      },
+      "candidate_reasons": {
+        "ad_24@scope_840": "no remaining budget under the applicable scope/ad caps",
+        "ad_25@scope_843": "selected: confirmed outcome, passing secondary constraint, and supported primary metric"
+      },
+      "candidate_delivery_ids": {
+        "ad_24@scope_840": [
+          "delivery_1604"
+        ],
+        "ad_24@scope_841": [
+          "delivery_1605"
+        ],
+        "ad_25@scope_843": [
+          "delivery_1607"
+        ]
+      },
+      "media_analysis": {},
+      "llm_usage": {
+        "provider": null,
+        "model": null,
+        "model_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": null,
+        "status": "disabled by configuration"
+      }
+    }
   },
   "evaluator": {
     "case_id": "case_316",
@@ -308,7 +372,7 @@
       "total allocation is within the request budget",
       "allocation uses eligible scope scope_843",
       "allocation is within scope spend limit for scope_843",
-      "11 distinct evidence source(s) cited"
+      "12 distinct evidence source(s) cited"
     ],
     "failures": []
   }

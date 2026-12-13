@@ -29,7 +29,7 @@
         "scope": {
           "scope_id": "scope_1136"
         },
-        "allocation_usd": "160.0"
+        "allocation_usd": "160.00"
       }
     ],
     "decision_metrics": [
@@ -38,22 +38,27 @@
         "scope": {
           "scope_id": "scope_1136"
         },
-        "spend_usd": "1563.3",
+        "spend_usd": "1563.30",
         "qualifying_outcomes": 330,
+        "delivery_ids": [
+          "delivery_2036"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 4.74,
+          "value": "4.74",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "featured_bar_substitution_rate",
-          "value": 8.11,
+          "value": "8.11",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 10.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "10",
+          "meets_limit": true,
+          "numerator": 45,
+          "denominator": 555
         }
       },
       {
@@ -61,22 +66,27 @@
         "scope": {
           "scope_id": "scope_1136"
         },
-        "spend_usd": "1563.3",
+        "spend_usd": "1563.30",
         "qualifying_outcomes": 270,
+        "delivery_ids": [
+          "delivery_2037"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 5.79,
+          "value": "5.79",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "featured_bar_substitution_rate",
-          "value": 7.81,
+          "value": "7.81",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 10.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "10",
+          "meets_limit": true,
+          "numerator": 75,
+          "denominator": 960
         }
       }
     ],
@@ -84,36 +94,40 @@
   },
   "evidence_references": [
     {
-      "source_id": "case_142",
-      "detail": "cost_per_outcome for retained_order_with_featured_creme_bar; budget 160 USD; cutoff 2026-05-09; featured_bar_substitution_rate limit <= 10%"
+      "source_id": "ad_127",
+      "detail": "Creative catalog record for ad_127: ad copy and CTA; asset=media/hersheys/creme-bars-15s-1419606686685883.mp4."
     },
     {
-      "source_id": "campaign_27",
-      "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+      "source_id": "ad_128",
+      "detail": "Creative catalog record for ad_128: ad copy and CTA; asset=media/hersheys/creme-bars-6s-1071196952278470.mp4."
+    },
+    {
+      "source_id": "case_142",
+      "detail": "Request objective=cost_per_outcome; budget=160; cutoff=2026-05-09; secondary constraint=featured_bar_substitution_rate <= 10."
     },
     {
       "source_id": "delivery_2036",
-      "detail": "ad_127 delivery in scope scope_1136; 1563.3 USD observed spend"
-    },
-    {
-      "source_id": "outcome-report_4279",
-      "detail": "330 confirmed qualifying outcomes"
-    },
-    {
-      "source_id": "secondary-report_2095",
-      "detail": "45 of 555 settled featured_bar_substitution_rate observations"
+      "detail": "ad_127 delivered in scope_1136 on 2026-04-28; spend=1563.3 USD, clicks=2385, impressions=117615."
     },
     {
       "source_id": "delivery_2037",
-      "detail": "ad_128 delivery in scope scope_1136; 1563.3 USD observed spend"
+      "detail": "ad_128 delivered in scope_1136 on 2026-04-28; spend=1563.3 USD, clicks=3578, impressions=128756."
+    },
+    {
+      "source_id": "outcome-report_4279",
+      "detail": "Latest outcome record for ad_127 in scope_1136 as of 2026-05-09; aggregate qualifying outcomes=330, status=confirmed."
     },
     {
       "source_id": "outcome-report_4281",
-      "detail": "270 confirmed qualifying outcomes"
+      "detail": "Latest outcome record for ad_128 in scope_1136 as of 2026-05-09; aggregate qualifying outcomes=270, status=confirmed."
+    },
+    {
+      "source_id": "secondary-report_2095",
+      "detail": "Latest featured_bar_substitution_rate record for ad_127 in scope_1136; counts=45/555, status=confirmed."
     },
     {
       "source_id": "secondary-report_2096",
-      "detail": "75 of 960 settled featured_bar_substitution_rate observations"
+      "detail": "Latest featured_bar_substitution_rate record for ad_128 in scope_1136; counts=75/960, status=confirmed."
     }
   ],
   "plan": {
@@ -124,32 +138,37 @@
         "scope": {
           "scope_id": "scope_1136"
         },
-        "allocation_usd": "160.0"
+        "allocation_usd": "160.00"
       }
     ],
-    "unallocated_budget_usd": "0.0",
+    "unallocated_budget_usd": "0.00",
     "decision_metrics_json": [
       {
         "ad_variant_id": "ad_127",
         "scope": {
           "scope_id": "scope_1136"
         },
-        "spend_usd": "1563.3",
+        "spend_usd": "1563.30",
         "qualifying_outcomes": 330,
+        "delivery_ids": [
+          "delivery_2036"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 4.74,
+          "value": "4.74",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "featured_bar_substitution_rate",
-          "value": 8.11,
+          "value": "8.11",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 10.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "10",
+          "meets_limit": true,
+          "numerator": 45,
+          "denominator": 555
         }
       },
       {
@@ -157,22 +176,27 @@
         "scope": {
           "scope_id": "scope_1136"
         },
-        "spend_usd": "1563.3",
+        "spend_usd": "1563.30",
         "qualifying_outcomes": 270,
+        "delivery_ids": [
+          "delivery_2037"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 5.79,
+          "value": "5.79",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "featured_bar_substitution_rate",
-          "value": 7.81,
+          "value": "7.81",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 10.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "10",
+          "meets_limit": true,
+          "numerator": 75,
+          "denominator": 960
         }
       }
     ],
@@ -180,39 +204,74 @@
     "comparisons_json": [],
     "evidence_refs_json": [
       {
-        "source_id": "case_142",
-        "detail": "cost_per_outcome for retained_order_with_featured_creme_bar; budget 160 USD; cutoff 2026-05-09; featured_bar_substitution_rate limit <= 10%"
+        "source_id": "ad_127",
+        "detail": "Creative catalog record for ad_127: ad copy and CTA; asset=media/hersheys/creme-bars-15s-1419606686685883.mp4."
       },
       {
-        "source_id": "campaign_27",
-        "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+        "source_id": "ad_128",
+        "detail": "Creative catalog record for ad_128: ad copy and CTA; asset=media/hersheys/creme-bars-6s-1071196952278470.mp4."
+      },
+      {
+        "source_id": "case_142",
+        "detail": "Request objective=cost_per_outcome; budget=160; cutoff=2026-05-09; secondary constraint=featured_bar_substitution_rate <= 10."
       },
       {
         "source_id": "delivery_2036",
-        "detail": "ad_127 delivery in scope scope_1136; 1563.3 USD observed spend"
-      },
-      {
-        "source_id": "outcome-report_4279",
-        "detail": "330 confirmed qualifying outcomes"
-      },
-      {
-        "source_id": "secondary-report_2095",
-        "detail": "45 of 555 settled featured_bar_substitution_rate observations"
+        "detail": "ad_127 delivered in scope_1136 on 2026-04-28; spend=1563.3 USD, clicks=2385, impressions=117615."
       },
       {
         "source_id": "delivery_2037",
-        "detail": "ad_128 delivery in scope scope_1136; 1563.3 USD observed spend"
+        "detail": "ad_128 delivered in scope_1136 on 2026-04-28; spend=1563.3 USD, clicks=3578, impressions=128756."
+      },
+      {
+        "source_id": "outcome-report_4279",
+        "detail": "Latest outcome record for ad_127 in scope_1136 as of 2026-05-09; aggregate qualifying outcomes=330, status=confirmed."
       },
       {
         "source_id": "outcome-report_4281",
-        "detail": "270 confirmed qualifying outcomes"
+        "detail": "Latest outcome record for ad_128 in scope_1136 as of 2026-05-09; aggregate qualifying outcomes=270, status=confirmed."
+      },
+      {
+        "source_id": "secondary-report_2095",
+        "detail": "Latest featured_bar_substitution_rate record for ad_127 in scope_1136; counts=45/555, status=confirmed."
       },
       {
         "source_id": "secondary-report_2096",
-        "detail": "75 of 960 settled featured_bar_substitution_rate observations"
+        "detail": "Latest featured_bar_substitution_rate record for ad_128 in scope_1136; counts=75/960, status=confirmed."
       }
     ],
-    "rationale": "Allocate 160 USD across confirmed eligible placements. The plan optimizes cost_per_outcome for retained_order_with_featured_creme_bar while requiring featured_bar_substitution_rate <= 10%."
+    "rationale": "Funded ad_127 in scope_1136 for $160.00. Candidate review: selected: confirmed outcome, passing secondary constraint, and supported primary metric. The plan optimizes cost_per_outcome for retained_order_with_featured_creme_bar, applies the featured_bar_substitution_rate <= 10% constraint, allocates $160.00, and leaves $0.00 unallocated.",
+    "_trace": {
+      "interpretation": {
+        "minimum_confirmed_outcomes": null,
+        "requires_full_block": false,
+        "max_placements": null,
+        "project_block_outcomes": false,
+        "unit_value_by_ad": {},
+        "interpretation_evidence": {}
+      },
+      "candidate_reasons": {
+        "ad_127@scope_1136": "selected: confirmed outcome, passing secondary constraint, and supported primary metric"
+      },
+      "candidate_delivery_ids": {
+        "ad_127@scope_1136": [
+          "delivery_2036"
+        ],
+        "ad_128@scope_1136": [
+          "delivery_2037"
+        ]
+      },
+      "media_analysis": {},
+      "llm_usage": {
+        "provider": null,
+        "model": null,
+        "model_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": null,
+        "status": "disabled by configuration"
+      }
+    }
   },
   "evaluator": {
     "case_id": "case_142",
@@ -229,7 +288,7 @@
       "total allocation is within the request budget",
       "allocation uses eligible scope scope_1136",
       "allocation is within scope spend limit for scope_1136",
-      "8 distinct evidence source(s) cited"
+      "9 distinct evidence source(s) cited"
     ],
     "failures": []
   }

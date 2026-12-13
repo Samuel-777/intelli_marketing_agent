@@ -29,7 +29,7 @@
         "scope": {
           "scope_id": "scope_1367"
         },
-        "allocation_usd": "155.0"
+        "allocation_usd": "155.00"
       }
     ],
     "decision_metrics": [
@@ -40,20 +40,25 @@
         },
         "spend_usd": "903.21",
         "qualifying_outcomes": 165,
+        "delivery_ids": [
+          "delivery_2353"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 5.47,
+          "value": "5.47",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "invalid_estimate_rate",
-          "value": 5.41,
+          "value": "5.41",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 8.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "8",
+          "meets_limit": true,
+          "numerator": 22,
+          "denominator": 407
         }
       },
       {
@@ -63,20 +68,25 @@
         },
         "spend_usd": "903.21",
         "qualifying_outcomes": 121,
+        "delivery_ids": [
+          "delivery_2354"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 7.46,
+          "value": "7.46",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "invalid_estimate_rate",
-          "value": 5.88,
+          "value": "5.88",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 8.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "8",
+          "meets_limit": true,
+          "numerator": 33,
+          "denominator": 561
         }
       }
     ],
@@ -84,36 +94,40 @@
   },
   "evidence_references": [
     {
-      "source_id": "case_607",
-      "detail": "cost_per_outcome for first_completed_eligible_trade_in_estimate; budget 155 USD; cutoff 2026-11-08; invalid_estimate_rate limit <= 8%"
+      "source_id": "ad_37",
+      "detail": "Creative catalog record for ad_37: ad copy and CTA; asset=media/apple/android-trade-in-1059952120380116.jpg."
     },
     {
-      "source_id": "campaign_08",
-      "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+      "source_id": "ad_38",
+      "detail": "Creative catalog record for ad_38: ad copy and CTA; asset=media/apple/iphone-trade-in-1446205074020714.jpg."
+    },
+    {
+      "source_id": "case_607",
+      "detail": "Request objective=cost_per_outcome; budget=155; cutoff=2026-11-08; secondary constraint=invalid_estimate_rate <= 8."
     },
     {
       "source_id": "delivery_2353",
-      "detail": "ad_37 delivery in scope scope_1367; 903.21 USD observed spend"
-    },
-    {
-      "source_id": "outcome-report_4941",
-      "detail": "165 confirmed qualifying outcomes"
-    },
-    {
-      "source_id": "secondary-report_2365",
-      "detail": "22 of 407 settled invalid_estimate_rate observations"
+      "detail": "ad_37 delivered in scope_1367 on 2026-10-28; spend=903.21 USD, clicks=1727, impressions=70136."
     },
     {
       "source_id": "delivery_2354",
-      "detail": "ad_38 delivery in scope scope_1367; 903.21 USD observed spend"
+      "detail": "ad_38 delivered in scope_1367 on 2026-10-28; spend=903.21 USD, clicks=1860, impressions=85910."
+    },
+    {
+      "source_id": "outcome-report_4941",
+      "detail": "Latest outcome record for ad_37 in scope_1367 as of 2026-11-08; aggregate qualifying outcomes=165, status=confirmed."
     },
     {
       "source_id": "outcome-report_4943",
-      "detail": "121 confirmed qualifying outcomes"
+      "detail": "Latest outcome record for ad_38 in scope_1367 as of 2026-11-08; aggregate qualifying outcomes=121, status=confirmed."
+    },
+    {
+      "source_id": "secondary-report_2365",
+      "detail": "Latest invalid_estimate_rate record for ad_37 in scope_1367; counts=22/407, status=confirmed."
     },
     {
       "source_id": "secondary-report_2366",
-      "detail": "33 of 561 settled invalid_estimate_rate observations"
+      "detail": "Latest invalid_estimate_rate record for ad_38 in scope_1367; counts=33/561, status=confirmed."
     }
   ],
   "plan": {
@@ -124,10 +138,10 @@
         "scope": {
           "scope_id": "scope_1367"
         },
-        "allocation_usd": "155.0"
+        "allocation_usd": "155.00"
       }
     ],
-    "unallocated_budget_usd": "0.0",
+    "unallocated_budget_usd": "0.00",
     "decision_metrics_json": [
       {
         "ad_variant_id": "ad_37",
@@ -136,20 +150,25 @@
         },
         "spend_usd": "903.21",
         "qualifying_outcomes": 165,
+        "delivery_ids": [
+          "delivery_2353"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 5.47,
+          "value": "5.47",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "invalid_estimate_rate",
-          "value": 5.41,
+          "value": "5.41",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 8.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "8",
+          "meets_limit": true,
+          "numerator": 22,
+          "denominator": 407
         }
       },
       {
@@ -159,20 +178,25 @@
         },
         "spend_usd": "903.21",
         "qualifying_outcomes": 121,
+        "delivery_ids": [
+          "delivery_2354"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 7.46,
+          "value": "7.46",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "invalid_estimate_rate",
-          "value": 5.88,
+          "value": "5.88",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 8.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "8",
+          "meets_limit": true,
+          "numerator": 33,
+          "denominator": 561
         }
       }
     ],
@@ -180,39 +204,74 @@
     "comparisons_json": [],
     "evidence_refs_json": [
       {
-        "source_id": "case_607",
-        "detail": "cost_per_outcome for first_completed_eligible_trade_in_estimate; budget 155 USD; cutoff 2026-11-08; invalid_estimate_rate limit <= 8%"
+        "source_id": "ad_37",
+        "detail": "Creative catalog record for ad_37: ad copy and CTA; asset=media/apple/android-trade-in-1059952120380116.jpg."
       },
       {
-        "source_id": "campaign_08",
-        "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+        "source_id": "ad_38",
+        "detail": "Creative catalog record for ad_38: ad copy and CTA; asset=media/apple/iphone-trade-in-1446205074020714.jpg."
+      },
+      {
+        "source_id": "case_607",
+        "detail": "Request objective=cost_per_outcome; budget=155; cutoff=2026-11-08; secondary constraint=invalid_estimate_rate <= 8."
       },
       {
         "source_id": "delivery_2353",
-        "detail": "ad_37 delivery in scope scope_1367; 903.21 USD observed spend"
-      },
-      {
-        "source_id": "outcome-report_4941",
-        "detail": "165 confirmed qualifying outcomes"
-      },
-      {
-        "source_id": "secondary-report_2365",
-        "detail": "22 of 407 settled invalid_estimate_rate observations"
+        "detail": "ad_37 delivered in scope_1367 on 2026-10-28; spend=903.21 USD, clicks=1727, impressions=70136."
       },
       {
         "source_id": "delivery_2354",
-        "detail": "ad_38 delivery in scope scope_1367; 903.21 USD observed spend"
+        "detail": "ad_38 delivered in scope_1367 on 2026-10-28; spend=903.21 USD, clicks=1860, impressions=85910."
+      },
+      {
+        "source_id": "outcome-report_4941",
+        "detail": "Latest outcome record for ad_37 in scope_1367 as of 2026-11-08; aggregate qualifying outcomes=165, status=confirmed."
       },
       {
         "source_id": "outcome-report_4943",
-        "detail": "121 confirmed qualifying outcomes"
+        "detail": "Latest outcome record for ad_38 in scope_1367 as of 2026-11-08; aggregate qualifying outcomes=121, status=confirmed."
+      },
+      {
+        "source_id": "secondary-report_2365",
+        "detail": "Latest invalid_estimate_rate record for ad_37 in scope_1367; counts=22/407, status=confirmed."
       },
       {
         "source_id": "secondary-report_2366",
-        "detail": "33 of 561 settled invalid_estimate_rate observations"
+        "detail": "Latest invalid_estimate_rate record for ad_38 in scope_1367; counts=33/561, status=confirmed."
       }
     ],
-    "rationale": "Allocate 155 USD across confirmed eligible placements. The plan optimizes cost_per_outcome for first_completed_eligible_trade_in_estimate while requiring invalid_estimate_rate <= 8%."
+    "rationale": "Funded ad_37 in scope_1367 for $155.00. Candidate review: selected: confirmed outcome, passing secondary constraint, and supported primary metric. The plan optimizes cost_per_outcome for first_completed_eligible_trade_in_estimate, applies the invalid_estimate_rate <= 8% constraint, allocates $155.00, and leaves $0.00 unallocated.",
+    "_trace": {
+      "interpretation": {
+        "minimum_confirmed_outcomes": null,
+        "requires_full_block": false,
+        "max_placements": null,
+        "project_block_outcomes": false,
+        "unit_value_by_ad": {},
+        "interpretation_evidence": {}
+      },
+      "candidate_reasons": {
+        "ad_37@scope_1367": "selected: confirmed outcome, passing secondary constraint, and supported primary metric"
+      },
+      "candidate_delivery_ids": {
+        "ad_37@scope_1367": [
+          "delivery_2353"
+        ],
+        "ad_38@scope_1367": [
+          "delivery_2354"
+        ]
+      },
+      "media_analysis": {},
+      "llm_usage": {
+        "provider": null,
+        "model": null,
+        "model_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": null,
+        "status": "disabled by configuration"
+      }
+    }
   },
   "evaluator": {
     "case_id": "case_607",
@@ -229,7 +288,7 @@
       "total allocation is within the request budget",
       "allocation uses eligible scope scope_1367",
       "allocation is within scope spend limit for scope_1367",
-      "8 distinct evidence source(s) cited"
+      "9 distinct evidence source(s) cited"
     ],
     "failures": []
   }

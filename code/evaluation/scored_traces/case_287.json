@@ -29,33 +29,10 @@
         "scope": {
           "scope_id": "scope_1216"
         },
-        "allocation_usd": "150.0"
+        "allocation_usd": "150.00"
       }
     ],
     "decision_metrics": [
-      {
-        "ad_variant_id": "ad_72",
-        "scope": {
-          "scope_id": "scope_1216"
-        },
-        "spend_usd": "331.12",
-        "qualifying_outcomes": 60,
-        "primary": {
-          "name": "cost_per_outcome",
-          "value": 5.52,
-          "unit": "USD",
-          "status": "confirmed"
-        },
-        "secondary": {
-          "name": "invalid_campaign_code_rate",
-          "value": 7.5,
-          "unit": "percent",
-          "status": "confirmed",
-          "limit": 10.0,
-          "operator": "<=",
-          "meets_limit": true
-        }
-      },
       {
         "ad_variant_id": "ad_71",
         "scope": {
@@ -63,20 +40,53 @@
         },
         "spend_usd": "331.12",
         "qualifying_outcomes": 44,
+        "delivery_ids": [
+          "delivery_2149"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 7.53,
+          "value": "7.53",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "invalid_campaign_code_rate",
-          "value": 7.69,
+          "value": "7.69",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 10.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "10",
+          "meets_limit": true,
+          "numerator": 19,
+          "denominator": 247
+        }
+      },
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_1216"
+        },
+        "spend_usd": "331.12",
+        "qualifying_outcomes": 60,
+        "delivery_ids": [
+          "delivery_2148"
+        ],
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": "5.52",
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": "7.50",
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": "10",
+          "meets_limit": true,
+          "numerator": 12,
+          "denominator": 160
         }
       }
     ],
@@ -84,36 +94,40 @@
   },
   "evidence_references": [
     {
-      "source_id": "case_287",
-      "detail": "cost_per_outcome for verified_eligible_in_store_purchase; budget 150 USD; cutoff 2026-05-23; invalid_campaign_code_rate limit <= 10%"
+      "source_id": "ad_71",
+      "detail": "Creative catalog record for ad_71: ad copy and CTA; asset=media/amul/nashik-scooping-parlour-1931441694681199.jpg."
     },
     {
-      "source_id": "campaign_16",
-      "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+      "source_id": "ad_72",
+      "detail": "Creative catalog record for ad_72: ad copy and CTA; asset=media/amul/parbhani-parlour-1705825387657865.jpg."
+    },
+    {
+      "source_id": "case_287",
+      "detail": "Request objective=cost_per_outcome; budget=150; cutoff=2026-05-23; secondary constraint=invalid_campaign_code_rate <= 10."
     },
     {
       "source_id": "delivery_2148",
-      "detail": "ad_72 delivery in scope scope_1216; 331.12 USD observed spend"
-    },
-    {
-      "source_id": "outcome-report_4511",
-      "detail": "60 confirmed qualifying outcomes"
-    },
-    {
-      "source_id": "secondary-report_2191",
-      "detail": "12 of 160 settled invalid_campaign_code_rate observations"
+      "detail": "ad_72 delivered in scope_1216 on 2026-05-12; spend=331.12 USD, clicks=780, impressions=56632."
     },
     {
       "source_id": "delivery_2149",
-      "detail": "ad_71 delivery in scope scope_1217; 331.12 USD observed spend"
+      "detail": "ad_71 delivered in scope_1217 on 2026-05-12; spend=331.12 USD, clicks=745, impressions=41824."
+    },
+    {
+      "source_id": "outcome-report_4511",
+      "detail": "Latest outcome record for ad_72 in scope_1216 as of 2026-05-23; aggregate qualifying outcomes=60, status=confirmed."
     },
     {
       "source_id": "outcome-report_4513",
-      "detail": "44 confirmed qualifying outcomes"
+      "detail": "Latest outcome record for ad_71 in scope_1217 as of 2026-05-23; aggregate qualifying outcomes=44, status=confirmed."
+    },
+    {
+      "source_id": "secondary-report_2191",
+      "detail": "Latest invalid_campaign_code_rate record for ad_72 in scope_1216; counts=12/160, status=confirmed."
     },
     {
       "source_id": "secondary-report_2192",
-      "detail": "19 of 247 settled invalid_campaign_code_rate observations"
+      "detail": "Latest invalid_campaign_code_rate record for ad_71 in scope_1217; counts=19/247, status=confirmed."
     }
   ],
   "plan": {
@@ -124,34 +138,11 @@
         "scope": {
           "scope_id": "scope_1216"
         },
-        "allocation_usd": "150.0"
+        "allocation_usd": "150.00"
       }
     ],
-    "unallocated_budget_usd": "0.0",
+    "unallocated_budget_usd": "0.00",
     "decision_metrics_json": [
-      {
-        "ad_variant_id": "ad_72",
-        "scope": {
-          "scope_id": "scope_1216"
-        },
-        "spend_usd": "331.12",
-        "qualifying_outcomes": 60,
-        "primary": {
-          "name": "cost_per_outcome",
-          "value": 5.52,
-          "unit": "USD",
-          "status": "confirmed"
-        },
-        "secondary": {
-          "name": "invalid_campaign_code_rate",
-          "value": 7.5,
-          "unit": "percent",
-          "status": "confirmed",
-          "limit": 10.0,
-          "operator": "<=",
-          "meets_limit": true
-        }
-      },
       {
         "ad_variant_id": "ad_71",
         "scope": {
@@ -159,20 +150,53 @@
         },
         "spend_usd": "331.12",
         "qualifying_outcomes": 44,
+        "delivery_ids": [
+          "delivery_2149"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 7.53,
+          "value": "7.53",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "invalid_campaign_code_rate",
-          "value": 7.69,
+          "value": "7.69",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 10.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "10",
+          "meets_limit": true,
+          "numerator": 19,
+          "denominator": 247
+        }
+      },
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_1216"
+        },
+        "spend_usd": "331.12",
+        "qualifying_outcomes": 60,
+        "delivery_ids": [
+          "delivery_2148"
+        ],
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": "5.52",
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": "7.50",
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": "10",
+          "meets_limit": true,
+          "numerator": 12,
+          "denominator": 160
         }
       }
     ],
@@ -180,39 +204,74 @@
     "comparisons_json": [],
     "evidence_refs_json": [
       {
-        "source_id": "case_287",
-        "detail": "cost_per_outcome for verified_eligible_in_store_purchase; budget 150 USD; cutoff 2026-05-23; invalid_campaign_code_rate limit <= 10%"
+        "source_id": "ad_71",
+        "detail": "Creative catalog record for ad_71: ad copy and CTA; asset=media/amul/nashik-scooping-parlour-1931441694681199.jpg."
       },
       {
-        "source_id": "campaign_16",
-        "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+        "source_id": "ad_72",
+        "detail": "Creative catalog record for ad_72: ad copy and CTA; asset=media/amul/parbhani-parlour-1705825387657865.jpg."
+      },
+      {
+        "source_id": "case_287",
+        "detail": "Request objective=cost_per_outcome; budget=150; cutoff=2026-05-23; secondary constraint=invalid_campaign_code_rate <= 10."
       },
       {
         "source_id": "delivery_2148",
-        "detail": "ad_72 delivery in scope scope_1216; 331.12 USD observed spend"
-      },
-      {
-        "source_id": "outcome-report_4511",
-        "detail": "60 confirmed qualifying outcomes"
-      },
-      {
-        "source_id": "secondary-report_2191",
-        "detail": "12 of 160 settled invalid_campaign_code_rate observations"
+        "detail": "ad_72 delivered in scope_1216 on 2026-05-12; spend=331.12 USD, clicks=780, impressions=56632."
       },
       {
         "source_id": "delivery_2149",
-        "detail": "ad_71 delivery in scope scope_1217; 331.12 USD observed spend"
+        "detail": "ad_71 delivered in scope_1217 on 2026-05-12; spend=331.12 USD, clicks=745, impressions=41824."
+      },
+      {
+        "source_id": "outcome-report_4511",
+        "detail": "Latest outcome record for ad_72 in scope_1216 as of 2026-05-23; aggregate qualifying outcomes=60, status=confirmed."
       },
       {
         "source_id": "outcome-report_4513",
-        "detail": "44 confirmed qualifying outcomes"
+        "detail": "Latest outcome record for ad_71 in scope_1217 as of 2026-05-23; aggregate qualifying outcomes=44, status=confirmed."
+      },
+      {
+        "source_id": "secondary-report_2191",
+        "detail": "Latest invalid_campaign_code_rate record for ad_72 in scope_1216; counts=12/160, status=confirmed."
       },
       {
         "source_id": "secondary-report_2192",
-        "detail": "19 of 247 settled invalid_campaign_code_rate observations"
+        "detail": "Latest invalid_campaign_code_rate record for ad_71 in scope_1217; counts=19/247, status=confirmed."
       }
     ],
-    "rationale": "Allocate 150 USD across confirmed eligible placements. The plan optimizes cost_per_outcome for verified_eligible_in_store_purchase while requiring invalid_campaign_code_rate <= 10%."
+    "rationale": "Funded ad_72 in scope_1216 for $150.00. Candidate review: selected: confirmed outcome, passing secondary constraint, and supported primary metric. The plan optimizes cost_per_outcome for verified_eligible_in_store_purchase, applies the invalid_campaign_code_rate <= 10% constraint, allocates $150.00, and leaves $0.00 unallocated.",
+    "_trace": {
+      "interpretation": {
+        "minimum_confirmed_outcomes": null,
+        "requires_full_block": false,
+        "max_placements": null,
+        "project_block_outcomes": false,
+        "unit_value_by_ad": {},
+        "interpretation_evidence": {}
+      },
+      "candidate_reasons": {
+        "ad_72@scope_1216": "selected: confirmed outcome, passing secondary constraint, and supported primary metric"
+      },
+      "candidate_delivery_ids": {
+        "ad_71@scope_1217": [
+          "delivery_2149"
+        ],
+        "ad_72@scope_1216": [
+          "delivery_2148"
+        ]
+      },
+      "media_analysis": {},
+      "llm_usage": {
+        "provider": null,
+        "model": null,
+        "model_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": null,
+        "status": "disabled by configuration"
+      }
+    }
   },
   "evaluator": {
     "case_id": "case_287",
@@ -229,7 +288,7 @@
       "total allocation is within the request budget",
       "allocation uses eligible scope scope_1216",
       "allocation is within scope spend limit for scope_1216",
-      "8 distinct evidence source(s) cited"
+      "9 distinct evidence source(s) cited"
     ],
     "failures": []
   }

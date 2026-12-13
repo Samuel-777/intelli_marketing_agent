@@ -29,14 +29,14 @@
         "scope": {
           "scope_id": "scope_1425"
         },
-        "allocation_usd": "52.0"
+        "allocation_usd": "52.00"
       },
       {
         "ad_variant_id": "ad_68",
         "scope": {
           "scope_id": "scope_1426"
         },
-        "allocation_usd": "83.0"
+        "allocation_usd": "83.00"
       }
     ],
     "decision_metrics": [
@@ -47,43 +47,25 @@
         },
         "spend_usd": "1622.61",
         "qualifying_outcomes": 231,
+        "delivery_ids": [
+          "delivery_2430"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 7.02,
+          "value": "7.02",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "stock_related_cancellation_rate",
-          "value": 5.33,
+          "value": "5.33",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 8.0,
           "operator": "<=",
-          "meets_limit": true
-        }
-      },
-      {
-        "ad_variant_id": "ad_70",
-        "scope": {
-          "scope_id": "scope_1425"
-        },
-        "spend_usd": "1622.61",
-        "qualifying_outcomes": 319,
-        "primary": {
-          "name": "cost_per_outcome",
-          "value": 5.09,
-          "unit": "USD",
-          "status": "confirmed"
-        },
-        "secondary": {
-          "name": "stock_related_cancellation_rate",
-          "value": 13.04,
-          "unit": "percent",
-          "status": "confirmed",
-          "limit": 8.0,
-          "operator": "<=",
-          "meets_limit": false
+          "limit": "8",
+          "meets_limit": true,
+          "numerator": 44,
+          "denominator": 825
         }
       },
       {
@@ -93,90 +75,118 @@
         },
         "spend_usd": "1622.61",
         "qualifying_outcomes": 154,
+        "delivery_ids": [
+          "delivery_2431"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 10.54,
+          "value": "10.54",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "stock_related_cancellation_rate",
-          "value": 4.88,
+          "value": "4.88",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 8.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "8",
+          "meets_limit": true,
+          "numerator": 44,
+          "denominator": 902
+        }
+      },
+      {
+        "ad_variant_id": "ad_70",
+        "scope": {
+          "scope_id": "scope_1425"
+        },
+        "spend_usd": "1622.61",
+        "qualifying_outcomes": 319,
+        "delivery_ids": [
+          "delivery_2432"
+        ],
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": "5.09",
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": "13.04",
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": "8",
+          "meets_limit": false,
+          "numerator": 165,
+          "denominator": 1265
         }
       }
     ],
-    "comparisons": [
-      {
-        "status": "proposed",
-        "comparison_id": null,
-        "arms": [
-          "current creative",
-          "single proposed edit"
-        ],
-        "varied": [
-          "one isolated creative element"
-        ],
-        "held_fixed": [
-          "audience",
-          "placement",
-          "offer",
-          "copy",
-          "CTA",
-          "spend"
-        ],
-        "decision_rule": "Switch only if the edit improves fulfilled_featured_multipack_order and stock_related_cancellation_rate meets <= 8%."
-      }
-    ]
+    "comparisons": []
   },
   "evidence_references": [
     {
-      "source_id": "case_402",
-      "detail": "cost_per_outcome for fulfilled_featured_multipack_order; budget 145 USD; cutoff 2026-12-16; stock_related_cancellation_rate limit <= 8%"
+      "source_id": "ad-limit_574",
+      "detail": "Effective ad/scope cap for ad_67 in scope_1425: 52.0 USD; Current signed spend clearance for this placement."
     },
     {
-      "source_id": "campaign_15",
-      "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+      "source_id": "ad-limit_575",
+      "detail": "Effective ad/scope cap for ad_68 in scope_1426: 83.0 USD; Current signed spend clearance for this placement."
+    },
+    {
+      "source_id": "ad_67",
+      "detail": "Creative catalog record for ad_67: ad copy and CTA; asset=media/red-bull/festive-plans-1-1141689365129194.mp4."
+    },
+    {
+      "source_id": "ad_68",
+      "detail": "Creative catalog record for ad_68: ad copy and CTA; asset=media/red-bull/festive-plans-2-4732549503647523.mp4."
+    },
+    {
+      "source_id": "ad_70",
+      "detail": "Creative catalog record for ad_70: ad copy and CTA; asset=media/red-bull/festive-plans-2-4732549503647523.mp4."
+    },
+    {
+      "source_id": "case_402",
+      "detail": "Request objective=cost_per_outcome; budget=145; cutoff=2026-12-16; secondary constraint=stock_related_cancellation_rate <= 8."
     },
     {
       "source_id": "delivery_2430",
-      "detail": "ad_67 delivery in scope scope_1425; 1622.61 USD observed spend"
-    },
-    {
-      "source_id": "outcome-report_5096",
-      "detail": "231 confirmed qualifying outcomes"
-    },
-    {
-      "source_id": "secondary-report_2441",
-      "detail": "44 of 825 settled stock_related_cancellation_rate observations"
-    },
-    {
-      "source_id": "delivery_2432",
-      "detail": "ad_70 delivery in scope scope_1425; 1622.61 USD observed spend"
-    },
-    {
-      "source_id": "outcome-report_5100",
-      "detail": "319 confirmed qualifying outcomes"
-    },
-    {
-      "source_id": "secondary-report_2443",
-      "detail": "165 of 1265 settled stock_related_cancellation_rate observations"
+      "detail": "ad_67 delivered in scope_1425 on 2026-12-05; spend=1622.61 USD, clicks=4028, impressions=165279."
     },
     {
       "source_id": "delivery_2431",
-      "detail": "ad_68 delivery in scope scope_1426; 1622.61 USD observed spend"
+      "detail": "ad_68 delivered in scope_1426 on 2026-12-05; spend=1622.61 USD, clicks=3220, impressions=161888."
+    },
+    {
+      "source_id": "delivery_2432",
+      "detail": "ad_70 delivered in scope_1425 on 2026-12-05; spend=1622.61 USD, clicks=6556, impressions=107103."
+    },
+    {
+      "source_id": "outcome-report_5096",
+      "detail": "Latest outcome record for ad_67 in scope_1425 as of 2026-12-16; aggregate qualifying outcomes=231, status=confirmed."
     },
     {
       "source_id": "outcome-report_5098",
-      "detail": "154 confirmed qualifying outcomes"
+      "detail": "Latest outcome record for ad_68 in scope_1426 as of 2026-12-16; aggregate qualifying outcomes=154, status=confirmed."
+    },
+    {
+      "source_id": "outcome-report_5100",
+      "detail": "Latest outcome record for ad_70 in scope_1425 as of 2026-12-16; aggregate qualifying outcomes=319, status=confirmed."
+    },
+    {
+      "source_id": "secondary-report_2441",
+      "detail": "Latest stock_related_cancellation_rate record for ad_67 in scope_1425; counts=44/825, status=confirmed."
     },
     {
       "source_id": "secondary-report_2442",
-      "detail": "44 of 902 settled stock_related_cancellation_rate observations"
+      "detail": "Latest stock_related_cancellation_rate record for ad_68 in scope_1426; counts=44/902, status=confirmed."
+    },
+    {
+      "source_id": "secondary-report_2443",
+      "detail": "Latest stock_related_cancellation_rate record for ad_70 in scope_1425; counts=165/1265, status=confirmed."
     }
   ],
   "plan": {
@@ -187,17 +197,17 @@
         "scope": {
           "scope_id": "scope_1425"
         },
-        "allocation_usd": "52.0"
+        "allocation_usd": "52.00"
       },
       {
         "ad_variant_id": "ad_68",
         "scope": {
           "scope_id": "scope_1426"
         },
-        "allocation_usd": "83.0"
+        "allocation_usd": "83.00"
       }
     ],
-    "unallocated_budget_usd": "10.0",
+    "unallocated_budget_usd": "10.00",
     "decision_metrics_json": [
       {
         "ad_variant_id": "ad_67",
@@ -206,43 +216,25 @@
         },
         "spend_usd": "1622.61",
         "qualifying_outcomes": 231,
+        "delivery_ids": [
+          "delivery_2430"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 7.02,
+          "value": "7.02",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "stock_related_cancellation_rate",
-          "value": 5.33,
+          "value": "5.33",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 8.0,
           "operator": "<=",
-          "meets_limit": true
-        }
-      },
-      {
-        "ad_variant_id": "ad_70",
-        "scope": {
-          "scope_id": "scope_1425"
-        },
-        "spend_usd": "1622.61",
-        "qualifying_outcomes": 319,
-        "primary": {
-          "name": "cost_per_outcome",
-          "value": 5.09,
-          "unit": "USD",
-          "status": "confirmed"
-        },
-        "secondary": {
-          "name": "stock_related_cancellation_rate",
-          "value": 13.04,
-          "unit": "percent",
-          "status": "confirmed",
-          "limit": 8.0,
-          "operator": "<=",
-          "meets_limit": false
+          "limit": "8",
+          "meets_limit": true,
+          "numerator": 44,
+          "denominator": 825
         }
       },
       {
@@ -252,110 +244,157 @@
         },
         "spend_usd": "1622.61",
         "qualifying_outcomes": 154,
+        "delivery_ids": [
+          "delivery_2431"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 10.54,
+          "value": "10.54",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "stock_related_cancellation_rate",
-          "value": 4.88,
+          "value": "4.88",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 8.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "8",
+          "meets_limit": true,
+          "numerator": 44,
+          "denominator": 902
+        }
+      },
+      {
+        "ad_variant_id": "ad_70",
+        "scope": {
+          "scope_id": "scope_1425"
+        },
+        "spend_usd": "1622.61",
+        "qualifying_outcomes": 319,
+        "delivery_ids": [
+          "delivery_2432"
+        ],
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": "5.09",
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": "13.04",
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": "8",
+          "meets_limit": false,
+          "numerator": 165,
+          "denominator": 1265
         }
       }
     ],
-    "creative_recommendations_json": [
-      {
-        "ad_variant_id": "ad_67",
-        "element": "video opening",
-        "proposed_change": "Keep the currently supported ad creative; test only one isolated change before expanding spend.",
-        "reference": "Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.",
-        "reason": "Recommendation is limited to evidence available by the cutoff.",
-        "source_id": "ad_67"
-      },
-      {
-        "ad_variant_id": "ad_68",
-        "element": "video opening",
-        "proposed_change": "Keep the currently supported ad creative; test only one isolated change before expanding spend.",
-        "reference": "Picking up drinks for the weekend? Check whether the featured Red Bull multipack is available from your retailer.",
-        "reason": "Recommendation is limited to evidence available by the cutoff.",
-        "source_id": "ad_68"
-      }
-    ],
-    "comparisons_json": [
-      {
-        "status": "proposed",
-        "comparison_id": null,
-        "arms": [
-          "current creative",
-          "single proposed edit"
-        ],
-        "varied": [
-          "one isolated creative element"
-        ],
-        "held_fixed": [
-          "audience",
-          "placement",
-          "offer",
-          "copy",
-          "CTA",
-          "spend"
-        ],
-        "decision_rule": "Switch only if the edit improves fulfilled_featured_multipack_order and stock_related_cancellation_rate meets <= 8%."
-      }
-    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
     "evidence_refs_json": [
       {
-        "source_id": "case_402",
-        "detail": "cost_per_outcome for fulfilled_featured_multipack_order; budget 145 USD; cutoff 2026-12-16; stock_related_cancellation_rate limit <= 8%"
+        "source_id": "ad-limit_574",
+        "detail": "Effective ad/scope cap for ad_67 in scope_1425: 52.0 USD; Current signed spend clearance for this placement."
       },
       {
-        "source_id": "campaign_15",
-        "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+        "source_id": "ad-limit_575",
+        "detail": "Effective ad/scope cap for ad_68 in scope_1426: 83.0 USD; Current signed spend clearance for this placement."
+      },
+      {
+        "source_id": "ad_67",
+        "detail": "Creative catalog record for ad_67: ad copy and CTA; asset=media/red-bull/festive-plans-1-1141689365129194.mp4."
+      },
+      {
+        "source_id": "ad_68",
+        "detail": "Creative catalog record for ad_68: ad copy and CTA; asset=media/red-bull/festive-plans-2-4732549503647523.mp4."
+      },
+      {
+        "source_id": "ad_70",
+        "detail": "Creative catalog record for ad_70: ad copy and CTA; asset=media/red-bull/festive-plans-2-4732549503647523.mp4."
+      },
+      {
+        "source_id": "case_402",
+        "detail": "Request objective=cost_per_outcome; budget=145; cutoff=2026-12-16; secondary constraint=stock_related_cancellation_rate <= 8."
       },
       {
         "source_id": "delivery_2430",
-        "detail": "ad_67 delivery in scope scope_1425; 1622.61 USD observed spend"
-      },
-      {
-        "source_id": "outcome-report_5096",
-        "detail": "231 confirmed qualifying outcomes"
-      },
-      {
-        "source_id": "secondary-report_2441",
-        "detail": "44 of 825 settled stock_related_cancellation_rate observations"
-      },
-      {
-        "source_id": "delivery_2432",
-        "detail": "ad_70 delivery in scope scope_1425; 1622.61 USD observed spend"
-      },
-      {
-        "source_id": "outcome-report_5100",
-        "detail": "319 confirmed qualifying outcomes"
-      },
-      {
-        "source_id": "secondary-report_2443",
-        "detail": "165 of 1265 settled stock_related_cancellation_rate observations"
+        "detail": "ad_67 delivered in scope_1425 on 2026-12-05; spend=1622.61 USD, clicks=4028, impressions=165279."
       },
       {
         "source_id": "delivery_2431",
-        "detail": "ad_68 delivery in scope scope_1426; 1622.61 USD observed spend"
+        "detail": "ad_68 delivered in scope_1426 on 2026-12-05; spend=1622.61 USD, clicks=3220, impressions=161888."
+      },
+      {
+        "source_id": "delivery_2432",
+        "detail": "ad_70 delivered in scope_1425 on 2026-12-05; spend=1622.61 USD, clicks=6556, impressions=107103."
+      },
+      {
+        "source_id": "outcome-report_5096",
+        "detail": "Latest outcome record for ad_67 in scope_1425 as of 2026-12-16; aggregate qualifying outcomes=231, status=confirmed."
       },
       {
         "source_id": "outcome-report_5098",
-        "detail": "154 confirmed qualifying outcomes"
+        "detail": "Latest outcome record for ad_68 in scope_1426 as of 2026-12-16; aggregate qualifying outcomes=154, status=confirmed."
+      },
+      {
+        "source_id": "outcome-report_5100",
+        "detail": "Latest outcome record for ad_70 in scope_1425 as of 2026-12-16; aggregate qualifying outcomes=319, status=confirmed."
+      },
+      {
+        "source_id": "secondary-report_2441",
+        "detail": "Latest stock_related_cancellation_rate record for ad_67 in scope_1425; counts=44/825, status=confirmed."
       },
       {
         "source_id": "secondary-report_2442",
-        "detail": "44 of 902 settled stock_related_cancellation_rate observations"
+        "detail": "Latest stock_related_cancellation_rate record for ad_68 in scope_1426; counts=44/902, status=confirmed."
+      },
+      {
+        "source_id": "secondary-report_2443",
+        "detail": "Latest stock_related_cancellation_rate record for ad_70 in scope_1425; counts=165/1265, status=confirmed."
       }
     ],
-    "rationale": "Allocate 135 USD across confirmed eligible placements. The plan optimizes cost_per_outcome for fulfilled_featured_multipack_order while requiring stock_related_cancellation_rate <= 8%."
+    "rationale": "Funded ad_67 in scope_1425 for $52.00, ad_68 in scope_1426 for $83.00. Candidate review: secondary constraint is not established as passing; selected: confirmed outcome, passing secondary constraint, and supported primary metric. The plan optimizes cost_per_outcome for fulfilled_featured_multipack_order, applies the stock_related_cancellation_rate <= 8% constraint, allocates $135.00, and leaves $10.00 unallocated.",
+    "_trace": {
+      "interpretation": {
+        "minimum_confirmed_outcomes": null,
+        "requires_full_block": false,
+        "max_placements": null,
+        "project_block_outcomes": false,
+        "unit_value_by_ad": {},
+        "interpretation_evidence": {}
+      },
+      "candidate_reasons": {
+        "ad_70@scope_1425": "secondary constraint is not established as passing",
+        "ad_67@scope_1425": "selected: confirmed outcome, passing secondary constraint, and supported primary metric",
+        "ad_68@scope_1426": "selected: confirmed outcome, passing secondary constraint, and supported primary metric"
+      },
+      "candidate_delivery_ids": {
+        "ad_67@scope_1425": [
+          "delivery_2430"
+        ],
+        "ad_68@scope_1426": [
+          "delivery_2431"
+        ],
+        "ad_70@scope_1425": [
+          "delivery_2432"
+        ]
+      },
+      "media_analysis": {},
+      "llm_usage": {
+        "provider": null,
+        "model": null,
+        "model_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": null,
+        "status": "disabled by configuration"
+      }
+    }
   },
   "evaluator": {
     "case_id": "case_402",
@@ -374,7 +413,7 @@
       "allocation is within scope spend limit for scope_1425",
       "allocation uses eligible scope scope_1426",
       "allocation is within scope spend limit for scope_1426",
-      "11 distinct evidence source(s) cited"
+      "15 distinct evidence source(s) cited"
     ],
     "failures": []
   }

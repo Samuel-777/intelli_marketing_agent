@@ -29,7 +29,7 @@
         "scope": {
           "scope_id": "scope_529"
         },
-        "allocation_usd": "75.0"
+        "allocation_usd": "75.00"
       }
     ],
     "decision_metrics": [
@@ -39,21 +39,26 @@
           "scope_id": "scope_529"
         },
         "spend_usd": "82.11",
-        "qualifying_outcomes": 0,
+        "qualifying_outcomes": null,
+        "delivery_ids": [
+          "delivery_1119"
+        ],
         "primary": {
           "name": "cost_per_outcome",
           "value": null,
           "unit": "USD",
-          "status": "confirmed"
+          "status": "pending"
         },
         "secondary": {
           "name": "eligible_soundgear_clips_return_rate",
-          "value": 7.14,
+          "value": "7.14",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 10.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "10",
+          "meets_limit": true,
+          "numerator": 3,
+          "denominator": 42
         }
       },
       {
@@ -63,20 +68,25 @@
         },
         "spend_usd": "82.11",
         "qualifying_outcomes": 11,
+        "delivery_ids": [
+          "delivery_1120"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 7.46,
+          "value": "7.46",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "eligible_soundgear_clips_return_rate",
-          "value": 8.0,
+          "value": "8.00",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 10.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "10",
+          "meets_limit": true,
+          "numerator": 4,
+          "denominator": 50
         }
       }
     ],
@@ -84,36 +94,44 @@
   },
   "evidence_references": [
     {
-      "source_id": "case_390",
-      "detail": "cost_per_outcome for retained_eligible_soundgear_clips_order; budget 150 USD; cutoff 2026-07-14; eligible_soundgear_clips_return_rate limit <= 10%"
+      "source_id": "ad-limit_107",
+      "detail": "Effective ad/scope cap for ad_118 in scope_529: 75.0 USD; Current approved ceiling for this delivery line."
     },
     {
-      "source_id": "campaign_25",
-      "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+      "source_id": "ad_117",
+      "detail": "Creative catalog record for ad_117: ad copy and CTA; asset=media/jbl/soundgear-sisters-getaway-1148597707925628.mp4."
+    },
+    {
+      "source_id": "ad_118",
+      "detail": "Creative catalog record for ad_118: ad copy and CTA; asset=media/jbl/soundgear-sisters-training-1022795287549995.mp4."
+    },
+    {
+      "source_id": "case_390",
+      "detail": "Request objective=cost_per_outcome; budget=150; cutoff=2026-07-14; secondary constraint=eligible_soundgear_clips_return_rate <= 10."
     },
     {
       "source_id": "delivery_1119",
-      "detail": "ad_117 delivery in scope scope_529; 82.11 USD observed spend"
-    },
-    {
-      "source_id": "outcome-report_2333",
-      "detail": "Qualifying outcome evidence is pending"
-    },
-    {
-      "source_id": "secondary-report_1188",
-      "detail": "3 of 42 settled eligible_soundgear_clips_return_rate observations"
+      "detail": "ad_117 delivered in scope_529 on 2026-07-03; spend=82.11 USD, clicks=148, impressions=6368."
     },
     {
       "source_id": "delivery_1120",
-      "detail": "ad_118 delivery in scope scope_529; 82.11 USD observed spend"
+      "detail": "ad_118 delivered in scope_529 on 2026-07-03; spend=82.11 USD, clicks=171, impressions=5299."
     },
     {
       "source_id": "outcome-report_2332",
-      "detail": "11 confirmed qualifying outcomes"
+      "detail": "Latest outcome record for ad_118 in scope_529 as of 2026-07-14; aggregate qualifying outcomes=11, status=confirmed."
+    },
+    {
+      "source_id": "outcome-report_2333",
+      "detail": "Latest outcome record for ad_117 in scope_529 as of 2026-07-14; aggregate qualifying outcomes=None, status=pending."
+    },
+    {
+      "source_id": "secondary-report_1188",
+      "detail": "Latest eligible_soundgear_clips_return_rate record for ad_117 in scope_529; counts=3/42, status=confirmed."
     },
     {
       "source_id": "secondary-report_1189",
-      "detail": "4 of 50 settled eligible_soundgear_clips_return_rate observations"
+      "detail": "Latest eligible_soundgear_clips_return_rate record for ad_118 in scope_529; counts=4/50, status=confirmed."
     }
   ],
   "plan": {
@@ -124,10 +142,10 @@
         "scope": {
           "scope_id": "scope_529"
         },
-        "allocation_usd": "75.0"
+        "allocation_usd": "75.00"
       }
     ],
-    "unallocated_budget_usd": "75.0",
+    "unallocated_budget_usd": "75.00",
     "decision_metrics_json": [
       {
         "ad_variant_id": "ad_117",
@@ -135,21 +153,26 @@
           "scope_id": "scope_529"
         },
         "spend_usd": "82.11",
-        "qualifying_outcomes": 0,
+        "qualifying_outcomes": null,
+        "delivery_ids": [
+          "delivery_1119"
+        ],
         "primary": {
           "name": "cost_per_outcome",
           "value": null,
           "unit": "USD",
-          "status": "confirmed"
+          "status": "pending"
         },
         "secondary": {
           "name": "eligible_soundgear_clips_return_rate",
-          "value": 7.14,
+          "value": "7.14",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 10.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "10",
+          "meets_limit": true,
+          "numerator": 3,
+          "denominator": 42
         }
       },
       {
@@ -159,20 +182,25 @@
         },
         "spend_usd": "82.11",
         "qualifying_outcomes": 11,
+        "delivery_ids": [
+          "delivery_1120"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 7.46,
+          "value": "7.46",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "eligible_soundgear_clips_return_rate",
-          "value": 8.0,
+          "value": "8.00",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 10.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "10",
+          "meets_limit": true,
+          "numerator": 4,
+          "denominator": 50
         }
       }
     ],
@@ -180,39 +208,79 @@
     "comparisons_json": [],
     "evidence_refs_json": [
       {
-        "source_id": "case_390",
-        "detail": "cost_per_outcome for retained_eligible_soundgear_clips_order; budget 150 USD; cutoff 2026-07-14; eligible_soundgear_clips_return_rate limit <= 10%"
+        "source_id": "ad-limit_107",
+        "detail": "Effective ad/scope cap for ad_118 in scope_529: 75.0 USD; Current approved ceiling for this delivery line."
       },
       {
-        "source_id": "campaign_25",
-        "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+        "source_id": "ad_117",
+        "detail": "Creative catalog record for ad_117: ad copy and CTA; asset=media/jbl/soundgear-sisters-getaway-1148597707925628.mp4."
+      },
+      {
+        "source_id": "ad_118",
+        "detail": "Creative catalog record for ad_118: ad copy and CTA; asset=media/jbl/soundgear-sisters-training-1022795287549995.mp4."
+      },
+      {
+        "source_id": "case_390",
+        "detail": "Request objective=cost_per_outcome; budget=150; cutoff=2026-07-14; secondary constraint=eligible_soundgear_clips_return_rate <= 10."
       },
       {
         "source_id": "delivery_1119",
-        "detail": "ad_117 delivery in scope scope_529; 82.11 USD observed spend"
-      },
-      {
-        "source_id": "outcome-report_2333",
-        "detail": "Qualifying outcome evidence is pending"
-      },
-      {
-        "source_id": "secondary-report_1188",
-        "detail": "3 of 42 settled eligible_soundgear_clips_return_rate observations"
+        "detail": "ad_117 delivered in scope_529 on 2026-07-03; spend=82.11 USD, clicks=148, impressions=6368."
       },
       {
         "source_id": "delivery_1120",
-        "detail": "ad_118 delivery in scope scope_529; 82.11 USD observed spend"
+        "detail": "ad_118 delivered in scope_529 on 2026-07-03; spend=82.11 USD, clicks=171, impressions=5299."
       },
       {
         "source_id": "outcome-report_2332",
-        "detail": "11 confirmed qualifying outcomes"
+        "detail": "Latest outcome record for ad_118 in scope_529 as of 2026-07-14; aggregate qualifying outcomes=11, status=confirmed."
+      },
+      {
+        "source_id": "outcome-report_2333",
+        "detail": "Latest outcome record for ad_117 in scope_529 as of 2026-07-14; aggregate qualifying outcomes=None, status=pending."
+      },
+      {
+        "source_id": "secondary-report_1188",
+        "detail": "Latest eligible_soundgear_clips_return_rate record for ad_117 in scope_529; counts=3/42, status=confirmed."
       },
       {
         "source_id": "secondary-report_1189",
-        "detail": "4 of 50 settled eligible_soundgear_clips_return_rate observations"
+        "detail": "Latest eligible_soundgear_clips_return_rate record for ad_118 in scope_529; counts=4/50, status=confirmed."
       }
     ],
-    "rationale": "Allocate 75 USD across confirmed eligible placements. The plan optimizes cost_per_outcome for retained_eligible_soundgear_clips_order while requiring eligible_soundgear_clips_return_rate <= 10%."
+    "rationale": "Funded ad_118 in scope_529 for $75.00. Candidate review: qualifying outcomes are pending; selected: confirmed outcome, passing secondary constraint, and supported primary metric. The plan optimizes cost_per_outcome for retained_eligible_soundgear_clips_order, applies the eligible_soundgear_clips_return_rate <= 10% constraint, allocates $75.00, and leaves $75.00 unallocated.",
+    "_trace": {
+      "interpretation": {
+        "minimum_confirmed_outcomes": 9,
+        "requires_full_block": false,
+        "max_placements": null,
+        "project_block_outcomes": false,
+        "unit_value_by_ad": {},
+        "interpretation_evidence": {}
+      },
+      "candidate_reasons": {
+        "ad_117@scope_529": "qualifying outcomes are pending",
+        "ad_118@scope_529": "selected: confirmed outcome, passing secondary constraint, and supported primary metric"
+      },
+      "candidate_delivery_ids": {
+        "ad_117@scope_529": [
+          "delivery_1119"
+        ],
+        "ad_118@scope_529": [
+          "delivery_1120"
+        ]
+      },
+      "media_analysis": {},
+      "llm_usage": {
+        "provider": null,
+        "model": null,
+        "model_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": null,
+        "status": "disabled by configuration"
+      }
+    }
   },
   "evaluator": {
     "case_id": "case_390",
@@ -229,7 +297,7 @@
       "total allocation is within the request budget",
       "allocation uses eligible scope scope_529",
       "allocation is within scope spend limit for scope_529",
-      "8 distinct evidence source(s) cited"
+      "10 distinct evidence source(s) cited"
     ],
     "failures": []
   }

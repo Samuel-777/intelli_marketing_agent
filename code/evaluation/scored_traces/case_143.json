@@ -29,14 +29,14 @@
         "scope": {
           "scope_id": "scope_1385"
         },
-        "allocation_usd": "82.0"
+        "allocation_usd": "82.00"
       },
       {
         "ad_variant_id": "ad_114",
         "scope": {
           "scope_id": "scope_1386"
         },
-        "allocation_usd": "63.0"
+        "allocation_usd": "63.00"
       }
     ],
     "decision_metrics": [
@@ -47,20 +47,25 @@
         },
         "spend_usd": "516.95",
         "qualifying_outcomes": 85,
+        "delivery_ids": [
+          "delivery_2381"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 6.08,
+          "value": "6.08",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "post_publish_verification_failure_rate",
-          "value": 7.69,
+          "value": "7.69",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 10.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "10",
+          "meets_limit": true,
+          "numerator": 34,
+          "denominator": 442
         }
       },
       {
@@ -70,20 +75,25 @@
         },
         "spend_usd": "516.95",
         "qualifying_outcomes": 55,
+        "delivery_ids": [
+          "delivery_2382"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 9.4,
+          "value": "9.40",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "post_publish_verification_failure_rate",
-          "value": 7.45,
+          "value": "7.45",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 10.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "10",
+          "meets_limit": true,
+          "numerator": 35,
+          "denominator": 470
         }
       }
     ],
@@ -92,11 +102,11 @@
         "status": "proposed",
         "comparison_id": null,
         "arms": [
-          "current creative",
-          "single proposed edit"
+          "current funded creative",
+          "one controlled creative edit"
         ],
         "varied": [
-          "one isolated creative element"
+          "ad copy or CTA"
         ],
         "held_fixed": [
           "audience",
@@ -106,42 +116,54 @@
           "CTA",
           "spend"
         ],
-        "decision_rule": "Switch only if the edit improves verified_first_published_working_project and post_publish_verification_failure_rate meets <= 10%."
+        "decision_rule": "Adopt the edit only if it improves verified_first_published_working_project and post_publish_verification_failure_rate meets <= 10% after both arms settle."
       }
     ]
   },
   "evidence_references": [
     {
-      "source_id": "case_143",
-      "detail": "cost_per_outcome for verified_first_published_working_project; budget 145 USD; cutoff 2026-02-04; post_publish_verification_failure_rate limit <= 10%"
+      "source_id": "ad-limit_498",
+      "detail": "Effective ad/scope cap for ad_113 in scope_1385: 82.0 USD; Current signed spend clearance for this placement."
     },
     {
-      "source_id": "campaign_24",
-      "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+      "source_id": "ad-limit_499",
+      "detail": "Effective ad/scope cap for ad_114 in scope_1386: 63.0 USD; Current signed spend clearance for this placement."
+    },
+    {
+      "source_id": "ad_113",
+      "detail": "Ad catalog copy and CTA are the verified creative control for a one-variable test."
+    },
+    {
+      "source_id": "ad_114",
+      "detail": "Creative catalog record for ad_114: ad copy and CTA; asset=media/lovable/tools-that-fit-15s-2671352843267916.mp4."
+    },
+    {
+      "source_id": "case_143",
+      "detail": "Request objective=cost_per_outcome; budget=145; cutoff=2026-02-04; secondary constraint=post_publish_verification_failure_rate <= 10."
     },
     {
       "source_id": "delivery_2381",
-      "detail": "ad_113 delivery in scope scope_1385; 516.95 USD observed spend"
-    },
-    {
-      "source_id": "outcome-report_4998",
-      "detail": "85 confirmed qualifying outcomes"
-    },
-    {
-      "source_id": "secondary-report_2392",
-      "detail": "34 of 442 settled post_publish_verification_failure_rate observations"
+      "detail": "ad_113 delivered in scope_1385 on 2025-09-28; spend=516.95 USD, clicks=990, impressions=43970."
     },
     {
       "source_id": "delivery_2382",
-      "detail": "ad_114 delivery in scope scope_1386; 516.95 USD observed spend"
+      "detail": "ad_114 delivered in scope_1386 on 2025-09-28; spend=516.95 USD, clicks=1996, impressions=45110."
+    },
+    {
+      "source_id": "outcome-report_4998",
+      "detail": "Latest outcome record for ad_113 in scope_1385 as of 2026-02-04; aggregate qualifying outcomes=85, status=confirmed."
     },
     {
       "source_id": "outcome-report_5000",
-      "detail": "55 confirmed qualifying outcomes"
+      "detail": "Latest outcome record for ad_114 in scope_1386 as of 2026-02-04; aggregate qualifying outcomes=55, status=confirmed."
+    },
+    {
+      "source_id": "secondary-report_2392",
+      "detail": "Latest post_publish_verification_failure_rate record for ad_113 in scope_1385; counts=34/442, status=confirmed."
     },
     {
       "source_id": "secondary-report_2393",
-      "detail": "35 of 470 settled post_publish_verification_failure_rate observations"
+      "detail": "Latest post_publish_verification_failure_rate record for ad_114 in scope_1386; counts=35/470, status=confirmed."
     }
   ],
   "plan": {
@@ -152,17 +174,17 @@
         "scope": {
           "scope_id": "scope_1385"
         },
-        "allocation_usd": "82.0"
+        "allocation_usd": "82.00"
       },
       {
         "ad_variant_id": "ad_114",
         "scope": {
           "scope_id": "scope_1386"
         },
-        "allocation_usd": "63.0"
+        "allocation_usd": "63.00"
       }
     ],
-    "unallocated_budget_usd": "0.0",
+    "unallocated_budget_usd": "0.00",
     "decision_metrics_json": [
       {
         "ad_variant_id": "ad_113",
@@ -171,20 +193,25 @@
         },
         "spend_usd": "516.95",
         "qualifying_outcomes": 85,
+        "delivery_ids": [
+          "delivery_2381"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 6.08,
+          "value": "6.08",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "post_publish_verification_failure_rate",
-          "value": 7.69,
+          "value": "7.69",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 10.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "10",
+          "meets_limit": true,
+          "numerator": 34,
+          "denominator": 442
         }
       },
       {
@@ -194,39 +221,36 @@
         },
         "spend_usd": "516.95",
         "qualifying_outcomes": 55,
+        "delivery_ids": [
+          "delivery_2382"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 9.4,
+          "value": "9.40",
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "post_publish_verification_failure_rate",
-          "value": 7.45,
+          "value": "7.45",
           "unit": "percent",
           "status": "confirmed",
-          "limit": 10.0,
           "operator": "<=",
-          "meets_limit": true
+          "limit": "10",
+          "meets_limit": true,
+          "numerator": 35,
+          "denominator": 470
         }
       }
     ],
     "creative_recommendations_json": [
       {
         "ad_variant_id": "ad_113",
-        "element": "video opening",
-        "proposed_change": "Keep the currently supported ad creative; test only one isolated change before expanding spend.",
-        "reference": "Ready to share your first Lovable project? Verify that the required workflow works, then publish it and check the URL.",
-        "reason": "Recommendation is limited to evidence available by the cutoff.",
+        "element": "ad copy or CTA",
+        "proposed_change": "Use the supplied copy and CTA as the control; test one single message or CTA change and keep the other fixed.",
+        "reference": "current copy: Ready to share your first Lovable project? Verify that the required workflow works, then publish it and check the URL.",
+        "reason": "These are the actual catalog fields for the funded variant. No semantic image/video interpretation was used.",
         "source_id": "ad_113"
-      },
-      {
-        "ad_variant_id": "ad_114",
-        "element": "video opening",
-        "proposed_change": "Keep the currently supported ad creative; test only one isolated change before expanding spend.",
-        "reference": "Start with the example brief and build a working version in Lovable. Check the starter workflow before you publish.",
-        "reason": "Recommendation is limited to evidence available by the cutoff.",
-        "source_id": "ad_114"
       }
     ],
     "comparisons_json": [
@@ -234,11 +258,11 @@
         "status": "proposed",
         "comparison_id": null,
         "arms": [
-          "current creative",
-          "single proposed edit"
+          "current funded creative",
+          "one controlled creative edit"
         ],
         "varied": [
-          "one isolated creative element"
+          "ad copy or CTA"
         ],
         "held_fixed": [
           "audience",
@@ -248,44 +272,121 @@
           "CTA",
           "spend"
         ],
-        "decision_rule": "Switch only if the edit improves verified_first_published_working_project and post_publish_verification_failure_rate meets <= 10%."
+        "decision_rule": "Adopt the edit only if it improves verified_first_published_working_project and post_publish_verification_failure_rate meets <= 10% after both arms settle."
       }
     ],
     "evidence_refs_json": [
       {
-        "source_id": "case_143",
-        "detail": "cost_per_outcome for verified_first_published_working_project; budget 145 USD; cutoff 2026-02-04; post_publish_verification_failure_rate limit <= 10%"
+        "source_id": "ad-limit_498",
+        "detail": "Effective ad/scope cap for ad_113 in scope_1385: 82.0 USD; Current signed spend clearance for this placement."
       },
       {
-        "source_id": "campaign_24",
-        "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+        "source_id": "ad-limit_499",
+        "detail": "Effective ad/scope cap for ad_114 in scope_1386: 63.0 USD; Current signed spend clearance for this placement."
+      },
+      {
+        "source_id": "ad_113",
+        "detail": "Ad catalog copy and CTA are the verified creative control for a one-variable test."
+      },
+      {
+        "source_id": "ad_114",
+        "detail": "Creative catalog record for ad_114: ad copy and CTA; asset=media/lovable/tools-that-fit-15s-2671352843267916.mp4."
+      },
+      {
+        "source_id": "case_143",
+        "detail": "Request objective=cost_per_outcome; budget=145; cutoff=2026-02-04; secondary constraint=post_publish_verification_failure_rate <= 10."
       },
       {
         "source_id": "delivery_2381",
-        "detail": "ad_113 delivery in scope scope_1385; 516.95 USD observed spend"
-      },
-      {
-        "source_id": "outcome-report_4998",
-        "detail": "85 confirmed qualifying outcomes"
-      },
-      {
-        "source_id": "secondary-report_2392",
-        "detail": "34 of 442 settled post_publish_verification_failure_rate observations"
+        "detail": "ad_113 delivered in scope_1385 on 2025-09-28; spend=516.95 USD, clicks=990, impressions=43970."
       },
       {
         "source_id": "delivery_2382",
-        "detail": "ad_114 delivery in scope scope_1386; 516.95 USD observed spend"
+        "detail": "ad_114 delivered in scope_1386 on 2025-09-28; spend=516.95 USD, clicks=1996, impressions=45110."
+      },
+      {
+        "source_id": "outcome-report_4998",
+        "detail": "Latest outcome record for ad_113 in scope_1385 as of 2026-02-04; aggregate qualifying outcomes=85, status=confirmed."
       },
       {
         "source_id": "outcome-report_5000",
-        "detail": "55 confirmed qualifying outcomes"
+        "detail": "Latest outcome record for ad_114 in scope_1386 as of 2026-02-04; aggregate qualifying outcomes=55, status=confirmed."
+      },
+      {
+        "source_id": "secondary-report_2392",
+        "detail": "Latest post_publish_verification_failure_rate record for ad_113 in scope_1385; counts=34/442, status=confirmed."
       },
       {
         "source_id": "secondary-report_2393",
-        "detail": "35 of 470 settled post_publish_verification_failure_rate observations"
+        "detail": "Latest post_publish_verification_failure_rate record for ad_114 in scope_1386; counts=35/470, status=confirmed."
       }
     ],
-    "rationale": "Allocate 145 USD across confirmed eligible placements. The plan optimizes cost_per_outcome for verified_first_published_working_project while requiring post_publish_verification_failure_rate <= 10%."
+    "rationale": "Funded ad_113 in scope_1385 for $82.00, ad_114 in scope_1386 for $63.00. Candidate review: selected: confirmed outcome, passing secondary constraint, and supported primary metric. The plan optimizes cost_per_outcome for verified_first_published_working_project, applies the post_publish_verification_failure_rate <= 10% constraint, allocates $145.00, and leaves $0.00 unallocated.",
+    "_trace": {
+      "interpretation": {
+        "minimum_confirmed_outcomes": null,
+        "requires_full_block": false,
+        "max_placements": null,
+        "project_block_outcomes": false,
+        "unit_value_by_ad": {},
+        "interpretation_evidence": {}
+      },
+      "candidate_reasons": {
+        "ad_113@scope_1385": "selected: confirmed outcome, passing secondary constraint, and supported primary metric",
+        "ad_114@scope_1386": "selected: confirmed outcome, passing secondary constraint, and supported primary metric"
+      },
+      "candidate_delivery_ids": {
+        "ad_113@scope_1385": [
+          "delivery_2381"
+        ],
+        "ad_114@scope_1386": [
+          "delivery_2382"
+        ]
+      },
+      "media_analysis": {
+        "ad_113": {
+          "status": "readable",
+          "media_path": "media/lovable/tools-that-fit-15s-2671352843267916.mp4",
+          "media_type": "video",
+          "width": 360,
+          "height": 450,
+          "fps": 30.0,
+          "frame_count": 450,
+          "duration_seconds": 15.0,
+          "sampled_frames": [
+            {
+              "frame_index": 0,
+              "timestamp_seconds": 0.0,
+              "width": 360,
+              "height": 450
+            },
+            {
+              "frame_index": 225,
+              "timestamp_seconds": 7.5,
+              "width": 360,
+              "height": 450
+            },
+            {
+              "frame_index": 449,
+              "timestamp_seconds": 14.966666666666667,
+              "width": 360,
+              "height": 450
+            }
+          ],
+          "semantic_analysis": "not_run",
+          "file_size_bytes": 253247
+        }
+      },
+      "llm_usage": {
+        "provider": null,
+        "model": null,
+        "model_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": null,
+        "status": "disabled by configuration"
+      }
+    }
   },
   "evaluator": {
     "case_id": "case_143",
@@ -304,7 +405,7 @@
       "allocation is within scope spend limit for scope_1385",
       "allocation uses eligible scope scope_1386",
       "allocation is within scope spend limit for scope_1386",
-      "8 distinct evidence source(s) cited"
+      "11 distinct evidence source(s) cited"
     ],
     "failures": []
   }

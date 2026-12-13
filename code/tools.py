@@ -2,6 +2,7 @@ import csv
 import os
 import sqlite3
 from functools import lru_cache
+from decimal import Decimal
 from typing import Dict, Iterable, List
 
 
@@ -36,14 +37,16 @@ class DataTools:
         with open(path, "r", encoding="utf-8") as handle:
             return handle.read()
 
+    @lru_cache(maxsize=2048)
     def case_scopes(self, case_id: str) -> List[Dict]:
         with self.connect("case_scopes.sqlite") as connection:
             rows = connection.execute(
-                "SELECT * FROM case_scopes WHERE case_id=? OR case_id IS NULL",
+                "SELECT * FROM case_scopes WHERE case_id=?",
                 (case_id,),
             ).fetchall()
         return [dict(row) for row in rows]
 
+    @lru_cache(maxsize=4096)
     def ad_info(self, ad_id: str) -> Dict:
         with self.connect("ads.sqlite") as connection:
             row = connection.execute(
@@ -51,6 +54,7 @@ class DataTools:
             ).fetchone()
         return dict(row) if row else {}
 
+    @lru_cache(maxsize=128)
     def campaign_ads(self, campaign_id: str) -> List[Dict]:
         with self.connect("ads.sqlite") as connection:
             rows = connection.execute(
@@ -59,6 +63,7 @@ class DataTools:
             ).fetchall()
         return [dict(row) for row in rows]
 
+    @lru_cache(maxsize=8192)
     def deliveries_for_scope(self, scope_id: str, as_of: str) -> List[Dict]:
         with self.connect("delivery_report.sqlite") as connection:
             rows = connection.execute(
@@ -68,45 +73,43 @@ class DataTools:
             ).fetchall()
         return [dict(row) for row in rows]
 
+    @lru_cache(maxsize=32768)
     def outcome_for_delivery(
         self, delivery_id: str, event: str, as_of: str
     ) -> Dict:
         with self.connect("outcome_reports.sqlite") as connection:
-            rows = connection.execute(
+            row = connection.execute(
                 "SELECT * FROM outcome_reports "
                 "WHERE delivery_id=? AND event=? "
-                "AND (reported_on<=? OR reported_on IS NULL) "
-                "ORDER BY reported_on DESC",
+                "AND reported_on<=? "
+                "ORDER BY reported_on DESC, report_id DESC LIMIT 1",
                 (delivery_id, event, as_of),
-            ).fetchall()
-        if not rows:
-            return {"count": 0, "status": "unavailable", "report_id": None}
-        settled = [
-            row for row in rows
-            if row["settles_on"] is None or row["settles_on"] <= as_of
-        ]
-        if settled:
-            row = settled[0]
-            return {
-                "count": sum(r["count"] or 0 for r in settled),
-                "status": "confirmed",
-                "report_id": row["report_id"],
-            }
-        row = rows[0]
-        return {"count": None, "status": "pending", "report_id": row["report_id"]}
+            ).fetchone()
+        if row is None:
+            return {"count": None, "status": "unavailable", "report_id": None}
+        if row["settles_on"] is not None and row["settles_on"] > as_of:
+            return {"count": None, "status": "pending", "report_id": row["report_id"]}
+        if row["count"] is None:
+            return {"count": None, "status": "unavailable", "report_id": row["report_id"]}
+        return {
+            "count": int(row["count"]),
+            "status": "confirmed",
+            "report_id": row["report_id"],
+        }
 
+    @lru_cache(maxsize=32768)
     def secondary_for_delivery(
         self, delivery_id: str, metric: str, as_of: str
     ) -> Dict:
         with self.connect("secondary_reports.sqlite") as connection:
-            rows = connection.execute(
+            row = connection.execute(
                 "SELECT * FROM secondary_reports "
                 "WHERE delivery_id=? AND metric=? "
-                "AND (reported_on<=? OR reported_on IS NULL) "
-                "ORDER BY reported_on DESC",
+                "AND reported_on<=? "
+                "ORDER BY reported_on DESC, report_id DESC LIMIT 1",
                 (delivery_id, metric, as_of),
-            ).fetchall()
-        if not rows:
+            ).fetchone()
+        if row is None:
             return {
                 "numerator": None,
                 "denominator": None,
@@ -114,49 +117,63 @@ class DataTools:
                 "status": "unavailable",
                 "report_id": None,
             }
-        settled = [
-            row for row in rows
-            if row["settles_on"] is None or row["settles_on"] <= as_of
-        ]
-        if settled:
-            row = settled[0]
-            numerator = sum(r["numerator"] or 0 for r in settled)
-            denominator = sum(r["denominator"] or 0 for r in settled)
-            value = 100.0 * numerator / denominator if denominator else None
+        if row["settles_on"] is not None and row["settles_on"] > as_of:
+            return {
+                "numerator": None,
+                "denominator": row["denominator"],
+                "value": None,
+                "status": "pending",
+                "report_id": row["report_id"],
+            }
+        numerator = row["numerator"]
+        denominator = row["denominator"]
+        if numerator is None or denominator is None or int(denominator) <= 0:
             return {
                 "numerator": numerator,
                 "denominator": denominator,
-                "value": value,
-                "status": "confirmed",
+                "value": None,
+                "status": "unavailable",
                 "report_id": row["report_id"],
             }
-        row = rows[0]
+        value = Decimal(100) * Decimal(int(numerator)) / Decimal(int(denominator))
         return {
-            "numerator": None,
-            "denominator": None,
-            "value": None,
-            "status": "pending",
+            "numerator": int(numerator),
+            "denominator": int(denominator),
+            "value": value,
+            "status": "confirmed",
             "report_id": row["report_id"],
         }
 
-    def ad_limit(self, scope_id: str, ad_id: str, as_of: str) -> float:
+    @lru_cache(maxsize=32768)
+    def ad_limit(self, scope_id: str, ad_id: str, as_of: str):
+        records = self.ad_limit_records(scope_id, ad_id, as_of)
+        if not records:
+            return None
+        caps = [
+            Decimal(str(row["max_spend_usd"]))
+            for row in records
+            if row["max_spend_usd"] is not None
+        ]
+        return min(caps) if caps else None
+
+    @lru_cache(maxsize=32768)
+    def ad_limit_records(self, scope_id: str, ad_id: str, as_of: str) -> List[Dict]:
         with self.connect("ad_limits.sqlite") as connection:
             rows = connection.execute(
                 "SELECT * FROM ad_limits "
                 "WHERE scope_id=? AND ad_id=? "
                 "AND effective_on<=? "
-                "AND (reported_on IS NULL OR reported_on<=?) "
-                "ORDER BY effective_on DESC",
+                "AND reported_on<=? "
+                "ORDER BY effective_on DESC, reported_on DESC, limit_id DESC",
                 (scope_id, ad_id, as_of, as_of),
             ).fetchall()
         if not rows:
-            return float("inf")
-        return min(
-            float(row["max_spend_usd"]) if row["max_spend_usd"] is not None
-            else float("inf")
-            for row in rows
-        )
+            return []
+        latest_effective = rows[0]["effective_on"]
+        latest_rows = [row for row in rows if row["effective_on"] == latest_effective]
+        return [dict(row) for row in latest_rows]
 
+    @lru_cache(maxsize=256)
     def comparisons(self, delivery_ids: Iterable[str], as_of: str) -> List[Dict]:
         ids = list(delivery_ids)
         if not ids:
@@ -172,6 +189,31 @@ class DataTools:
             ).fetchall()
         return [dict(row) for row in rows]
 
+    def comparison_arms(self, comparison_ids: Iterable[str], as_of: str) -> List[Dict]:
+        """Retrieve all arm assignments for selected tests known by the cutoff."""
+        ids = sorted(set(comparison_ids))
+        if not ids:
+            return []
+        placeholders = ",".join("?" for _ in ids)
+        with self.connect("ab_tests.sqlite") as connection:
+            rows = connection.execute(
+                "SELECT * FROM ab_tests WHERE comparison_id IN ("
+                + placeholders
+                + ") AND reported_on<=? ORDER BY comparison_id, arm_id, delivery_id",
+                ids + [as_of],
+            ).fetchall()
+        return [dict(row) for row in rows]
+
+    @lru_cache(maxsize=32768)
+    def delivery_by_id(self, delivery_id: str) -> Dict:
+        with self.connect("delivery_report.sqlite") as connection:
+            row = connection.execute(
+                "SELECT * FROM delivery_report WHERE delivery_id=?",
+                (delivery_id,),
+            ).fetchone()
+        return dict(row) if row else {}
+
+    @lru_cache(maxsize=32768)
     def video_segments(self, delivery_id: str, as_of: str) -> List[Dict]:
         with self.connect("video_segment_metrics.sqlite") as connection:
             rows = connection.execute(

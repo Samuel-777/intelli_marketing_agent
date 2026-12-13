@@ -29,33 +29,10 @@
         "scope": {
           "scope_id": "scope_200"
         },
-        "allocation_usd": "160.0"
+        "allocation_usd": "160.00"
       }
     ],
     "decision_metrics": [
-      {
-        "ad_variant_id": "ad_81",
-        "scope": {
-          "scope_id": "scope_200"
-        },
-        "spend_usd": "790.32",
-        "qualifying_outcomes": 78,
-        "primary": {
-          "name": "cost_per_outcome",
-          "value": 10.13,
-          "unit": "USD",
-          "status": "confirmed"
-        },
-        "secondary": {
-          "name": "substitution_rate",
-          "value": 8.85,
-          "unit": "percent",
-          "status": "confirmed",
-          "limit": 10.0,
-          "operator": "<=",
-          "meets_limit": true
-        }
-      },
       {
         "ad_variant_id": "ad_170",
         "scope": {
@@ -63,9 +40,12 @@
         },
         "spend_usd": "790.32",
         "qualifying_outcomes": 132,
+        "delivery_ids": [
+          "delivery_635"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 5.99,
+          "value": "5.99",
           "unit": "USD",
           "status": "confirmed"
         },
@@ -74,15 +54,44 @@
           "value": null,
           "unit": "percent",
           "status": "pending",
-          "limit": 10.0,
           "operator": "<=",
-          "meets_limit": null
+          "limit": "10",
+          "meets_limit": null,
+          "numerator": null,
+          "denominator": null
+        }
+      },
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_200"
+        },
+        "spend_usd": "790.32",
+        "qualifying_outcomes": 78,
+        "delivery_ids": [
+          "delivery_634"
+        ],
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": "10.13",
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": "8.85",
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": "10",
+          "meets_limit": true,
+          "numerator": 60,
+          "denominator": 678
         }
       }
     ],
     "comparisons": [
       {
-        "status": "analyzed",
         "comparison_id": "ab-test_200",
         "arms": [
           "arm_01",
@@ -96,42 +105,122 @@
           "The Amazon control ran on Instagram feed in Atlanta on 2026-06-19. Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend.",
           "The Amazon treatment ran on Instagram feed in Atlanta on 2026-06-19. Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend."
         ],
-        "finding": "Completed comparison ab-test_200 is available by 2026-07-04; inspect arm outcomes before changing the rollout."
+        "arm_results": [
+          {
+            "arm_id": "arm_01",
+            "delivery_ids": [
+              "delivery_634"
+            ],
+            "status": "ready",
+            "outcome_status": "confirmed",
+            "secondary_status": "confirmed",
+            "qualifying_outcomes": 78,
+            "clicks": 2055,
+            "impressions": 46948,
+            "spend_usd": "790.32",
+            "cost_per_outcome_usd": "10.13230769230769230769230769",
+            "outcome_rate": 0.03795620437956204,
+            "secondary_numerator": 60,
+            "secondary_denominator": 678,
+            "secondary_rate_pct": "8.849557522123893805309734513",
+            "secondary_meets_limit": true,
+            "report_ids": [
+              "outcome-report_1324",
+              "secondary-report_727"
+            ],
+            "outcome_rate_ci_95": [
+              0.030519195104952497,
+              0.04711740878986679
+            ]
+          },
+          {
+            "arm_id": "arm_02",
+            "delivery_ids": [
+              "delivery_635"
+            ],
+            "status": "ready",
+            "outcome_status": "confirmed",
+            "secondary_status": "pending",
+            "qualifying_outcomes": 132,
+            "clicks": 2624,
+            "impressions": 46948,
+            "spend_usd": "790.32",
+            "cost_per_outcome_usd": "5.987272727272727272727272727",
+            "outcome_rate": 0.05030487804878049,
+            "secondary_numerator": null,
+            "secondary_denominator": null,
+            "secondary_rate_pct": null,
+            "secondary_meets_limit": null,
+            "report_ids": [
+              "outcome-report_1326",
+              "secondary-report_728"
+            ],
+            "outcome_rate_ci_95": [
+              0.04257953152394227,
+              0.05934498067280734
+            ]
+          }
+        ],
+        "status": "analyzed",
+        "sample_adequacy": {
+          "adequate": true,
+          "minimum_clicks_per_arm": 30,
+          "observed_minimum_clicks": 2055
+        },
+        "absolute_lift": 0.012348673669218449,
+        "absolute_lift_ci_95": [
+          0.00036499121447119455,
+          0.024054764494236235
+        ],
+        "relative_lift": 0.32534005628517837,
+        "p_value_two_sided": 0.04628423242376184,
+        "statistically_significant_at_0_05": true,
+        "significance_test": "two-sided Fisher exact test",
+        "difference_interval": "95% Newcombe-Wilson interval",
+        "finding": "Outcome rate per click was 0.0380 for arm_01 and 0.0503 for arm_02; absolute lift (second minus first) 0.0123, 95% CI [0.0004, 0.0241], two-sided p=0.04628. The difference is statistically significant; interpret it alongside cost and the secondary limit."
       }
     ]
   },
   "evidence_references": [
     {
-      "source_id": "case_200",
-      "detail": "cost_per_outcome for fulfilled_eligible_first_grocery_order; budget 160 USD; cutoff 2026-07-04; substitution_rate limit <= 10%"
+      "source_id": "ab-test_200",
+      "detail": "Completed comparison assignments and analysis status analyzed as of 2026-07-04."
     },
     {
-      "source_id": "campaign_18",
-      "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+      "source_id": "ad_170",
+      "detail": "Creative catalog record for ad_170: ad copy and CTA; asset=media/amazon/grocery-feeding-a-household-1075967455322605.mp4."
+    },
+    {
+      "source_id": "ad_81",
+      "detail": "Creative catalog record for ad_81: ad copy and CTA; asset=media/amazon/grocery-feeding-a-household-1075967455322605.mp4."
+    },
+    {
+      "source_id": "case_200",
+      "detail": "Request objective=cost_per_outcome; budget=160; cutoff=2026-07-04; secondary constraint=substitution_rate <= 10."
     },
     {
       "source_id": "delivery_634",
-      "detail": "ad_81 delivery in scope scope_200; 790.32 USD observed spend"
-    },
-    {
-      "source_id": "outcome-report_1324",
-      "detail": "78 confirmed qualifying outcomes"
-    },
-    {
-      "source_id": "secondary-report_727",
-      "detail": "60 of 678 settled substitution_rate observations"
+      "detail": "ad_81 delivered in scope_200 on 2026-06-19; spend=790.32 USD, clicks=2055, impressions=46948."
     },
     {
       "source_id": "delivery_635",
-      "detail": "ad_170 delivery in scope scope_200; 790.32 USD observed spend"
+      "detail": "ad_170 delivered in scope_200 on 2026-06-19; spend=790.32 USD, clicks=2624, impressions=46948."
+    },
+    {
+      "source_id": "outcome-report_1324",
+      "detail": "Latest outcome record for ad_81 in scope_200 as of 2026-07-04; aggregate qualifying outcomes=78, status=confirmed."
     },
     {
       "source_id": "outcome-report_1326",
-      "detail": "132 confirmed qualifying outcomes"
+      "detail": "Latest outcome record for ad_170 in scope_200 as of 2026-07-04; aggregate qualifying outcomes=132, status=confirmed."
+    },
+    {
+      "source_id": "secondary-report_727",
+      "detail": "Latest substitution_rate record for ad_81 in scope_200; counts=60/678, status=confirmed."
     },
     {
       "source_id": "secondary-report_728",
-      "detail": "substitution_rate is pending"
+      "detail": "Latest substitution_rate record for ad_170 in scope_200; counts=None/None, status=pending."
     }
   ],
   "plan": {
@@ -142,34 +231,11 @@
         "scope": {
           "scope_id": "scope_200"
         },
-        "allocation_usd": "160.0"
+        "allocation_usd": "160.00"
       }
     ],
-    "unallocated_budget_usd": "0.0",
+    "unallocated_budget_usd": "0.00",
     "decision_metrics_json": [
-      {
-        "ad_variant_id": "ad_81",
-        "scope": {
-          "scope_id": "scope_200"
-        },
-        "spend_usd": "790.32",
-        "qualifying_outcomes": 78,
-        "primary": {
-          "name": "cost_per_outcome",
-          "value": 10.13,
-          "unit": "USD",
-          "status": "confirmed"
-        },
-        "secondary": {
-          "name": "substitution_rate",
-          "value": 8.85,
-          "unit": "percent",
-          "status": "confirmed",
-          "limit": 10.0,
-          "operator": "<=",
-          "meets_limit": true
-        }
-      },
       {
         "ad_variant_id": "ad_170",
         "scope": {
@@ -177,9 +243,12 @@
         },
         "spend_usd": "790.32",
         "qualifying_outcomes": 132,
+        "delivery_ids": [
+          "delivery_635"
+        ],
         "primary": {
           "name": "cost_per_outcome",
-          "value": 5.99,
+          "value": "5.99",
           "unit": "USD",
           "status": "confirmed"
         },
@@ -188,25 +257,45 @@
           "value": null,
           "unit": "percent",
           "status": "pending",
-          "limit": 10.0,
           "operator": "<=",
-          "meets_limit": null
+          "limit": "10",
+          "meets_limit": null,
+          "numerator": null,
+          "denominator": null
+        }
+      },
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_200"
+        },
+        "spend_usd": "790.32",
+        "qualifying_outcomes": 78,
+        "delivery_ids": [
+          "delivery_634"
+        ],
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": "10.13",
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": "8.85",
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": "10",
+          "meets_limit": true,
+          "numerator": 60,
+          "denominator": 678
         }
       }
     ],
-    "creative_recommendations_json": [
-      {
-        "ad_variant_id": "ad_81",
-        "element": "video opening",
-        "proposed_change": "Keep the currently supported ad creative; test only one isolated change before expanding spend.",
-        "reference": "Planning dinners for the week? Build your first Amazon Grocery basket and check delivery for your ZIP code.",
-        "reason": "Recommendation is limited to evidence available by the cutoff.",
-        "source_id": "ad_81"
-      }
-    ],
+    "creative_recommendations_json": [],
     "comparisons_json": [
       {
-        "status": "analyzed",
         "comparison_id": "ab-test_200",
         "arms": [
           "arm_01",
@@ -220,44 +309,156 @@
           "The Amazon control ran on Instagram feed in Atlanta on 2026-06-19. Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend.",
           "The Amazon treatment ran on Instagram feed in Atlanta on 2026-06-19. Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend."
         ],
-        "finding": "Completed comparison ab-test_200 is available by 2026-07-04; inspect arm outcomes before changing the rollout."
+        "arm_results": [
+          {
+            "arm_id": "arm_01",
+            "delivery_ids": [
+              "delivery_634"
+            ],
+            "status": "ready",
+            "outcome_status": "confirmed",
+            "secondary_status": "confirmed",
+            "qualifying_outcomes": 78,
+            "clicks": 2055,
+            "impressions": 46948,
+            "spend_usd": "790.32",
+            "cost_per_outcome_usd": "10.13230769230769230769230769",
+            "outcome_rate": 0.03795620437956204,
+            "secondary_numerator": 60,
+            "secondary_denominator": 678,
+            "secondary_rate_pct": "8.849557522123893805309734513",
+            "secondary_meets_limit": true,
+            "report_ids": [
+              "outcome-report_1324",
+              "secondary-report_727"
+            ],
+            "outcome_rate_ci_95": [
+              0.030519195104952497,
+              0.04711740878986679
+            ]
+          },
+          {
+            "arm_id": "arm_02",
+            "delivery_ids": [
+              "delivery_635"
+            ],
+            "status": "ready",
+            "outcome_status": "confirmed",
+            "secondary_status": "pending",
+            "qualifying_outcomes": 132,
+            "clicks": 2624,
+            "impressions": 46948,
+            "spend_usd": "790.32",
+            "cost_per_outcome_usd": "5.987272727272727272727272727",
+            "outcome_rate": 0.05030487804878049,
+            "secondary_numerator": null,
+            "secondary_denominator": null,
+            "secondary_rate_pct": null,
+            "secondary_meets_limit": null,
+            "report_ids": [
+              "outcome-report_1326",
+              "secondary-report_728"
+            ],
+            "outcome_rate_ci_95": [
+              0.04257953152394227,
+              0.05934498067280734
+            ]
+          }
+        ],
+        "status": "analyzed",
+        "sample_adequacy": {
+          "adequate": true,
+          "minimum_clicks_per_arm": 30,
+          "observed_minimum_clicks": 2055
+        },
+        "absolute_lift": 0.012348673669218449,
+        "absolute_lift_ci_95": [
+          0.00036499121447119455,
+          0.024054764494236235
+        ],
+        "relative_lift": 0.32534005628517837,
+        "p_value_two_sided": 0.04628423242376184,
+        "statistically_significant_at_0_05": true,
+        "significance_test": "two-sided Fisher exact test",
+        "difference_interval": "95% Newcombe-Wilson interval",
+        "finding": "Outcome rate per click was 0.0380 for arm_01 and 0.0503 for arm_02; absolute lift (second minus first) 0.0123, 95% CI [0.0004, 0.0241], two-sided p=0.04628. The difference is statistically significant; interpret it alongside cost and the secondary limit."
       }
     ],
     "evidence_refs_json": [
       {
-        "source_id": "case_200",
-        "detail": "cost_per_outcome for fulfilled_eligible_first_grocery_order; budget 160 USD; cutoff 2026-07-04; substitution_rate limit <= 10%"
+        "source_id": "ab-test_200",
+        "detail": "Completed comparison assignments and analysis status analyzed as of 2026-07-04."
       },
       {
-        "source_id": "campaign_18",
-        "detail": "Campaign brief defines the objective, qualifying outcome, and secondary constraint."
+        "source_id": "ad_170",
+        "detail": "Creative catalog record for ad_170: ad copy and CTA; asset=media/amazon/grocery-feeding-a-household-1075967455322605.mp4."
+      },
+      {
+        "source_id": "ad_81",
+        "detail": "Creative catalog record for ad_81: ad copy and CTA; asset=media/amazon/grocery-feeding-a-household-1075967455322605.mp4."
+      },
+      {
+        "source_id": "case_200",
+        "detail": "Request objective=cost_per_outcome; budget=160; cutoff=2026-07-04; secondary constraint=substitution_rate <= 10."
       },
       {
         "source_id": "delivery_634",
-        "detail": "ad_81 delivery in scope scope_200; 790.32 USD observed spend"
-      },
-      {
-        "source_id": "outcome-report_1324",
-        "detail": "78 confirmed qualifying outcomes"
-      },
-      {
-        "source_id": "secondary-report_727",
-        "detail": "60 of 678 settled substitution_rate observations"
+        "detail": "ad_81 delivered in scope_200 on 2026-06-19; spend=790.32 USD, clicks=2055, impressions=46948."
       },
       {
         "source_id": "delivery_635",
-        "detail": "ad_170 delivery in scope scope_200; 790.32 USD observed spend"
+        "detail": "ad_170 delivered in scope_200 on 2026-06-19; spend=790.32 USD, clicks=2624, impressions=46948."
+      },
+      {
+        "source_id": "outcome-report_1324",
+        "detail": "Latest outcome record for ad_81 in scope_200 as of 2026-07-04; aggregate qualifying outcomes=78, status=confirmed."
       },
       {
         "source_id": "outcome-report_1326",
-        "detail": "132 confirmed qualifying outcomes"
+        "detail": "Latest outcome record for ad_170 in scope_200 as of 2026-07-04; aggregate qualifying outcomes=132, status=confirmed."
+      },
+      {
+        "source_id": "secondary-report_727",
+        "detail": "Latest substitution_rate record for ad_81 in scope_200; counts=60/678, status=confirmed."
       },
       {
         "source_id": "secondary-report_728",
-        "detail": "substitution_rate is pending"
+        "detail": "Latest substitution_rate record for ad_170 in scope_200; counts=None/None, status=pending."
       }
     ],
-    "rationale": "Allocate 160 USD across confirmed eligible placements. The plan optimizes cost_per_outcome for fulfilled_eligible_first_grocery_order while requiring substitution_rate <= 10%."
+    "rationale": "Funded ad_81 in scope_200 for $160.00. Candidate review: secondary evidence is pending; selected: confirmed outcome, passing secondary constraint, and supported primary metric. The plan optimizes cost_per_outcome for fulfilled_eligible_first_grocery_order, applies the substitution_rate <= 10% constraint, allocates $160.00, and leaves $0.00 unallocated.",
+    "_trace": {
+      "interpretation": {
+        "minimum_confirmed_outcomes": null,
+        "requires_full_block": false,
+        "max_placements": null,
+        "project_block_outcomes": false,
+        "unit_value_by_ad": {},
+        "interpretation_evidence": {}
+      },
+      "candidate_reasons": {
+        "ad_170@scope_200": "secondary evidence is pending",
+        "ad_81@scope_200": "selected: confirmed outcome, passing secondary constraint, and supported primary metric"
+      },
+      "candidate_delivery_ids": {
+        "ad_170@scope_200": [
+          "delivery_635"
+        ],
+        "ad_81@scope_200": [
+          "delivery_634"
+        ]
+      },
+      "media_analysis": {},
+      "llm_usage": {
+        "provider": null,
+        "model": null,
+        "model_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": null,
+        "status": "disabled by configuration"
+      }
+    }
   },
   "evaluator": {
     "case_id": "case_200",
@@ -274,7 +475,7 @@
       "total allocation is within the request budget",
       "allocation uses eligible scope scope_200",
       "allocation is within scope spend limit for scope_200",
-      "8 distinct evidence source(s) cited"
+      "10 distinct evidence source(s) cited"
     ],
     "failures": []
   }

@@ -29,7 +29,7 @@
         "scope": {
           "scope_id": "scope_1078"
         },
-        "allocation_usd": "77.00"
+        "allocation_usd": "77.0"
       }
     ],
     "decision_metrics": [
@@ -146,10 +146,10 @@
         "scope": {
           "scope_id": "scope_1078"
         },
-        "allocation_usd": "77.00"
+        "allocation_usd": "77.0"
       }
     ],
-    "unallocated_budget_usd": "78.00",
+    "unallocated_budget_usd": "78.0",
     "decision_metrics_json": [
       {
         "ad_variant_id": "ad_75",
@@ -256,19 +256,21 @@
         "detail": "Latest dealer_no_show_rate record for ad_76 in scope_1078; counts=44/292, status=confirmed."
       }
     ],
-    "rationale": "Funded ad_76 in scope_1078 for $77.00. Candidate review: no remaining budget under the applicable scope/ad caps; selected: confirmed outcome, passing secondary constraint, and supported primary metric. The plan optimizes cost_per_outcome for attended_eligible_kangoo_e_tech_test_drive, applies the dealer_no_show_rate <= 18% constraint, allocates $77.00, and leaves $78.00 unallocated.",
+    "rationale": "Funded ad_76 in scope_1078 for $77.0. Candidate review: eligible but unable to receive funding because the applicable scope or ad cap is exhausted; selected for $77.0: confirmed cost_per_outcome ranking value 4.54625. The plan optimizes cost_per_outcome for attended_eligible_kangoo_e_tech_test_drive, applies the dealer_no_show_rate <= 18% constraint, allocates $77.0, and leaves $78.0 unallocated.",
     "_trace": {
       "interpretation": {
         "minimum_confirmed_outcomes": null,
         "requires_full_block": false,
         "max_placements": null,
         "project_block_outcomes": false,
+        "full_block_amount_usd": null,
+        "full_block_evidence": null,
         "unit_value_by_ad": {},
         "interpretation_evidence": {}
       },
       "candidate_reasons": {
-        "ad_75@scope_1077": "no remaining budget under the applicable scope/ad caps",
-        "ad_76@scope_1078": "selected: confirmed outcome, passing secondary constraint, and supported primary metric"
+        "ad_75@scope_1077": "eligible but unable to receive funding because the applicable scope or ad cap is exhausted",
+        "ad_76@scope_1078": "selected for $77.0: confirmed cost_per_outcome ranking value 4.54625"
       },
       "candidate_delivery_ids": {
         "ad_75@scope_1077": [
@@ -277,6 +279,30 @@
         "ad_76@scope_1078": [
           "delivery_1956"
         ]
+      },
+      "candidate_metrics": {
+        "ad_75@scope_1077": {
+          "primary_value": "3.306363636363636363636363636",
+          "primary_status": "confirmed",
+          "allocation_value": "3.306363636363636363636363636",
+          "allocation_value_status": "confirmed",
+          "full_block_amount_usd": null,
+          "full_block_source_id": null,
+          "full_block_issue": null,
+          "projected_outcomes": null,
+          "projected_net_value": null
+        },
+        "ad_76@scope_1078": {
+          "primary_value": "4.54625",
+          "primary_status": "confirmed",
+          "allocation_value": "4.54625",
+          "allocation_value_status": "confirmed",
+          "full_block_amount_usd": null,
+          "full_block_source_id": null,
+          "full_block_issue": null,
+          "projected_outcomes": null,
+          "projected_net_value": null
+        }
       },
       "media_analysis": {},
       "llm_usage": {

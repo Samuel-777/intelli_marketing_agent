@@ -29,7 +29,7 @@
         "scope": {
           "scope_id": "scope_425"
         },
-        "allocation_usd": "130.00"
+        "allocation_usd": "130"
       }
     ],
     "decision_metrics": [
@@ -138,10 +138,10 @@
         "scope": {
           "scope_id": "scope_425"
         },
-        "allocation_usd": "130.00"
+        "allocation_usd": "130"
       }
     ],
-    "unallocated_budget_usd": "0.00",
+    "unallocated_budget_usd": "0",
     "decision_metrics_json": [
       {
         "ad_variant_id": "ad_54",
@@ -240,19 +240,21 @@
         "detail": "Latest target_company_share_of_booked_demos record for ad_55 in scope_425; counts=99/120, status=confirmed."
       }
     ],
-    "rationale": "Funded ad_55 in scope_425 for $130.00. Candidate review: secondary constraint is not established as passing; selected: confirmed outcome, passing secondary constraint, and supported primary metric. The plan optimizes cost_per_outcome for attended_qualified_token_spend_demo, applies the target_company_share_of_booked_demos >= 80% constraint, allocates $130.00, and leaves $0.00 unallocated.",
+    "rationale": "Funded ad_55 in scope_425 for $130. Candidate review: secondary constraint is not established as passing; selected for $130: confirmed cost_per_outcome ranking value 3.732105263157894736842105263. The plan optimizes cost_per_outcome for attended_qualified_token_spend_demo, applies the target_company_share_of_booked_demos >= 80% constraint, allocates $130, and leaves $0 unallocated.",
     "_trace": {
       "interpretation": {
         "minimum_confirmed_outcomes": null,
         "requires_full_block": false,
         "max_placements": null,
         "project_block_outcomes": false,
+        "full_block_amount_usd": null,
+        "full_block_evidence": null,
         "unit_value_by_ad": {},
         "interpretation_evidence": {}
       },
       "candidate_reasons": {
         "ad_54@scope_425": "secondary constraint is not established as passing",
-        "ad_55@scope_425": "selected: confirmed outcome, passing secondary constraint, and supported primary metric"
+        "ad_55@scope_425": "selected for $130: confirmed cost_per_outcome ranking value 3.732105263157894736842105263"
       },
       "candidate_delivery_ids": {
         "ad_54@scope_425": [
@@ -261,6 +263,30 @@
         "ad_55@scope_425": [
           "delivery_962"
         ]
+      },
+      "candidate_metrics": {
+        "ad_54@scope_425": {
+          "primary_value": "2.8364",
+          "primary_status": "confirmed",
+          "allocation_value": "2.8364",
+          "allocation_value_status": "confirmed",
+          "full_block_amount_usd": null,
+          "full_block_source_id": null,
+          "full_block_issue": null,
+          "projected_outcomes": null,
+          "projected_net_value": null
+        },
+        "ad_55@scope_425": {
+          "primary_value": "3.732105263157894736842105263",
+          "primary_status": "confirmed",
+          "allocation_value": "3.732105263157894736842105263",
+          "allocation_value_status": "confirmed",
+          "full_block_amount_usd": null,
+          "full_block_source_id": null,
+          "full_block_issue": null,
+          "projected_outcomes": null,
+          "projected_net_value": null
+        }
       },
       "media_analysis": {},
       "llm_usage": {

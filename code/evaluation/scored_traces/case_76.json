@@ -29,7 +29,7 @@
         "scope": {
           "scope_id": "scope_353"
         },
-        "allocation_usd": "135.00"
+        "allocation_usd": "135"
       }
     ],
     "decision_metrics": [
@@ -138,10 +138,10 @@
         "scope": {
           "scope_id": "scope_353"
         },
-        "allocation_usd": "135.00"
+        "allocation_usd": "135"
       }
     ],
-    "unallocated_budget_usd": "0.00",
+    "unallocated_budget_usd": "0",
     "decision_metrics_json": [
       {
         "ad_variant_id": "ad_21",
@@ -240,19 +240,21 @@
         "detail": "Latest approved_poster_share_of_qr_entries record for ad_23 in scope_353; counts=97/110, status=confirmed."
       }
     ],
-    "rationale": "Funded ad_23 in scope_353 for $135.00. Candidate review: secondary constraint is not established as passing; selected: confirmed outcome, passing secondary constraint, and supported primary metric. The plan optimizes cost_per_outcome for confirmed_eligible_gift_claim, applies the approved_poster_share_of_qr_entries >= 88% constraint, allocates $135.00, and leaves $0.00 unallocated.",
+    "rationale": "Funded ad_23 in scope_353 for $135. Candidate review: secondary constraint is not established as passing; selected for $135: confirmed cost_per_outcome ranking value 6.4275. The plan optimizes cost_per_outcome for confirmed_eligible_gift_claim, applies the approved_poster_share_of_qr_entries >= 88% constraint, allocates $135, and leaves $0 unallocated.",
     "_trace": {
       "interpretation": {
         "minimum_confirmed_outcomes": null,
         "requires_full_block": false,
         "max_placements": null,
         "project_block_outcomes": false,
+        "full_block_amount_usd": null,
+        "full_block_evidence": null,
         "unit_value_by_ad": {},
         "interpretation_evidence": {}
       },
       "candidate_reasons": {
         "ad_21@scope_353": "secondary constraint is not established as passing",
-        "ad_23@scope_353": "selected: confirmed outcome, passing secondary constraint, and supported primary metric"
+        "ad_23@scope_353": "selected for $135: confirmed cost_per_outcome ranking value 6.4275"
       },
       "candidate_delivery_ids": {
         "ad_21@scope_353": [
@@ -261,6 +263,30 @@
         "ad_23@scope_353": [
           "delivery_851"
         ]
+      },
+      "candidate_metrics": {
+        "ad_21@scope_353": {
+          "primary_value": "4.285",
+          "primary_status": "confirmed",
+          "allocation_value": "4.285",
+          "allocation_value_status": "confirmed",
+          "full_block_amount_usd": null,
+          "full_block_source_id": null,
+          "full_block_issue": null,
+          "projected_outcomes": null,
+          "projected_net_value": null
+        },
+        "ad_23@scope_353": {
+          "primary_value": "6.4275",
+          "primary_status": "confirmed",
+          "allocation_value": "6.4275",
+          "allocation_value_status": "confirmed",
+          "full_block_amount_usd": null,
+          "full_block_source_id": null,
+          "full_block_issue": null,
+          "projected_outcomes": null,
+          "projected_net_value": null
+        }
       },
       "media_analysis": {},
       "llm_usage": {

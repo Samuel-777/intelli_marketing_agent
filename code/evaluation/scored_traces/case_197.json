@@ -29,7 +29,7 @@
         "scope": {
           "scope_id": "scope_417"
         },
-        "allocation_usd": "142.00"
+        "allocation_usd": "142"
       }
     ],
     "decision_metrics": [
@@ -44,10 +44,10 @@
           "delivery_949"
         ],
         "primary": {
-          "name": "projected_confirmed_outcomes",
-          "value": "20.00",
+          "name": "max_confirmed_outcomes",
+          "value": "130.00",
           "unit": "count",
-          "status": "projected"
+          "status": "confirmed"
         },
         "secondary": {
           "name": "dealer_no_show_rate",
@@ -60,8 +60,12 @@
           "numerator": 39,
           "denominator": 249
         },
-        "projected_outcomes": 20,
-        "projection_block_usd": "69.0"
+        "projection": {
+          "status": "projected",
+          "block_amount_usd": "69.00",
+          "source_id": "ad-limit_725",
+          "projected_outcomes": 20
+        }
       },
       {
         "ad_variant_id": "ad_76",
@@ -74,10 +78,10 @@
           "delivery_950"
         ],
         "primary": {
-          "name": "projected_confirmed_outcomes",
-          "value": "32.00",
+          "name": "max_confirmed_outcomes",
+          "value": "100.00",
           "unit": "count",
-          "status": "projected"
+          "status": "confirmed"
         },
         "secondary": {
           "name": "dealer_no_show_rate",
@@ -90,8 +94,12 @@
           "numerator": 30,
           "denominator": 196
         },
-        "projected_outcomes": 32,
-        "projection_block_usd": "142.0"
+        "projection": {
+          "status": "projected",
+          "block_amount_usd": "142.00",
+          "source_id": "ad-limit_727",
+          "projected_outcomes": 32
+        }
       }
     ],
     "comparisons": []
@@ -150,10 +158,10 @@
         "scope": {
           "scope_id": "scope_417"
         },
-        "allocation_usd": "142.00"
+        "allocation_usd": "142"
       }
     ],
-    "unallocated_budget_usd": "13.00",
+    "unallocated_budget_usd": "13",
     "decision_metrics_json": [
       {
         "ad_variant_id": "ad_75",
@@ -166,10 +174,10 @@
           "delivery_949"
         ],
         "primary": {
-          "name": "projected_confirmed_outcomes",
-          "value": "20.00",
+          "name": "max_confirmed_outcomes",
+          "value": "130.00",
           "unit": "count",
-          "status": "projected"
+          "status": "confirmed"
         },
         "secondary": {
           "name": "dealer_no_show_rate",
@@ -182,8 +190,12 @@
           "numerator": 39,
           "denominator": 249
         },
-        "projected_outcomes": 20,
-        "projection_block_usd": "69.0"
+        "projection": {
+          "status": "projected",
+          "block_amount_usd": "69.00",
+          "source_id": "ad-limit_725",
+          "projected_outcomes": 20
+        }
       },
       {
         "ad_variant_id": "ad_76",
@@ -196,10 +208,10 @@
           "delivery_950"
         ],
         "primary": {
-          "name": "projected_confirmed_outcomes",
-          "value": "32.00",
+          "name": "max_confirmed_outcomes",
+          "value": "100.00",
           "unit": "count",
-          "status": "projected"
+          "status": "confirmed"
         },
         "secondary": {
           "name": "dealer_no_show_rate",
@@ -212,8 +224,12 @@
           "numerator": 30,
           "denominator": 196
         },
-        "projected_outcomes": 32,
-        "projection_block_usd": "142.0"
+        "projection": {
+          "status": "projected",
+          "block_amount_usd": "142.00",
+          "source_id": "ad-limit_727",
+          "projected_outcomes": 32
+        }
       }
     ],
     "creative_recommendations_json": [],
@@ -264,18 +280,21 @@
         "detail": "Latest dealer_no_show_rate record for ad_76 in scope_417; counts=30/196, status=confirmed."
       }
     ],
-    "rationale": "Funded ad_76 in scope_417 for $142.00. Candidate review: selected: confirmed outcome, passing secondary constraint, and supported primary metric. The plan optimizes max_confirmed_outcomes for attended_eligible_kangoo_e_tech_test_drive, applies the dealer_no_show_rate <= 18% constraint, allocates $142.00, and leaves $13.00 unallocated.",
+    "rationale": "Funded ad_76 in scope_417 for $142. Candidate review: selected for $142: projected max_confirmed_outcomes ranking value 32; eligible but not selected because the maximum placement count (1) was reached. The plan optimizes max_confirmed_outcomes for attended_eligible_kangoo_e_tech_test_drive, applies the dealer_no_show_rate <= 18% constraint, allocates $142, and leaves $13 unallocated.",
     "_trace": {
       "interpretation": {
         "minimum_confirmed_outcomes": null,
         "requires_full_block": true,
         "max_placements": 1,
         "project_block_outcomes": true,
+        "full_block_amount_usd": null,
+        "full_block_evidence": null,
         "unit_value_by_ad": {},
         "interpretation_evidence": {}
       },
       "candidate_reasons": {
-        "ad_76@scope_417": "selected: confirmed outcome, passing secondary constraint, and supported primary metric"
+        "ad_76@scope_417": "selected for $142: projected max_confirmed_outcomes ranking value 32",
+        "ad_75@scope_417": "eligible but not selected because the maximum placement count (1) was reached"
       },
       "candidate_delivery_ids": {
         "ad_75@scope_417": [
@@ -284,6 +303,30 @@
         "ad_76@scope_417": [
           "delivery_950"
         ]
+      },
+      "candidate_metrics": {
+        "ad_75@scope_417": {
+          "primary_value": "130",
+          "primary_status": "confirmed",
+          "allocation_value": "20",
+          "allocation_value_status": "projected",
+          "full_block_amount_usd": "69",
+          "full_block_source_id": "ad-limit_725",
+          "full_block_issue": null,
+          "projected_outcomes": 20,
+          "projected_net_value": null
+        },
+        "ad_76@scope_417": {
+          "primary_value": "100",
+          "primary_status": "confirmed",
+          "allocation_value": "32",
+          "allocation_value_status": "projected",
+          "full_block_amount_usd": "142",
+          "full_block_source_id": "ad-limit_727",
+          "full_block_issue": null,
+          "projected_outcomes": 32,
+          "projected_net_value": null
+        }
       },
       "media_analysis": {},
       "llm_usage": {

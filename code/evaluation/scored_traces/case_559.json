@@ -29,7 +29,7 @@
         "scope": {
           "scope_id": "scope_622"
         },
-        "allocation_usd": "62.00"
+        "allocation_usd": "62.0"
       }
     ],
     "decision_metrics": [
@@ -44,9 +44,9 @@
           "delivery_1262"
         ],
         "primary": {
-          "name": "net_value_per_historical_ad_dollar",
+          "name": "net_value",
           "value": null,
-          "unit": "USD per USD",
+          "unit": "USD",
           "status": "pending"
         },
         "secondary": {
@@ -72,9 +72,9 @@
           "delivery_1263"
         ],
         "primary": {
-          "name": "net_value_per_historical_ad_dollar",
-          "value": "1.94",
-          "unit": "USD per USD",
+          "name": "net_value",
+          "value": "222.94",
+          "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
@@ -142,10 +142,10 @@
         "scope": {
           "scope_id": "scope_622"
         },
-        "allocation_usd": "62.00"
+        "allocation_usd": "62.0"
       }
     ],
-    "unallocated_budget_usd": "63.00",
+    "unallocated_budget_usd": "63.0",
     "decision_metrics_json": [
       {
         "ad_variant_id": "ad_50",
@@ -158,9 +158,9 @@
           "delivery_1262"
         ],
         "primary": {
-          "name": "net_value_per_historical_ad_dollar",
+          "name": "net_value",
           "value": null,
-          "unit": "USD per USD",
+          "unit": "USD",
           "status": "pending"
         },
         "secondary": {
@@ -186,9 +186,9 @@
           "delivery_1263"
         ],
         "primary": {
-          "name": "net_value_per_historical_ad_dollar",
-          "value": "1.94",
-          "unit": "USD per USD",
+          "name": "net_value",
+          "value": "222.94",
+          "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
@@ -248,13 +248,15 @@
         "detail": "Latest late_gift_delivery_rate record for ad_51 in scope_622; counts=5/88, status=confirmed."
       }
     ],
-    "rationale": "Funded ad_51 in scope_622 for $62.00. Candidate review: qualifying outcomes are pending; selected: confirmed outcome, passing secondary constraint, and supported primary metric. The plan optimizes net_value for retained_eligible_playset_order, applies the late_gift_delivery_rate <= 8% constraint, allocates $62.00, and leaves $63.00 unallocated.",
+    "rationale": "Funded ad_51 in scope_622 for $62.0. Candidate review: qualifying outcome evidence is pending; selected for $62.0: confirmed net_value ranking value 222.94. The plan optimizes net_value for retained_eligible_playset_order, applies the late_gift_delivery_rate <= 8% constraint, allocates $62.0, and leaves $63.0 unallocated.",
     "_trace": {
       "interpretation": {
         "minimum_confirmed_outcomes": 11,
         "requires_full_block": false,
         "max_placements": null,
         "project_block_outcomes": false,
+        "full_block_amount_usd": null,
+        "full_block_evidence": null,
         "unit_value_by_ad": {
           "*": "26.0"
         },
@@ -263,8 +265,8 @@
         }
       },
       "candidate_reasons": {
-        "ad_50@scope_622": "qualifying outcomes are pending",
-        "ad_51@scope_622": "selected: confirmed outcome, passing secondary constraint, and supported primary metric"
+        "ad_50@scope_622": "qualifying outcome evidence is pending",
+        "ad_51@scope_622": "selected for $62.0: confirmed net_value ranking value 222.94"
       },
       "candidate_delivery_ids": {
         "ad_50@scope_622": [
@@ -273,6 +275,30 @@
         "ad_51@scope_622": [
           "delivery_1263"
         ]
+      },
+      "candidate_metrics": {
+        "ad_50@scope_622": {
+          "primary_value": null,
+          "primary_status": "pending",
+          "allocation_value": null,
+          "allocation_value_status": "pending",
+          "full_block_amount_usd": null,
+          "full_block_source_id": null,
+          "full_block_issue": null,
+          "projected_outcomes": null,
+          "projected_net_value": null
+        },
+        "ad_51@scope_622": {
+          "primary_value": "222.94",
+          "primary_status": "confirmed",
+          "allocation_value": "222.94",
+          "allocation_value_status": "confirmed",
+          "full_block_amount_usd": null,
+          "full_block_source_id": null,
+          "full_block_issue": null,
+          "projected_outcomes": null,
+          "projected_net_value": null
+        }
       },
       "media_analysis": {},
       "llm_usage": {

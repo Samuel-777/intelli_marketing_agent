@@ -29,7 +29,7 @@
         "scope": {
           "scope_id": "scope_1455"
         },
-        "allocation_usd": "150.00"
+        "allocation_usd": "150"
       }
     ],
     "decision_metrics": [
@@ -249,10 +249,10 @@
         "scope": {
           "scope_id": "scope_1455"
         },
-        "allocation_usd": "150.00"
+        "allocation_usd": "150"
       }
     ],
-    "unallocated_budget_usd": "0.00",
+    "unallocated_budget_usd": "0",
     "decision_metrics_json": [
       {
         "ad_variant_id": "ad_188",
@@ -462,18 +462,21 @@
         "detail": "Latest invalid_campaign_code_rate record for ad_188 in scope_1455; counts=9/107, status=confirmed."
       }
     ],
-    "rationale": "Funded ad_188 in scope_1455 for $150.00. Candidate review: selected: confirmed outcome, passing secondary constraint, and supported primary metric. The plan optimizes cost_per_outcome for verified_eligible_in_store_purchase, applies the invalid_campaign_code_rate <= 10% constraint, allocates $150.00, and leaves $0.00 unallocated.",
+    "rationale": "Funded ad_188 in scope_1455 for $150. Candidate review: selected for $150: confirmed cost_per_outcome ranking value 4.282222222222222222222222222; eligible but not selected because the request budget is exhausted. The plan optimizes cost_per_outcome for verified_eligible_in_store_purchase, applies the invalid_campaign_code_rate <= 10% constraint, allocates $150, and leaves $0 unallocated.",
     "_trace": {
       "interpretation": {
         "minimum_confirmed_outcomes": null,
         "requires_full_block": false,
         "max_placements": null,
         "project_block_outcomes": false,
+        "full_block_amount_usd": null,
+        "full_block_evidence": null,
         "unit_value_by_ad": {},
         "interpretation_evidence": {}
       },
       "candidate_reasons": {
-        "ad_188@scope_1455": "selected: confirmed outcome, passing secondary constraint, and supported primary metric"
+        "ad_188@scope_1455": "selected for $150: confirmed cost_per_outcome ranking value 4.282222222222222222222222222",
+        "ad_71@scope_1455": "eligible but not selected because the request budget is exhausted"
       },
       "candidate_delivery_ids": {
         "ad_188@scope_1455": [
@@ -483,6 +486,30 @@
         "ad_71@scope_1455": [
           "delivery_2472"
         ]
+      },
+      "candidate_metrics": {
+        "ad_188@scope_1455": {
+          "primary_value": "4.282222222222222222222222222",
+          "primary_status": "confirmed",
+          "allocation_value": "4.282222222222222222222222222",
+          "allocation_value_status": "confirmed",
+          "full_block_amount_usd": null,
+          "full_block_source_id": null,
+          "full_block_issue": null,
+          "projected_outcomes": null,
+          "projected_net_value": null
+        },
+        "ad_71@scope_1455": {
+          "primary_value": "7.22625",
+          "primary_status": "confirmed",
+          "allocation_value": "7.22625",
+          "allocation_value_status": "confirmed",
+          "full_block_amount_usd": null,
+          "full_block_source_id": null,
+          "full_block_issue": null,
+          "projected_outcomes": null,
+          "projected_net_value": null
+        }
       },
       "media_analysis": {},
       "llm_usage": {

@@ -18,6 +18,8 @@ class RequestConstraints:
     requires_full_block: bool = False
     max_placements: Optional[int] = None
     project_block_outcomes: bool = False
+    full_block_amount_usd: Optional[Decimal] = None
+    full_block_evidence: Optional[str] = None
     requests_followup_test: bool = False
     unit_value_by_ad: Dict[str, Decimal] = field(default_factory=dict)
     interpretation_evidence: Dict[str, str] = field(default_factory=dict)
@@ -48,6 +50,14 @@ class Candidate:
     unit_value_source_id: Optional[str] = None
     impressions: int = 0
     clicks: int = 0
+    observed_confirmed_outcomes: Optional[int] = None
+    full_block_amount_usd: Optional[Decimal] = None
+    full_block_source_id: Optional[str] = None
+    full_block_issue: Optional[str] = None
+    projected_net_value: Optional[Decimal] = None
+    allocation_value: Optional[Decimal] = None
+    allocation_value_status: str = "confirmed"
+    projection_status: Optional[str] = None
 
     @property
     def delivery_id(self) -> str:

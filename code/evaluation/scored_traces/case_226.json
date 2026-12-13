@@ -29,7 +29,7 @@
         "scope": {
           "scope_id": "scope_433"
         },
-        "allocation_usd": "155.00"
+        "allocation_usd": "155"
       }
     ],
     "decision_metrics": [
@@ -138,10 +138,10 @@
         "scope": {
           "scope_id": "scope_433"
         },
-        "allocation_usd": "155.00"
+        "allocation_usd": "155"
       }
     ],
-    "unallocated_budget_usd": "0.00",
+    "unallocated_budget_usd": "0",
     "decision_metrics_json": [
       {
         "ad_variant_id": "ad_75",
@@ -240,19 +240,21 @@
         "detail": "Latest dealer_no_show_rate record for ad_76 in scope_433; counts=68/425, status=confirmed."
       }
     ],
-    "rationale": "Funded ad_76 in scope_433 for $155.00. Candidate review: secondary constraint is not established as passing; selected: confirmed outcome, passing secondary constraint, and supported primary metric. The plan optimizes cost_per_outcome for attended_eligible_kangoo_e_tech_test_drive, applies the dealer_no_show_rate <= 18% constraint, allocates $155.00, and leaves $0.00 unallocated.",
+    "rationale": "Funded ad_76 in scope_433 for $155. Candidate review: secondary constraint is not established as passing; selected for $155: confirmed cost_per_outcome ranking value 5.706470588235294117647058824. The plan optimizes cost_per_outcome for attended_eligible_kangoo_e_tech_test_drive, applies the dealer_no_show_rate <= 18% constraint, allocates $155, and leaves $0 unallocated.",
     "_trace": {
       "interpretation": {
         "minimum_confirmed_outcomes": null,
         "requires_full_block": false,
         "max_placements": null,
         "project_block_outcomes": false,
+        "full_block_amount_usd": null,
+        "full_block_evidence": null,
         "unit_value_by_ad": {},
         "interpretation_evidence": {}
       },
       "candidate_reasons": {
         "ad_75@scope_433": "secondary constraint is not established as passing",
-        "ad_76@scope_433": "selected: confirmed outcome, passing secondary constraint, and supported primary metric"
+        "ad_76@scope_433": "selected for $155: confirmed cost_per_outcome ranking value 5.706470588235294117647058824"
       },
       "candidate_delivery_ids": {
         "ad_75@scope_433": [
@@ -261,6 +263,30 @@
         "ad_76@scope_433": [
           "delivery_973"
         ]
+      },
+      "candidate_metrics": {
+        "ad_75@scope_433": {
+          "primary_value": "4.409545454545454545454545455",
+          "primary_status": "confirmed",
+          "allocation_value": "4.409545454545454545454545455",
+          "allocation_value_status": "confirmed",
+          "full_block_amount_usd": null,
+          "full_block_source_id": null,
+          "full_block_issue": null,
+          "projected_outcomes": null,
+          "projected_net_value": null
+        },
+        "ad_76@scope_433": {
+          "primary_value": "5.706470588235294117647058824",
+          "primary_status": "confirmed",
+          "allocation_value": "5.706470588235294117647058824",
+          "allocation_value_status": "confirmed",
+          "full_block_amount_usd": null,
+          "full_block_source_id": null,
+          "full_block_issue": null,
+          "projected_outcomes": null,
+          "projected_net_value": null
+        }
       },
       "media_analysis": {},
       "llm_usage": {

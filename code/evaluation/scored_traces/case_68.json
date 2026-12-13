@@ -29,7 +29,7 @@
         "scope": {
           "scope_id": "scope_1092"
         },
-        "allocation_usd": "125.00"
+        "allocation_usd": "125"
       }
     ],
     "decision_metrics": [
@@ -138,10 +138,10 @@
         "scope": {
           "scope_id": "scope_1092"
         },
-        "allocation_usd": "125.00"
+        "allocation_usd": "125"
       }
     ],
-    "unallocated_budget_usd": "0.00",
+    "unallocated_budget_usd": "0",
     "decision_metrics_json": [
       {
         "ad_variant_id": "ad_92",
@@ -240,18 +240,21 @@
         "detail": "Latest eligible_air_monarch_iv_return_rate record for ad_93 in scope_1092; counts=60/816, status=confirmed."
       }
     ],
-    "rationale": "Funded ad_92 in scope_1092 for $125.00. Candidate review: selected: confirmed outcome, passing secondary constraint, and supported primary metric. The plan optimizes cost_per_outcome for retained_eligible_air_monarch_iv_order, applies the eligible_air_monarch_iv_return_rate <= 10% constraint, allocates $125.00, and leaves $0.00 unallocated.",
+    "rationale": "Funded ad_92 in scope_1092 for $125. Candidate review: selected for $125: confirmed cost_per_outcome ranking value 4.542666666666666666666666667; eligible but not selected because the request budget is exhausted. The plan optimizes cost_per_outcome for retained_eligible_air_monarch_iv_order, applies the eligible_air_monarch_iv_return_rate <= 10% constraint, allocates $125, and leaves $0 unallocated.",
     "_trace": {
       "interpretation": {
         "minimum_confirmed_outcomes": null,
         "requires_full_block": false,
         "max_placements": null,
         "project_block_outcomes": false,
+        "full_block_amount_usd": null,
+        "full_block_evidence": null,
         "unit_value_by_ad": {},
         "interpretation_evidence": {}
       },
       "candidate_reasons": {
-        "ad_92@scope_1092": "selected: confirmed outcome, passing secondary constraint, and supported primary metric"
+        "ad_92@scope_1092": "selected for $125: confirmed cost_per_outcome ranking value 4.542666666666666666666666667",
+        "ad_93@scope_1092": "eligible but not selected because the request budget is exhausted"
       },
       "candidate_delivery_ids": {
         "ad_92@scope_1092": [
@@ -260,6 +263,30 @@
         "ad_93@scope_1092": [
           "delivery_1975"
         ]
+      },
+      "candidate_metrics": {
+        "ad_92@scope_1092": {
+          "primary_value": "4.542666666666666666666666667",
+          "primary_status": "confirmed",
+          "allocation_value": "4.542666666666666666666666667",
+          "allocation_value_status": "confirmed",
+          "full_block_amount_usd": null,
+          "full_block_source_id": null,
+          "full_block_issue": null,
+          "projected_outcomes": null,
+          "projected_net_value": null
+        },
+        "ad_93@scope_1092": {
+          "primary_value": "6.194545454545454545454545455",
+          "primary_status": "confirmed",
+          "allocation_value": "6.194545454545454545454545455",
+          "allocation_value_status": "confirmed",
+          "full_block_amount_usd": null,
+          "full_block_source_id": null,
+          "full_block_issue": null,
+          "projected_outcomes": null,
+          "projected_net_value": null
+        }
       },
       "media_analysis": {},
       "llm_usage": {

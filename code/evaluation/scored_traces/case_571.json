@@ -29,7 +29,7 @@
         "scope": {
           "scope_id": "scope_628"
         },
-        "allocation_usd": "67.00"
+        "allocation_usd": "67.0"
       }
     ],
     "decision_metrics": [
@@ -163,10 +163,10 @@
         "scope": {
           "scope_id": "scope_628"
         },
-        "allocation_usd": "67.00"
+        "allocation_usd": "67.0"
       }
     ],
-    "unallocated_budget_usd": "68.00",
+    "unallocated_budget_usd": "68.0",
     "decision_metrics_json": [
       {
         "ad_variant_id": "ad_21",
@@ -299,19 +299,21 @@
         "detail": "Latest rejected_eligible_area_claim_rate record for ad_23 in scope_628; counts=30/495, status=confirmed."
       }
     ],
-    "rationale": "Funded ad_23 in scope_628 for $67.00. Candidate review: primary metric is unavailable; selected: confirmed outcome, passing secondary constraint, and supported primary metric. The plan optimizes cost_per_outcome for confirmed_eligible_gift_claim, applies the rejected_eligible_area_claim_rate <= 8% constraint, allocates $67.00, and leaves $68.00 unallocated.",
+    "rationale": "Funded ad_23 in scope_628 for $67.0. Candidate review: no confirmed qualifying outcomes; selected for $67.0: confirmed cost_per_outcome ranking value 8.8. The plan optimizes cost_per_outcome for confirmed_eligible_gift_claim, applies the rejected_eligible_area_claim_rate <= 8% constraint, allocates $67.0, and leaves $68.0 unallocated.",
     "_trace": {
       "interpretation": {
         "minimum_confirmed_outcomes": null,
         "requires_full_block": false,
         "max_placements": null,
         "project_block_outcomes": false,
+        "full_block_amount_usd": null,
+        "full_block_evidence": null,
         "unit_value_by_ad": {},
         "interpretation_evidence": {}
       },
       "candidate_reasons": {
-        "ad_21@scope_628": "primary metric is unavailable",
-        "ad_23@scope_628": "selected: confirmed outcome, passing secondary constraint, and supported primary metric"
+        "ad_21@scope_628": "no confirmed qualifying outcomes",
+        "ad_23@scope_628": "selected for $67.0: confirmed cost_per_outcome ranking value 8.8"
       },
       "candidate_delivery_ids": {
         "ad_21@scope_628": [
@@ -320,6 +322,30 @@
         "ad_23@scope_628": [
           "delivery_1273"
         ]
+      },
+      "candidate_metrics": {
+        "ad_21@scope_628": {
+          "primary_value": null,
+          "primary_status": "unavailable",
+          "allocation_value": null,
+          "allocation_value_status": "unavailable",
+          "full_block_amount_usd": null,
+          "full_block_source_id": null,
+          "full_block_issue": null,
+          "projected_outcomes": null,
+          "projected_net_value": null
+        },
+        "ad_23@scope_628": {
+          "primary_value": "8.8",
+          "primary_status": "confirmed",
+          "allocation_value": "8.8",
+          "allocation_value_status": "confirmed",
+          "full_block_amount_usd": null,
+          "full_block_source_id": null,
+          "full_block_issue": null,
+          "projected_outcomes": null,
+          "projected_net_value": null
+        }
       },
       "media_analysis": {
         "ad_23": {

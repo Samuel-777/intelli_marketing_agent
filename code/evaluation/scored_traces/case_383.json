@@ -29,14 +29,14 @@
         "scope": {
           "scope_id": "scope_1417"
         },
-        "allocation_usd": "70.00"
+        "allocation_usd": "70.0"
       },
       {
         "ad_variant_id": "ad_86",
         "scope": {
           "scope_id": "scope_1418"
         },
-        "allocation_usd": "50.00"
+        "allocation_usd": "50.0"
       }
     ],
     "decision_metrics": [
@@ -174,17 +174,17 @@
         "scope": {
           "scope_id": "scope_1417"
         },
-        "allocation_usd": "70.00"
+        "allocation_usd": "70.0"
       },
       {
         "ad_variant_id": "ad_86",
         "scope": {
           "scope_id": "scope_1418"
         },
-        "allocation_usd": "50.00"
+        "allocation_usd": "50.0"
       }
     ],
-    "unallocated_budget_usd": "0.00",
+    "unallocated_budget_usd": "0.0",
     "decision_metrics_json": [
       {
         "ad_variant_id": "ad_85",
@@ -321,19 +321,21 @@
         "detail": "Latest first_order_delivery_failure_rate record for ad_86 in scope_1418; counts=48/616, status=confirmed."
       }
     ],
-    "rationale": "Funded ad_85 in scope_1417 for $70.00, ad_86 in scope_1418 for $50.00. Candidate review: selected: confirmed outcome, passing secondary constraint, and supported primary metric. The plan optimizes cost_per_outcome for first_paid_delivered_eligible_app_order, applies the first_order_delivery_failure_rate <= 10% constraint, allocates $120.00, and leaves $0.00 unallocated.",
+    "rationale": "Funded ad_85 in scope_1417 for $70.0, ad_86 in scope_1418 for $50.0. Candidate review: selected for $70.0: confirmed cost_per_outcome ranking value 2.115185185185185185185185185; selected for $50.0: confirmed cost_per_outcome ranking value 2.719523809523809523809523810. The plan optimizes cost_per_outcome for first_paid_delivered_eligible_app_order, applies the first_order_delivery_failure_rate <= 10% constraint, allocates $120.0, and leaves $0.0 unallocated.",
     "_trace": {
       "interpretation": {
         "minimum_confirmed_outcomes": null,
         "requires_full_block": false,
         "max_placements": null,
         "project_block_outcomes": false,
+        "full_block_amount_usd": null,
+        "full_block_evidence": null,
         "unit_value_by_ad": {},
         "interpretation_evidence": {}
       },
       "candidate_reasons": {
-        "ad_85@scope_1417": "selected: confirmed outcome, passing secondary constraint, and supported primary metric",
-        "ad_86@scope_1418": "selected: confirmed outcome, passing secondary constraint, and supported primary metric"
+        "ad_85@scope_1417": "selected for $70.0: confirmed cost_per_outcome ranking value 2.115185185185185185185185185",
+        "ad_86@scope_1418": "selected for $50.0: confirmed cost_per_outcome ranking value 2.719523809523809523809523810"
       },
       "candidate_delivery_ids": {
         "ad_85@scope_1417": [
@@ -342,6 +344,30 @@
         "ad_86@scope_1418": [
           "delivery_2423"
         ]
+      },
+      "candidate_metrics": {
+        "ad_85@scope_1417": {
+          "primary_value": "2.115185185185185185185185185",
+          "primary_status": "confirmed",
+          "allocation_value": "2.115185185185185185185185185",
+          "allocation_value_status": "confirmed",
+          "full_block_amount_usd": null,
+          "full_block_source_id": null,
+          "full_block_issue": null,
+          "projected_outcomes": null,
+          "projected_net_value": null
+        },
+        "ad_86@scope_1418": {
+          "primary_value": "2.719523809523809523809523810",
+          "primary_status": "confirmed",
+          "allocation_value": "2.719523809523809523809523810",
+          "allocation_value_status": "confirmed",
+          "full_block_amount_usd": null,
+          "full_block_source_id": null,
+          "full_block_issue": null,
+          "projected_outcomes": null,
+          "projected_net_value": null
+        }
       },
       "media_analysis": {
         "ad_85": {

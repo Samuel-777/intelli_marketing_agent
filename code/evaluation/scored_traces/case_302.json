@@ -29,7 +29,7 @@
         "scope": {
           "scope_id": "scope_229"
         },
-        "allocation_usd": "150.00"
+        "allocation_usd": "150"
       }
     ],
     "decision_metrics": [
@@ -231,10 +231,10 @@
         "scope": {
           "scope_id": "scope_229"
         },
-        "allocation_usd": "150.00"
+        "allocation_usd": "150"
       }
     ],
-    "unallocated_budget_usd": "0.00",
+    "unallocated_budget_usd": "0",
     "decision_metrics_json": [
       {
         "ad_variant_id": "ad_117",
@@ -426,19 +426,21 @@
         "detail": "Latest eligible_soundgear_clips_return_rate record for ad_181 in scope_229; counts=None/None, status=pending."
       }
     ],
-    "rationale": "Funded ad_117 in scope_229 for $150.00. Candidate review: secondary evidence is pending; selected: confirmed outcome, passing secondary constraint, and supported primary metric. The plan optimizes cost_per_outcome for retained_eligible_soundgear_clips_order, applies the eligible_soundgear_clips_return_rate <= 10% constraint, allocates $150.00, and leaves $0.00 unallocated.",
+    "rationale": "Funded ad_117 in scope_229 for $150. Candidate review: secondary evidence is pending; selected for $150: confirmed cost_per_outcome ranking value 10.6675. The plan optimizes cost_per_outcome for retained_eligible_soundgear_clips_order, applies the eligible_soundgear_clips_return_rate <= 10% constraint, allocates $150, and leaves $0 unallocated.",
     "_trace": {
       "interpretation": {
         "minimum_confirmed_outcomes": null,
         "requires_full_block": false,
         "max_placements": null,
         "project_block_outcomes": false,
+        "full_block_amount_usd": null,
+        "full_block_evidence": null,
         "unit_value_by_ad": {},
         "interpretation_evidence": {}
       },
       "candidate_reasons": {
         "ad_181@scope_229": "secondary evidence is pending",
-        "ad_117@scope_229": "selected: confirmed outcome, passing secondary constraint, and supported primary metric"
+        "ad_117@scope_229": "selected for $150: confirmed cost_per_outcome ranking value 10.6675"
       },
       "candidate_delivery_ids": {
         "ad_117@scope_229": [
@@ -447,6 +449,30 @@
         "ad_181@scope_229": [
           "delivery_679"
         ]
+      },
+      "candidate_metrics": {
+        "ad_117@scope_229": {
+          "primary_value": "10.6675",
+          "primary_status": "confirmed",
+          "allocation_value": "10.6675",
+          "allocation_value_status": "confirmed",
+          "full_block_amount_usd": null,
+          "full_block_source_id": null,
+          "full_block_issue": null,
+          "projected_outcomes": null,
+          "projected_net_value": null
+        },
+        "ad_181@scope_229": {
+          "primary_value": "6.095714285714285714285714286",
+          "primary_status": "confirmed",
+          "allocation_value": "6.095714285714285714285714286",
+          "allocation_value_status": "confirmed",
+          "full_block_amount_usd": null,
+          "full_block_source_id": null,
+          "full_block_issue": null,
+          "projected_outcomes": null,
+          "projected_net_value": null
+        }
       },
       "media_analysis": {},
       "llm_usage": {

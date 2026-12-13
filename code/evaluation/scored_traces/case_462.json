@@ -29,7 +29,7 @@
         "scope": {
           "scope_id": "scope_939"
         },
-        "allocation_usd": "62.00"
+        "allocation_usd": "62.0"
       }
     ],
     "decision_metrics": [
@@ -44,7 +44,7 @@
           "delivery_1751"
         ],
         "primary": {
-          "name": "confirmed_outcomes",
+          "name": "max_confirmed_outcomes",
           "value": "176.00",
           "unit": "count",
           "status": "confirmed"
@@ -72,7 +72,7 @@
           "delivery_1752"
         ],
         "primary": {
-          "name": "confirmed_outcomes",
+          "name": "max_confirmed_outcomes",
           "value": "110.00",
           "unit": "count",
           "status": "confirmed"
@@ -146,10 +146,10 @@
         "scope": {
           "scope_id": "scope_939"
         },
-        "allocation_usd": "62.00"
+        "allocation_usd": "62.0"
       }
     ],
-    "unallocated_budget_usd": "63.00",
+    "unallocated_budget_usd": "63.0",
     "decision_metrics_json": [
       {
         "ad_variant_id": "ad_09",
@@ -162,7 +162,7 @@
           "delivery_1751"
         ],
         "primary": {
-          "name": "confirmed_outcomes",
+          "name": "max_confirmed_outcomes",
           "value": "176.00",
           "unit": "count",
           "status": "confirmed"
@@ -190,7 +190,7 @@
           "delivery_1752"
         ],
         "primary": {
-          "name": "confirmed_outcomes",
+          "name": "max_confirmed_outcomes",
           "value": "110.00",
           "unit": "count",
           "status": "confirmed"
@@ -256,19 +256,21 @@
         "detail": "Latest late_gift_fulfillment_rate record for ad_11 in scope_939; counts=18/711, status=confirmed."
       }
     ],
-    "rationale": "Funded ad_11 in scope_939 for $62.00. Candidate review: no remaining budget under the applicable scope/ad caps; selected: confirmed outcome, passing secondary constraint, and supported primary metric. The plan optimizes max_confirmed_outcomes for net_fulfilled_featured_apple_unit, applies the late_gift_fulfillment_rate <= 6% constraint, allocates $62.00, and leaves $63.00 unallocated.",
+    "rationale": "Funded ad_11 in scope_939 for $62.0. Candidate review: eligible but unable to receive funding because the applicable scope or ad cap is exhausted; selected for $62.0: confirmed max_confirmed_outcomes ranking value 110. The plan optimizes max_confirmed_outcomes for net_fulfilled_featured_apple_unit, applies the late_gift_fulfillment_rate <= 6% constraint, allocates $62.0, and leaves $63.0 unallocated.",
     "_trace": {
       "interpretation": {
         "minimum_confirmed_outcomes": null,
         "requires_full_block": false,
         "max_placements": null,
         "project_block_outcomes": false,
+        "full_block_amount_usd": null,
+        "full_block_evidence": null,
         "unit_value_by_ad": {},
         "interpretation_evidence": {}
       },
       "candidate_reasons": {
-        "ad_09@scope_938": "no remaining budget under the applicable scope/ad caps",
-        "ad_11@scope_939": "selected: confirmed outcome, passing secondary constraint, and supported primary metric"
+        "ad_09@scope_938": "eligible but unable to receive funding because the applicable scope or ad cap is exhausted",
+        "ad_11@scope_939": "selected for $62.0: confirmed max_confirmed_outcomes ranking value 110"
       },
       "candidate_delivery_ids": {
         "ad_09@scope_938": [
@@ -277,6 +279,30 @@
         "ad_11@scope_939": [
           "delivery_1752"
         ]
+      },
+      "candidate_metrics": {
+        "ad_09@scope_938": {
+          "primary_value": "176",
+          "primary_status": "confirmed",
+          "allocation_value": "176",
+          "allocation_value_status": "confirmed",
+          "full_block_amount_usd": null,
+          "full_block_source_id": null,
+          "full_block_issue": null,
+          "projected_outcomes": null,
+          "projected_net_value": null
+        },
+        "ad_11@scope_939": {
+          "primary_value": "110",
+          "primary_status": "confirmed",
+          "allocation_value": "110",
+          "allocation_value_status": "confirmed",
+          "full_block_amount_usd": null,
+          "full_block_source_id": null,
+          "full_block_issue": null,
+          "projected_outcomes": null,
+          "projected_net_value": null
+        }
       },
       "media_analysis": {},
       "llm_usage": {

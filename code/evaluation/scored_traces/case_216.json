@@ -29,7 +29,7 @@
         "scope": {
           "scope_id": "scope_1169"
         },
-        "allocation_usd": "160.00"
+        "allocation_usd": "160"
       }
     ],
     "decision_metrics": [
@@ -261,10 +261,10 @@
         "scope": {
           "scope_id": "scope_1169"
         },
-        "allocation_usd": "160.00"
+        "allocation_usd": "160"
       }
     ],
-    "unallocated_budget_usd": "0.00",
+    "unallocated_budget_usd": "0",
     "decision_metrics_json": [
       {
         "ad_variant_id": "ad_194",
@@ -495,18 +495,21 @@
         "detail": "Video segment 00:01–00:03 has 78 CTA clicks; supports a controlled opening-position test, not a claim about scene meaning."
       }
     ],
-    "rationale": "Funded ad_195 in scope_1169 for $160.00. Candidate review: selected: confirmed outcome, passing secondary constraint, and supported primary metric. The plan optimizes cost_per_outcome for retained_eligible_fold8_switcher_order, applies the eligible_fold8_return_rate <= 10% constraint, allocates $160.00, and leaves $0.00 unallocated.",
+    "rationale": "Funded ad_195 in scope_1169 for $160. Candidate review: selected for $160: confirmed cost_per_outcome ranking value 8.338064516129032258064516129; eligible but not selected because the request budget is exhausted. The plan optimizes cost_per_outcome for retained_eligible_fold8_switcher_order, applies the eligible_fold8_return_rate <= 10% constraint, allocates $160, and leaves $0 unallocated.",
     "_trace": {
       "interpretation": {
         "minimum_confirmed_outcomes": null,
         "requires_full_block": false,
         "max_placements": null,
         "project_block_outcomes": false,
+        "full_block_amount_usd": null,
+        "full_block_evidence": null,
         "unit_value_by_ad": {},
         "interpretation_evidence": {}
       },
       "candidate_reasons": {
-        "ad_195@scope_1169": "selected: confirmed outcome, passing secondary constraint, and supported primary metric"
+        "ad_195@scope_1169": "selected for $160: confirmed cost_per_outcome ranking value 8.338064516129032258064516129",
+        "ad_194@scope_1169": "eligible but not selected because the request budget is exhausted"
       },
       "candidate_delivery_ids": {
         "ad_194@scope_1169": [
@@ -515,6 +518,30 @@
         "ad_195@scope_1169": [
           "delivery_2083"
         ]
+      },
+      "candidate_metrics": {
+        "ad_194@scope_1169": {
+          "primary_value": "11.23826086956521739130434783",
+          "primary_status": "confirmed",
+          "allocation_value": "11.23826086956521739130434783",
+          "allocation_value_status": "confirmed",
+          "full_block_amount_usd": null,
+          "full_block_source_id": null,
+          "full_block_issue": null,
+          "projected_outcomes": null,
+          "projected_net_value": null
+        },
+        "ad_195@scope_1169": {
+          "primary_value": "8.338064516129032258064516129",
+          "primary_status": "confirmed",
+          "allocation_value": "8.338064516129032258064516129",
+          "allocation_value_status": "confirmed",
+          "full_block_amount_usd": null,
+          "full_block_source_id": null,
+          "full_block_issue": null,
+          "projected_outcomes": null,
+          "projected_net_value": null
+        }
       },
       "media_analysis": {
         "ad_195": {

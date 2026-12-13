@@ -147,14 +147,15 @@ def request_dict(objective="cost_per_outcome"):
 
 
 def constraints(objective="cost_per_outcome", **kwargs):
-    return RequestConstraints(
-        objective=objective,
-        budget_usd=Decimal("50"),
-        secondary_metric="rate_1",
-        secondary_operator="<=",
-        secondary_limit=Decimal("10"),
-        **kwargs,
-    )
+    values = {
+        "objective": objective,
+        "budget_usd": Decimal("50"),
+        "secondary_metric": "rate_1",
+        "secondary_operator": "<=",
+        "secondary_limit": Decimal("10"),
+    }
+    values.update(kwargs)
+    return RequestConstraints(**values)
 
 
 def test_latest_outcome_snapshot_and_missing_or_pending_are_distinct(tmp_path):
@@ -194,6 +195,100 @@ def test_repeated_delivery_rows_aggregate_counts_and_weighted_secondary_rates(tm
     assert len(evidence) == 2
 
 
+def test_net_value_is_absolute_contribution_after_spend(tmp_path):
+    create_fixture_databases(tmp_path)
+    seed_basic_data(tmp_path)
+    request = request_dict("net_value")
+    config = constraints(
+        "net_value",
+        unit_value_by_ad={"ad_1": Decimal("26")},
+    )
+    candidates, _ = aggregate_candidates(
+        request, config, DataTools(str(tmp_path))
+    )
+    candidate = candidates[0]
+    assert candidate.qualifying_outcomes == 3
+    assert candidate.primary_value == Decimal("48")
+    assert candidate.primary_status == "confirmed"
+    assert candidate.allocation_value == Decimal("48")
+    assert candidate.allocation_value_status == "confirmed"
+
+
+def test_block_projection_is_separate_from_historical_primary_and_cap_checked(tmp_path):
+    create_fixture_databases(tmp_path)
+    seed_basic_data(tmp_path)
+    request = request_dict("net_value")
+    config = constraints(
+        "net_value",
+        budget_usd=Decimal("50"),
+        requires_full_block=True,
+        project_block_outcomes=True,
+        full_block_amount_usd=Decimal("15"),
+        unit_value_by_ad={"ad_1": Decimal("26"), "__incentive__": Decimal("2")},
+    )
+    candidates, _ = aggregate_candidates(
+        request, config, DataTools(str(tmp_path))
+    )
+    candidate = candidates[0]
+    assert candidate.primary_value == Decimal("42")
+    assert candidate.primary_status == "confirmed"
+    assert candidate.projected_outcomes == 1
+    assert candidate.projected_net_value == Decimal("9")
+    assert candidate.allocation_value == Decimal("9")
+    assert candidate.allocation_value_status == "projected"
+    assert candidate.full_block_amount_usd == Decimal("15")
+
+    over_cap = constraints(
+        "net_value",
+        budget_usd=Decimal("150"),
+        requires_full_block=True,
+        project_block_outcomes=True,
+        full_block_amount_usd=Decimal("101"),
+        unit_value_by_ad={"ad_1": Decimal("26")},
+    )
+    candidates, _ = aggregate_candidates(
+        request, over_cap, DataTools(str(tmp_path))
+    )
+    assert candidates[0].projected_outcomes is None
+    assert candidates[0].allocation_value is None
+    assert candidates[0].allocation_value_status == "unavailable"
+    assert "scope cap" in candidates[0].full_block_issue
+
+
+def test_partial_outcomes_are_not_exposed_as_complete_qualifying_count(tmp_path):
+    create_fixture_databases(tmp_path)
+    seed_basic_data(tmp_path)
+    with sqlite3.connect(tmp_path / "dataset" / "outcome_reports.sqlite") as db:
+        db.execute(
+            "UPDATE outcome_reports SET settles_on='2026-01-06' "
+            "WHERE delivery_id='d2' AND event='event_1'"
+        )
+    candidates, _ = aggregate_candidates(
+        request_dict(), constraints(), DataTools(str(tmp_path))
+    )
+    candidate = candidates[0]
+    assert candidate.outcome_status == "partial_window"
+    assert candidate.qualifying_outcomes is None
+    assert candidate.observed_confirmed_outcomes == 3
+    assert candidate.primary_value is None
+
+
+def test_duplicate_delivery_rows_are_not_double_counted(tmp_path):
+    create_fixture_databases(tmp_path)
+    seed_basic_data(tmp_path)
+    with sqlite3.connect(tmp_path / "dataset" / "delivery_report.sqlite") as db:
+        row = db.execute(
+            "SELECT * FROM delivery_report WHERE delivery_id='d1'"
+        ).fetchone()
+        db.execute("INSERT INTO delivery_report VALUES (?,?,?,?,?,?,?,?,?)", row)
+    candidates, _ = aggregate_candidates(
+        request_dict(), constraints(), DataTools(str(tmp_path))
+    )
+    assert candidates[0].delivery_ids == ["d1", "d2"]
+    assert candidates[0].historical_spend == Decimal("30")
+    assert candidates[0].qualifying_outcomes == 3
+
+
 def test_candidate_metrics_keep_primary_and_secondary_status_independent(tmp_path):
     create_fixture_databases(tmp_path)
     seed_basic_data(tmp_path)
@@ -219,12 +314,20 @@ def test_interpreter_validates_objective_and_extracts_ad_values_and_block_constr
     assert parsed.requires_full_block is True
     assert parsed.max_placements == 1
 
+    request["question"] = (
+        "We can run one more $125 block. Compare the historical contribution."
+    )
+    parsed = interpreter.interpret(request, ["ad_1"])
+    assert parsed.requires_full_block is True
+    assert parsed.full_block_amount_usd == Decimal("125")
+    assert parsed.project_block_outcomes is False
+
     request["objective"] = "clicks"
     with pytest.raises(ValueError, match="unsupported objective"):
         interpreter.interpret(request, ["ad_1"])
 
 
-def test_budget_optimizer_respects_scope_ad_caps_and_zero_sort_values():
+def test_budget_optimizer_respects_scope_ad_caps_and_confirmed_outcome_ranking():
     first = Candidate(
         ad_variant_id="ad_1",
         scope_id="scope_1",
@@ -233,7 +336,7 @@ def test_budget_optimizer_respects_scope_ad_caps_and_zero_sort_values():
         qualifying_outcomes=2,
         outcome_status="confirmed",
         outcome_report_ids=["o1"],
-        primary_value=Decimal("0"),
+        primary_value=Decimal("2"),
         primary_status="confirmed",
         secondary_value=Decimal("5"),
         secondary_numerator=1,
@@ -252,7 +355,7 @@ def test_budget_optimizer_respects_scope_ad_caps_and_zero_sort_values():
         qualifying_outcomes=3,
         outcome_status="confirmed",
         outcome_report_ids=["o2"],
-        primary_value=Decimal("4"),
+        primary_value=Decimal("3"),
         primary_status="confirmed",
         secondary_value=Decimal("5"),
         secondary_numerator=1,

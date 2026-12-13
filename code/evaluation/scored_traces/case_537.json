@@ -29,14 +29,14 @@
         "scope": {
           "scope_id": "scope_996"
         },
-        "allocation_usd": "65.00"
+        "allocation_usd": "65.0"
       },
       {
         "ad_variant_id": "ad_55",
         "scope": {
           "scope_id": "scope_997"
         },
-        "allocation_usd": "35.00"
+        "allocation_usd": "35.0"
       }
     ],
     "decision_metrics": [
@@ -193,17 +193,17 @@
         "scope": {
           "scope_id": "scope_996"
         },
-        "allocation_usd": "65.00"
+        "allocation_usd": "65.0"
       },
       {
         "ad_variant_id": "ad_55",
         "scope": {
           "scope_id": "scope_997"
         },
-        "allocation_usd": "35.00"
+        "allocation_usd": "35.0"
       }
     ],
-    "unallocated_budget_usd": "30.00",
+    "unallocated_budget_usd": "30.0",
     "decision_metrics_json": [
       {
         "ad_variant_id": "ad_54",
@@ -350,20 +350,22 @@
         "detail": "Latest qualified_demo_no_show_rate record for ad_55 in scope_997; counts=51/288, status=confirmed."
       }
     ],
-    "rationale": "Funded ad_55 in scope_996 for $65.00, ad_55 in scope_997 for $35.00. Candidate review: selected: confirmed outcome, passing secondary constraint, and supported primary metric; no remaining budget under the applicable scope/ad caps. The plan optimizes cost_per_outcome for attended_qualified_token_spend_demo, applies the qualified_demo_no_show_rate <= 20% constraint, allocates $100.00, and leaves $30.00 unallocated.",
+    "rationale": "Funded ad_55 in scope_996 for $65.0, ad_55 in scope_997 for $35.0. Candidate review: selected for $65.0: confirmed cost_per_outcome ranking value 7.386923076923076923076923077; eligible but unable to receive funding because the applicable scope or ad cap is exhausted; selected for $35.0: confirmed cost_per_outcome ranking value 25.5075. The plan optimizes cost_per_outcome for attended_qualified_token_spend_demo, applies the qualified_demo_no_show_rate <= 20% constraint, allocates $100.0, and leaves $30.0 unallocated.",
     "_trace": {
       "interpretation": {
         "minimum_confirmed_outcomes": null,
         "requires_full_block": false,
         "max_placements": null,
         "project_block_outcomes": false,
+        "full_block_amount_usd": null,
+        "full_block_evidence": null,
         "unit_value_by_ad": {},
         "interpretation_evidence": {}
       },
       "candidate_reasons": {
-        "ad_55@scope_996": "selected: confirmed outcome, passing secondary constraint, and supported primary metric",
-        "ad_54@scope_996": "no remaining budget under the applicable scope/ad caps",
-        "ad_55@scope_997": "selected: confirmed outcome, passing secondary constraint, and supported primary metric"
+        "ad_55@scope_996": "selected for $65.0: confirmed cost_per_outcome ranking value 7.386923076923076923076923077",
+        "ad_54@scope_996": "eligible but unable to receive funding because the applicable scope or ad cap is exhausted",
+        "ad_55@scope_997": "selected for $35.0: confirmed cost_per_outcome ranking value 25.5075"
       },
       "candidate_delivery_ids": {
         "ad_54@scope_996": [
@@ -375,6 +377,41 @@
         "ad_55@scope_997": [
           "delivery_1831"
         ]
+      },
+      "candidate_metrics": {
+        "ad_54@scope_996": {
+          "primary_value": "13.71857142857142857142857143",
+          "primary_status": "confirmed",
+          "allocation_value": "13.71857142857142857142857143",
+          "allocation_value_status": "confirmed",
+          "full_block_amount_usd": null,
+          "full_block_source_id": null,
+          "full_block_issue": null,
+          "projected_outcomes": null,
+          "projected_net_value": null
+        },
+        "ad_55@scope_996": {
+          "primary_value": "7.386923076923076923076923077",
+          "primary_status": "confirmed",
+          "allocation_value": "7.386923076923076923076923077",
+          "allocation_value_status": "confirmed",
+          "full_block_amount_usd": null,
+          "full_block_source_id": null,
+          "full_block_issue": null,
+          "projected_outcomes": null,
+          "projected_net_value": null
+        },
+        "ad_55@scope_997": {
+          "primary_value": "25.5075",
+          "primary_status": "confirmed",
+          "allocation_value": "25.5075",
+          "allocation_value_status": "confirmed",
+          "full_block_amount_usd": null,
+          "full_block_source_id": null,
+          "full_block_issue": null,
+          "projected_outcomes": null,
+          "projected_net_value": null
+        }
       },
       "media_analysis": {},
       "llm_usage": {

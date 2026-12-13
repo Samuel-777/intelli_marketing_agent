@@ -29,7 +29,7 @@
         "scope": {
           "scope_id": "scope_451"
         },
-        "allocation_usd": "107.00"
+        "allocation_usd": "107"
       }
     ],
     "decision_metrics": [
@@ -44,10 +44,10 @@
           "delivery_1000"
         ],
         "primary": {
-          "name": "projected_confirmed_outcomes",
-          "value": "12.00",
+          "name": "max_confirmed_outcomes",
+          "value": "140.00",
           "unit": "count",
-          "status": "projected"
+          "status": "confirmed"
         },
         "secondary": {
           "name": "first_sandbox_publish_failure_rate",
@@ -60,8 +60,12 @@
           "numerator": 16,
           "denominator": 202
         },
-        "projected_outcomes": 12,
-        "projection_block_usd": "53.0"
+        "projection": {
+          "status": "projected",
+          "block_amount_usd": "53.00",
+          "source_id": "ad-limit_731",
+          "projected_outcomes": 12
+        }
       },
       {
         "ad_variant_id": "ad_132",
@@ -74,10 +78,10 @@
           "delivery_1001"
         ],
         "primary": {
-          "name": "projected_confirmed_outcomes",
-          "value": "17.00",
+          "name": "max_confirmed_outcomes",
+          "value": "98.00",
           "unit": "count",
-          "status": "projected"
+          "status": "confirmed"
         },
         "secondary": {
           "name": "first_sandbox_publish_failure_rate",
@@ -90,8 +94,12 @@
           "numerator": 30,
           "denominator": 426
         },
-        "projected_outcomes": 17,
-        "projection_block_usd": "107.0"
+        "projection": {
+          "status": "projected",
+          "block_amount_usd": "107.00",
+          "source_id": "ad-limit_733",
+          "projected_outcomes": 17
+        }
       }
     ],
     "comparisons": []
@@ -150,10 +158,10 @@
         "scope": {
           "scope_id": "scope_451"
         },
-        "allocation_usd": "107.00"
+        "allocation_usd": "107"
       }
     ],
-    "unallocated_budget_usd": "13.00",
+    "unallocated_budget_usd": "13",
     "decision_metrics_json": [
       {
         "ad_variant_id": "ad_131",
@@ -166,10 +174,10 @@
           "delivery_1000"
         ],
         "primary": {
-          "name": "projected_confirmed_outcomes",
-          "value": "12.00",
+          "name": "max_confirmed_outcomes",
+          "value": "140.00",
           "unit": "count",
-          "status": "projected"
+          "status": "confirmed"
         },
         "secondary": {
           "name": "first_sandbox_publish_failure_rate",
@@ -182,8 +190,12 @@
           "numerator": 16,
           "denominator": 202
         },
-        "projected_outcomes": 12,
-        "projection_block_usd": "53.0"
+        "projection": {
+          "status": "projected",
+          "block_amount_usd": "53.00",
+          "source_id": "ad-limit_731",
+          "projected_outcomes": 12
+        }
       },
       {
         "ad_variant_id": "ad_132",
@@ -196,10 +208,10 @@
           "delivery_1001"
         ],
         "primary": {
-          "name": "projected_confirmed_outcomes",
-          "value": "17.00",
+          "name": "max_confirmed_outcomes",
+          "value": "98.00",
           "unit": "count",
-          "status": "projected"
+          "status": "confirmed"
         },
         "secondary": {
           "name": "first_sandbox_publish_failure_rate",
@@ -212,8 +224,12 @@
           "numerator": 30,
           "denominator": 426
         },
-        "projected_outcomes": 17,
-        "projection_block_usd": "107.0"
+        "projection": {
+          "status": "projected",
+          "block_amount_usd": "107.00",
+          "source_id": "ad-limit_733",
+          "projected_outcomes": 17
+        }
       }
     ],
     "creative_recommendations_json": [],
@@ -264,18 +280,21 @@
         "detail": "Latest first_sandbox_publish_failure_rate record for ad_132 in scope_451; counts=30/426, status=confirmed."
       }
     ],
-    "rationale": "Funded ad_132 in scope_451 for $107.00. Candidate review: selected: confirmed outcome, passing secondary constraint, and supported primary metric. The plan optimizes max_confirmed_outcomes for verified_first_sandbox_campaign_published, applies the first_sandbox_publish_failure_rate <= 10% constraint, allocates $107.00, and leaves $13.00 unallocated.",
+    "rationale": "Funded ad_132 in scope_451 for $107. Candidate review: selected for $107: projected max_confirmed_outcomes ranking value 17; eligible but not selected because the maximum placement count (1) was reached. The plan optimizes max_confirmed_outcomes for verified_first_sandbox_campaign_published, applies the first_sandbox_publish_failure_rate <= 10% constraint, allocates $107, and leaves $13 unallocated.",
     "_trace": {
       "interpretation": {
         "minimum_confirmed_outcomes": null,
         "requires_full_block": true,
         "max_placements": 1,
         "project_block_outcomes": true,
+        "full_block_amount_usd": null,
+        "full_block_evidence": null,
         "unit_value_by_ad": {},
         "interpretation_evidence": {}
       },
       "candidate_reasons": {
-        "ad_132@scope_451": "selected: confirmed outcome, passing secondary constraint, and supported primary metric"
+        "ad_132@scope_451": "selected for $107: projected max_confirmed_outcomes ranking value 17",
+        "ad_131@scope_451": "eligible but not selected because the maximum placement count (1) was reached"
       },
       "candidate_delivery_ids": {
         "ad_131@scope_451": [
@@ -284,6 +303,30 @@
         "ad_132@scope_451": [
           "delivery_1001"
         ]
+      },
+      "candidate_metrics": {
+        "ad_131@scope_451": {
+          "primary_value": "140",
+          "primary_status": "confirmed",
+          "allocation_value": "12",
+          "allocation_value_status": "projected",
+          "full_block_amount_usd": "53",
+          "full_block_source_id": "ad-limit_731",
+          "full_block_issue": null,
+          "projected_outcomes": 12,
+          "projected_net_value": null
+        },
+        "ad_132@scope_451": {
+          "primary_value": "98",
+          "primary_status": "confirmed",
+          "allocation_value": "17",
+          "allocation_value_status": "projected",
+          "full_block_amount_usd": "107",
+          "full_block_source_id": "ad-limit_733",
+          "full_block_issue": null,
+          "projected_outcomes": 17,
+          "projected_net_value": null
+        }
       },
       "media_analysis": {},
       "llm_usage": {

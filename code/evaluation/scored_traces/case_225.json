@@ -29,7 +29,7 @@
         "scope": {
           "scope_id": "scope_432"
         },
-        "allocation_usd": "75.00"
+        "allocation_usd": "75.0"
       }
     ],
     "decision_metrics": [
@@ -142,10 +142,10 @@
         "scope": {
           "scope_id": "scope_432"
         },
-        "allocation_usd": "75.00"
+        "allocation_usd": "75.0"
       }
     ],
-    "unallocated_budget_usd": "75.00",
+    "unallocated_budget_usd": "75.0",
     "decision_metrics_json": [
       {
         "ad_variant_id": "ad_71",
@@ -248,19 +248,21 @@
         "detail": "Latest invalid_campaign_code_rate record for ad_71 in scope_432; counts=9/113, status=confirmed."
       }
     ],
-    "rationale": "Funded ad_71 in scope_432 for $75.00. Candidate review: qualifying outcomes are pending; selected: confirmed outcome, passing secondary constraint, and supported primary metric. The plan optimizes cost_per_outcome for verified_eligible_in_store_purchase, applies the invalid_campaign_code_rate <= 10% constraint, allocates $75.00, and leaves $75.00 unallocated.",
+    "rationale": "Funded ad_71 in scope_432 for $75.0. Candidate review: qualifying outcome evidence is pending; selected for $75.0: confirmed cost_per_outcome ranking value 6.794. The plan optimizes cost_per_outcome for verified_eligible_in_store_purchase, applies the invalid_campaign_code_rate <= 10% constraint, allocates $75.0, and leaves $75.0 unallocated.",
     "_trace": {
       "interpretation": {
         "minimum_confirmed_outcomes": 8,
         "requires_full_block": false,
         "max_placements": null,
         "project_block_outcomes": false,
+        "full_block_amount_usd": null,
+        "full_block_evidence": null,
         "unit_value_by_ad": {},
         "interpretation_evidence": {}
       },
       "candidate_reasons": {
-        "ad_72@scope_431": "qualifying outcomes are pending",
-        "ad_71@scope_432": "selected: confirmed outcome, passing secondary constraint, and supported primary metric"
+        "ad_72@scope_431": "qualifying outcome evidence is pending",
+        "ad_71@scope_432": "selected for $75.0: confirmed cost_per_outcome ranking value 6.794"
       },
       "candidate_delivery_ids": {
         "ad_71@scope_432": [
@@ -269,6 +271,30 @@
         "ad_72@scope_431": [
           "delivery_970"
         ]
+      },
+      "candidate_metrics": {
+        "ad_71@scope_432": {
+          "primary_value": "6.794",
+          "primary_status": "confirmed",
+          "allocation_value": "6.794",
+          "allocation_value_status": "confirmed",
+          "full_block_amount_usd": null,
+          "full_block_source_id": null,
+          "full_block_issue": null,
+          "projected_outcomes": null,
+          "projected_net_value": null
+        },
+        "ad_72@scope_431": {
+          "primary_value": null,
+          "primary_status": "pending",
+          "allocation_value": null,
+          "allocation_value_status": "pending",
+          "full_block_amount_usd": null,
+          "full_block_source_id": null,
+          "full_block_issue": null,
+          "projected_outcomes": null,
+          "projected_net_value": null
+        }
       },
       "media_analysis": {},
       "llm_usage": {

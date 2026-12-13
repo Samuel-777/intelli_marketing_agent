@@ -29,7 +29,7 @@
         "scope": {
           "scope_id": "scope_647"
         },
-        "allocation_usd": "80.00"
+        "allocation_usd": "80.0"
       }
     ],
     "decision_metrics": [
@@ -142,10 +142,10 @@
         "scope": {
           "scope_id": "scope_647"
         },
-        "allocation_usd": "80.00"
+        "allocation_usd": "80.0"
       }
     ],
-    "unallocated_budget_usd": "80.00",
+    "unallocated_budget_usd": "80.0",
     "decision_metrics_json": [
       {
         "ad_variant_id": "ad_81",
@@ -248,19 +248,21 @@
         "detail": "Latest substitution_rate record for ad_82 in scope_647; counts=7/93, status=confirmed."
       }
     ],
-    "rationale": "Funded ad_82 in scope_647 for $80.00. Candidate review: qualifying outcomes are pending; selected: confirmed outcome, passing secondary constraint, and supported primary metric. The plan optimizes cost_per_outcome for fulfilled_eligible_first_grocery_order, applies the substitution_rate <= 10% constraint, allocates $80.00, and leaves $80.00 unallocated.",
+    "rationale": "Funded ad_82 in scope_647 for $80.0. Candidate review: qualifying outcome evidence is pending; selected for $80.0: confirmed cost_per_outcome ranking value 8.9075. The plan optimizes cost_per_outcome for fulfilled_eligible_first_grocery_order, applies the substitution_rate <= 10% constraint, allocates $80.0, and leaves $80.0 unallocated.",
     "_trace": {
       "interpretation": {
         "minimum_confirmed_outcomes": 10,
         "requires_full_block": false,
         "max_placements": null,
         "project_block_outcomes": false,
+        "full_block_amount_usd": null,
+        "full_block_evidence": null,
         "unit_value_by_ad": {},
         "interpretation_evidence": {}
       },
       "candidate_reasons": {
-        "ad_81@scope_647": "qualifying outcomes are pending",
-        "ad_82@scope_647": "selected: confirmed outcome, passing secondary constraint, and supported primary metric"
+        "ad_81@scope_647": "qualifying outcome evidence is pending",
+        "ad_82@scope_647": "selected for $80.0: confirmed cost_per_outcome ranking value 8.9075"
       },
       "candidate_delivery_ids": {
         "ad_81@scope_647": [
@@ -269,6 +271,30 @@
         "ad_82@scope_647": [
           "delivery_1301"
         ]
+      },
+      "candidate_metrics": {
+        "ad_81@scope_647": {
+          "primary_value": null,
+          "primary_status": "pending",
+          "allocation_value": null,
+          "allocation_value_status": "pending",
+          "full_block_amount_usd": null,
+          "full_block_source_id": null,
+          "full_block_issue": null,
+          "projected_outcomes": null,
+          "projected_net_value": null
+        },
+        "ad_82@scope_647": {
+          "primary_value": "8.9075",
+          "primary_status": "confirmed",
+          "allocation_value": "8.9075",
+          "allocation_value_status": "confirmed",
+          "full_block_amount_usd": null,
+          "full_block_source_id": null,
+          "full_block_issue": null,
+          "projected_outcomes": null,
+          "projected_net_value": null
+        }
       },
       "media_analysis": {},
       "llm_usage": {

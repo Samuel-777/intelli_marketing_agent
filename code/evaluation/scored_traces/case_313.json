@@ -29,14 +29,14 @@
         "scope": {
           "scope_id": "scope_1403"
         },
-        "allocation_usd": "95.00"
+        "allocation_usd": "95.0"
       },
       {
         "ad_variant_id": "ad_82",
         "scope": {
           "scope_id": "scope_1404"
         },
-        "allocation_usd": "65.00"
+        "allocation_usd": "65.0"
       }
     ],
     "decision_metrics": [
@@ -197,17 +197,17 @@
         "scope": {
           "scope_id": "scope_1403"
         },
-        "allocation_usd": "95.00"
+        "allocation_usd": "95.0"
       },
       {
         "ad_variant_id": "ad_82",
         "scope": {
           "scope_id": "scope_1404"
         },
-        "allocation_usd": "65.00"
+        "allocation_usd": "65.0"
       }
     ],
-    "unallocated_budget_usd": "0.00",
+    "unallocated_budget_usd": "0.0",
     "decision_metrics_json": [
       {
         "ad_variant_id": "ad_81",
@@ -358,20 +358,22 @@
         "detail": "Latest substitution_rate record for ad_84 in scope_1403; counts=192/1284, status=confirmed."
       }
     ],
-    "rationale": "Funded ad_81 in scope_1403 for $95.00, ad_82 in scope_1404 for $65.00. Candidate review: secondary constraint is not established as passing; selected: confirmed outcome, passing secondary constraint, and supported primary metric. The plan optimizes cost_per_outcome for fulfilled_eligible_first_grocery_order, applies the substitution_rate <= 10% constraint, allocates $160.00, and leaves $0.00 unallocated.",
+    "rationale": "Funded ad_81 in scope_1403 for $95.0, ad_82 in scope_1404 for $65.0. Candidate review: secondary constraint is not established as passing; selected for $95.0: confirmed cost_per_outcome ranking value 4.103913043478260869565217391; selected for $65.0: confirmed cost_per_outcome ranking value 5.899375. The plan optimizes cost_per_outcome for fulfilled_eligible_first_grocery_order, applies the substitution_rate <= 10% constraint, allocates $160.0, and leaves $0.0 unallocated.",
     "_trace": {
       "interpretation": {
         "minimum_confirmed_outcomes": null,
         "requires_full_block": false,
         "max_placements": null,
         "project_block_outcomes": false,
+        "full_block_amount_usd": null,
+        "full_block_evidence": null,
         "unit_value_by_ad": {},
         "interpretation_evidence": {}
       },
       "candidate_reasons": {
         "ad_84@scope_1403": "secondary constraint is not established as passing",
-        "ad_81@scope_1403": "selected: confirmed outcome, passing secondary constraint, and supported primary metric",
-        "ad_82@scope_1404": "selected: confirmed outcome, passing secondary constraint, and supported primary metric"
+        "ad_81@scope_1403": "selected for $95.0: confirmed cost_per_outcome ranking value 4.103913043478260869565217391",
+        "ad_82@scope_1404": "selected for $65.0: confirmed cost_per_outcome ranking value 5.899375"
       },
       "candidate_delivery_ids": {
         "ad_81@scope_1403": [
@@ -383,6 +385,41 @@
         "ad_84@scope_1403": [
           "delivery_2406"
         ]
+      },
+      "candidate_metrics": {
+        "ad_81@scope_1403": {
+          "primary_value": "4.103913043478260869565217391",
+          "primary_status": "confirmed",
+          "allocation_value": "4.103913043478260869565217391",
+          "allocation_value_status": "confirmed",
+          "full_block_amount_usd": null,
+          "full_block_source_id": null,
+          "full_block_issue": null,
+          "projected_outcomes": null,
+          "projected_net_value": null
+        },
+        "ad_82@scope_1404": {
+          "primary_value": "5.899375",
+          "primary_status": "confirmed",
+          "allocation_value": "5.899375",
+          "allocation_value_status": "confirmed",
+          "full_block_amount_usd": null,
+          "full_block_source_id": null,
+          "full_block_issue": null,
+          "projected_outcomes": null,
+          "projected_net_value": null
+        },
+        "ad_84@scope_1403": {
+          "primary_value": "3.044838709677419354838709677",
+          "primary_status": "confirmed",
+          "allocation_value": "3.044838709677419354838709677",
+          "allocation_value_status": "confirmed",
+          "full_block_amount_usd": null,
+          "full_block_source_id": null,
+          "full_block_issue": null,
+          "projected_outcomes": null,
+          "projected_net_value": null
+        }
       },
       "media_analysis": {},
       "llm_usage": {

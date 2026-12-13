@@ -29,7 +29,7 @@
         "scope": {
           "scope_id": "scope_1462"
         },
-        "allocation_usd": "140.00"
+        "allocation_usd": "140"
       }
     ],
     "decision_metrics": [
@@ -231,10 +231,10 @@
         "scope": {
           "scope_id": "scope_1462"
         },
-        "allocation_usd": "140.00"
+        "allocation_usd": "140"
       }
     ],
-    "unallocated_budget_usd": "0.00",
+    "unallocated_budget_usd": "0",
     "decision_metrics_json": [
       {
         "ad_variant_id": "ad_107",
@@ -426,19 +426,21 @@
         "detail": "Latest live_mode_misrouting_rate record for ad_191 in scope_1462; counts=None/None, status=pending."
       }
     ],
-    "rationale": "Funded ad_107 in scope_1462 for $140.00. Candidate review: secondary evidence is pending; selected: confirmed outcome, passing secondary constraint, and supported primary metric. The plan optimizes cost_per_outcome for first_completed_assigned_test_mode_checkout, applies the live_mode_misrouting_rate <= 2% constraint, allocates $140.00, and leaves $0.00 unallocated.",
+    "rationale": "Funded ad_107 in scope_1462 for $140. Candidate review: secondary evidence is pending; selected for $140: confirmed cost_per_outcome ranking value 8.05. The plan optimizes cost_per_outcome for first_completed_assigned_test_mode_checkout, applies the live_mode_misrouting_rate <= 2% constraint, allocates $140, and leaves $0 unallocated.",
     "_trace": {
       "interpretation": {
         "minimum_confirmed_outcomes": null,
         "requires_full_block": false,
         "max_placements": 1,
         "project_block_outcomes": false,
+        "full_block_amount_usd": null,
+        "full_block_evidence": null,
         "unit_value_by_ad": {},
         "interpretation_evidence": {}
       },
       "candidate_reasons": {
         "ad_191@scope_1462": "secondary evidence is pending",
-        "ad_107@scope_1462": "selected: confirmed outcome, passing secondary constraint, and supported primary metric"
+        "ad_107@scope_1462": "selected for $140: confirmed cost_per_outcome ranking value 8.05"
       },
       "candidate_delivery_ids": {
         "ad_107@scope_1462": [
@@ -447,6 +449,30 @@
         "ad_191@scope_1462": [
           "delivery_2483"
         ]
+      },
+      "candidate_metrics": {
+        "ad_107@scope_1462": {
+          "primary_value": "8.05",
+          "primary_status": "confirmed",
+          "allocation_value": "8.05",
+          "allocation_value_status": "confirmed",
+          "full_block_amount_usd": null,
+          "full_block_source_id": null,
+          "full_block_issue": null,
+          "projected_outcomes": null,
+          "projected_net_value": null
+        },
+        "ad_191@scope_1462": {
+          "primary_value": "4.025",
+          "primary_status": "confirmed",
+          "allocation_value": "4.025",
+          "allocation_value_status": "confirmed",
+          "full_block_amount_usd": null,
+          "full_block_source_id": null,
+          "full_block_issue": null,
+          "projected_outcomes": null,
+          "projected_net_value": null
+        }
       },
       "media_analysis": {},
       "llm_usage": {

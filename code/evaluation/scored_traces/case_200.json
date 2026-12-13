@@ -29,7 +29,7 @@
         "scope": {
           "scope_id": "scope_200"
         },
-        "allocation_usd": "160.00"
+        "allocation_usd": "160"
       }
     ],
     "decision_metrics": [
@@ -231,10 +231,10 @@
         "scope": {
           "scope_id": "scope_200"
         },
-        "allocation_usd": "160.00"
+        "allocation_usd": "160"
       }
     ],
-    "unallocated_budget_usd": "0.00",
+    "unallocated_budget_usd": "0",
     "decision_metrics_json": [
       {
         "ad_variant_id": "ad_170",
@@ -426,19 +426,21 @@
         "detail": "Latest substitution_rate record for ad_170 in scope_200; counts=None/None, status=pending."
       }
     ],
-    "rationale": "Funded ad_81 in scope_200 for $160.00. Candidate review: secondary evidence is pending; selected: confirmed outcome, passing secondary constraint, and supported primary metric. The plan optimizes cost_per_outcome for fulfilled_eligible_first_grocery_order, applies the substitution_rate <= 10% constraint, allocates $160.00, and leaves $0.00 unallocated.",
+    "rationale": "Funded ad_81 in scope_200 for $160. Candidate review: secondary evidence is pending; selected for $160: confirmed cost_per_outcome ranking value 10.13230769230769230769230769. The plan optimizes cost_per_outcome for fulfilled_eligible_first_grocery_order, applies the substitution_rate <= 10% constraint, allocates $160, and leaves $0 unallocated.",
     "_trace": {
       "interpretation": {
         "minimum_confirmed_outcomes": null,
         "requires_full_block": false,
         "max_placements": null,
         "project_block_outcomes": false,
+        "full_block_amount_usd": null,
+        "full_block_evidence": null,
         "unit_value_by_ad": {},
         "interpretation_evidence": {}
       },
       "candidate_reasons": {
         "ad_170@scope_200": "secondary evidence is pending",
-        "ad_81@scope_200": "selected: confirmed outcome, passing secondary constraint, and supported primary metric"
+        "ad_81@scope_200": "selected for $160: confirmed cost_per_outcome ranking value 10.13230769230769230769230769"
       },
       "candidate_delivery_ids": {
         "ad_170@scope_200": [
@@ -447,6 +449,30 @@
         "ad_81@scope_200": [
           "delivery_634"
         ]
+      },
+      "candidate_metrics": {
+        "ad_170@scope_200": {
+          "primary_value": "5.987272727272727272727272727",
+          "primary_status": "confirmed",
+          "allocation_value": "5.987272727272727272727272727",
+          "allocation_value_status": "confirmed",
+          "full_block_amount_usd": null,
+          "full_block_source_id": null,
+          "full_block_issue": null,
+          "projected_outcomes": null,
+          "projected_net_value": null
+        },
+        "ad_81@scope_200": {
+          "primary_value": "10.13230769230769230769230769",
+          "primary_status": "confirmed",
+          "allocation_value": "10.13230769230769230769230769",
+          "allocation_value_status": "confirmed",
+          "full_block_amount_usd": null,
+          "full_block_source_id": null,
+          "full_block_issue": null,
+          "projected_outcomes": null,
+          "projected_net_value": null
+        }
       },
       "media_analysis": {},
       "llm_usage": {

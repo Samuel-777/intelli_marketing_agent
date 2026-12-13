@@ -29,7 +29,7 @@
         "scope": {
           "scope_id": "scope_383"
         },
-        "allocation_usd": "70.00"
+        "allocation_usd": "70.0"
       }
     ],
     "decision_metrics": [
@@ -142,10 +142,10 @@
         "scope": {
           "scope_id": "scope_383"
         },
-        "allocation_usd": "70.00"
+        "allocation_usd": "70.0"
       }
     ],
-    "unallocated_budget_usd": "70.00",
+    "unallocated_budget_usd": "70.0",
     "decision_metrics_json": [
       {
         "ad_variant_id": "ad_24",
@@ -248,19 +248,21 @@
         "detail": "Latest failed_guide_delivery_rate record for ad_25 in scope_383; counts=6/103, status=confirmed."
       }
     ],
-    "rationale": "Funded ad_25 in scope_383 for $70.00. Candidate review: qualifying outcomes are pending; selected: confirmed outcome, passing secondary constraint, and supported primary metric. The plan optimizes cost_per_outcome for unique_confirmed_intended_guide_download, applies the failed_guide_delivery_rate <= 8% constraint, allocates $70.00, and leaves $70.00 unallocated.",
+    "rationale": "Funded ad_25 in scope_383 for $70.0. Candidate review: qualifying outcome evidence is pending; selected for $70.0: confirmed cost_per_outcome ranking value 9.842727272727272727272727273. The plan optimizes cost_per_outcome for unique_confirmed_intended_guide_download, applies the failed_guide_delivery_rate <= 8% constraint, allocates $70.0, and leaves $70.0 unallocated.",
     "_trace": {
       "interpretation": {
         "minimum_confirmed_outcomes": 9,
         "requires_full_block": false,
         "max_placements": null,
         "project_block_outcomes": false,
+        "full_block_amount_usd": null,
+        "full_block_evidence": null,
         "unit_value_by_ad": {},
         "interpretation_evidence": {}
       },
       "candidate_reasons": {
-        "ad_24@scope_383": "qualifying outcomes are pending",
-        "ad_25@scope_383": "selected: confirmed outcome, passing secondary constraint, and supported primary metric"
+        "ad_24@scope_383": "qualifying outcome evidence is pending",
+        "ad_25@scope_383": "selected for $70.0: confirmed cost_per_outcome ranking value 9.842727272727272727272727273"
       },
       "candidate_delivery_ids": {
         "ad_24@scope_383": [
@@ -269,6 +271,30 @@
         "ad_25@scope_383": [
           "delivery_897"
         ]
+      },
+      "candidate_metrics": {
+        "ad_24@scope_383": {
+          "primary_value": null,
+          "primary_status": "pending",
+          "allocation_value": null,
+          "allocation_value_status": "pending",
+          "full_block_amount_usd": null,
+          "full_block_source_id": null,
+          "full_block_issue": null,
+          "projected_outcomes": null,
+          "projected_net_value": null
+        },
+        "ad_25@scope_383": {
+          "primary_value": "9.842727272727272727272727273",
+          "primary_status": "confirmed",
+          "allocation_value": "9.842727272727272727272727273",
+          "allocation_value_status": "confirmed",
+          "full_block_amount_usd": null,
+          "full_block_source_id": null,
+          "full_block_issue": null,
+          "projected_outcomes": null,
+          "projected_net_value": null
+        }
       },
       "media_analysis": {},
       "llm_usage": {

@@ -29,7 +29,7 @@
         "scope": {
           "scope_id": "scope_227"
         },
-        "allocation_usd": "150.00"
+        "allocation_usd": "150"
       }
     ],
     "decision_metrics": [
@@ -231,10 +231,10 @@
         "scope": {
           "scope_id": "scope_227"
         },
-        "allocation_usd": "150.00"
+        "allocation_usd": "150"
       }
     ],
-    "unallocated_budget_usd": "0.00",
+    "unallocated_budget_usd": "0",
     "decision_metrics_json": [
       {
         "ad_variant_id": "ad_117",
@@ -426,18 +426,21 @@
         "detail": "Latest eligible_soundgear_clips_return_rate record for ad_181 in scope_227; counts=54/618, status=confirmed."
       }
     ],
-    "rationale": "Funded ad_181 in scope_227 for $150.00. Candidate review: selected: confirmed outcome, passing secondary constraint, and supported primary metric. The plan optimizes cost_per_outcome for retained_eligible_soundgear_clips_order, applies the eligible_soundgear_clips_return_rate <= 10% constraint, allocates $150.00, and leaves $0.00 unallocated.",
+    "rationale": "Funded ad_181 in scope_227 for $150. Candidate review: selected for $150: confirmed cost_per_outcome ranking value 5.872380952380952380952380952; eligible but not selected because the request budget is exhausted. The plan optimizes cost_per_outcome for retained_eligible_soundgear_clips_order, applies the eligible_soundgear_clips_return_rate <= 10% constraint, allocates $150, and leaves $0 unallocated.",
     "_trace": {
       "interpretation": {
         "minimum_confirmed_outcomes": null,
         "requires_full_block": false,
         "max_placements": null,
         "project_block_outcomes": false,
+        "full_block_amount_usd": null,
+        "full_block_evidence": null,
         "unit_value_by_ad": {},
         "interpretation_evidence": {}
       },
       "candidate_reasons": {
-        "ad_181@scope_227": "selected: confirmed outcome, passing secondary constraint, and supported primary metric"
+        "ad_181@scope_227": "selected for $150: confirmed cost_per_outcome ranking value 5.872380952380952380952380952",
+        "ad_117@scope_227": "eligible but not selected because the request budget is exhausted"
       },
       "candidate_delivery_ids": {
         "ad_117@scope_227": [
@@ -446,6 +449,30 @@
         "ad_181@scope_227": [
           "delivery_676"
         ]
+      },
+      "candidate_metrics": {
+        "ad_117@scope_227": {
+          "primary_value": "10.27666666666666666666666667",
+          "primary_status": "confirmed",
+          "allocation_value": "10.27666666666666666666666667",
+          "allocation_value_status": "confirmed",
+          "full_block_amount_usd": null,
+          "full_block_source_id": null,
+          "full_block_issue": null,
+          "projected_outcomes": null,
+          "projected_net_value": null
+        },
+        "ad_181@scope_227": {
+          "primary_value": "5.872380952380952380952380952",
+          "primary_status": "confirmed",
+          "allocation_value": "5.872380952380952380952380952",
+          "allocation_value_status": "confirmed",
+          "full_block_amount_usd": null,
+          "full_block_source_id": null,
+          "full_block_issue": null,
+          "projected_outcomes": null,
+          "projected_net_value": null
+        }
       },
       "media_analysis": {},
       "llm_usage": {

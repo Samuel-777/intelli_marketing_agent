@@ -29,7 +29,7 @@
         "scope": {
           "scope_id": "scope_475"
         },
-        "allocation_usd": "160.00"
+        "allocation_usd": "160"
       }
     ],
     "decision_metrics": [
@@ -44,10 +44,10 @@
           "delivery_1037"
         ],
         "primary": {
-          "name": "projected_net_value",
-          "value": "49.30",
+          "name": "net_value",
+          "value": "341.88",
           "unit": "USD",
-          "status": "projected"
+          "status": "confirmed"
         },
         "secondary": {
           "name": "featured_bar_substitution_rate",
@@ -60,8 +60,13 @@
           "numerator": 75,
           "denominator": 975
         },
-        "projected_outcomes": 46,
-        "projection_block_usd": "160.0"
+        "projection": {
+          "status": "projected",
+          "block_amount_usd": "160.00",
+          "source_id": "ad-limit_761",
+          "projected_outcomes": 46,
+          "projected_net_value_usd": "49.30"
+        }
       },
       {
         "ad_variant_id": "ad_128",
@@ -74,10 +79,10 @@
           "delivery_1038"
         ],
         "primary": {
-          "name": "projected_net_value",
-          "value": "88.40",
+          "name": "net_value",
+          "value": "610.28",
           "unit": "USD",
-          "status": "projected"
+          "status": "confirmed"
         },
         "secondary": {
           "name": "featured_bar_substitution_rate",
@@ -90,8 +95,13 @@
           "numerator": 55,
           "denominator": 737
         },
-        "projected_outcomes": 36,
-        "projection_block_usd": "160.0"
+        "projection": {
+          "status": "projected",
+          "block_amount_usd": "160.00",
+          "source_id": "ad-limit_763",
+          "projected_outcomes": 36,
+          "projected_net_value_usd": "88.40"
+        }
       }
     ],
     "comparisons": []
@@ -150,10 +160,10 @@
         "scope": {
           "scope_id": "scope_475"
         },
-        "allocation_usd": "160.00"
+        "allocation_usd": "160"
       }
     ],
-    "unallocated_budget_usd": "0.00",
+    "unallocated_budget_usd": "0",
     "decision_metrics_json": [
       {
         "ad_variant_id": "ad_127",
@@ -166,10 +176,10 @@
           "delivery_1037"
         ],
         "primary": {
-          "name": "projected_net_value",
-          "value": "49.30",
+          "name": "net_value",
+          "value": "341.88",
           "unit": "USD",
-          "status": "projected"
+          "status": "confirmed"
         },
         "secondary": {
           "name": "featured_bar_substitution_rate",
@@ -182,8 +192,13 @@
           "numerator": 75,
           "denominator": 975
         },
-        "projected_outcomes": 46,
-        "projection_block_usd": "160.0"
+        "projection": {
+          "status": "projected",
+          "block_amount_usd": "160.00",
+          "source_id": "ad-limit_761",
+          "projected_outcomes": 46,
+          "projected_net_value_usd": "49.30"
+        }
       },
       {
         "ad_variant_id": "ad_128",
@@ -196,10 +211,10 @@
           "delivery_1038"
         ],
         "primary": {
-          "name": "projected_net_value",
-          "value": "88.40",
+          "name": "net_value",
+          "value": "610.28",
           "unit": "USD",
-          "status": "projected"
+          "status": "confirmed"
         },
         "secondary": {
           "name": "featured_bar_substitution_rate",
@@ -212,8 +227,13 @@
           "numerator": 55,
           "denominator": 737
         },
-        "projected_outcomes": 36,
-        "projection_block_usd": "160.0"
+        "projection": {
+          "status": "projected",
+          "block_amount_usd": "160.00",
+          "source_id": "ad-limit_763",
+          "projected_outcomes": 36,
+          "projected_net_value_usd": "88.40"
+        }
       }
     ],
     "creative_recommendations_json": [],
@@ -264,20 +284,23 @@
         "detail": "Latest featured_bar_substitution_rate record for ad_128 in scope_475; counts=55/737, status=confirmed."
       }
     ],
-    "rationale": "Funded ad_128 in scope_475 for $160.00. Candidate review: selected: confirmed outcome, passing secondary constraint, and supported primary metric. The plan optimizes net_value for retained_order_with_featured_creme_bar, applies the featured_bar_substitution_rate <= 10% constraint, allocates $160.00, and leaves $0.00 unallocated.",
+    "rationale": "Funded ad_128 in scope_475 for $160. Candidate review: selected for $160: projected net_value ranking value 88.40; eligible but not selected because the maximum placement count (1) was reached. The plan optimizes net_value for retained_order_with_featured_creme_bar, applies the featured_bar_substitution_rate <= 10% constraint, allocates $160, and leaves $0 unallocated.",
     "_trace": {
       "interpretation": {
         "minimum_confirmed_outcomes": null,
         "requires_full_block": true,
         "max_placements": 1,
         "project_block_outcomes": true,
+        "full_block_amount_usd": null,
+        "full_block_evidence": null,
         "unit_value_by_ad": {
           "__incentive__": "0.65"
         },
         "interpretation_evidence": {}
       },
       "candidate_reasons": {
-        "ad_128@scope_475": "selected: confirmed outcome, passing secondary constraint, and supported primary metric"
+        "ad_128@scope_475": "selected for $160: projected net_value ranking value 88.40",
+        "ad_127@scope_475": "eligible but not selected because the maximum placement count (1) was reached"
       },
       "candidate_delivery_ids": {
         "ad_127@scope_475": [
@@ -286,6 +309,30 @@
         "ad_128@scope_475": [
           "delivery_1038"
         ]
+      },
+      "candidate_metrics": {
+        "ad_127@scope_475": {
+          "primary_value": "341.88",
+          "primary_status": "confirmed",
+          "allocation_value": "49.30",
+          "allocation_value_status": "projected",
+          "full_block_amount_usd": "160",
+          "full_block_source_id": "ad-limit_761",
+          "full_block_issue": null,
+          "projected_outcomes": 46,
+          "projected_net_value": "49.30"
+        },
+        "ad_128@scope_475": {
+          "primary_value": "610.28",
+          "primary_status": "confirmed",
+          "allocation_value": "88.40",
+          "allocation_value_status": "projected",
+          "full_block_amount_usd": "160",
+          "full_block_source_id": "ad-limit_763",
+          "full_block_issue": null,
+          "projected_outcomes": 36,
+          "projected_net_value": "88.40"
+        }
       },
       "media_analysis": {},
       "llm_usage": {

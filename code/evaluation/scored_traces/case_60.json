@@ -29,7 +29,7 @@
         "scope": {
           "scope_id": "scope_343"
         },
-        "allocation_usd": "150.00"
+        "allocation_usd": "150"
       }
     ],
     "decision_metrics": [
@@ -138,10 +138,10 @@
         "scope": {
           "scope_id": "scope_343"
         },
-        "allocation_usd": "150.00"
+        "allocation_usd": "150"
       }
     ],
-    "unallocated_budget_usd": "0.00",
+    "unallocated_budget_usd": "0",
     "decision_metrics_json": [
       {
         "ad_variant_id": "ad_71",
@@ -240,19 +240,21 @@
         "detail": "Latest invalid_campaign_code_rate record for ad_71 in scope_343; counts=32/400, status=confirmed."
       }
     ],
-    "rationale": "Funded ad_71 in scope_343 for $150.00. Candidate review: secondary constraint is not established as passing; selected: confirmed outcome, passing secondary constraint, and supported primary metric. The plan optimizes cost_per_outcome for verified_eligible_in_store_purchase, applies the invalid_campaign_code_rate <= 10% constraint, allocates $150.00, and leaves $0.00 unallocated.",
+    "rationale": "Funded ad_71 in scope_343 for $150. Candidate review: secondary constraint is not established as passing; selected for $150: confirmed cost_per_outcome ranking value 9.337. The plan optimizes cost_per_outcome for verified_eligible_in_store_purchase, applies the invalid_campaign_code_rate <= 10% constraint, allocates $150, and leaves $0 unallocated.",
     "_trace": {
       "interpretation": {
         "minimum_confirmed_outcomes": null,
         "requires_full_block": false,
         "max_placements": null,
         "project_block_outcomes": false,
+        "full_block_amount_usd": null,
+        "full_block_evidence": null,
         "unit_value_by_ad": {},
         "interpretation_evidence": {}
       },
       "candidate_reasons": {
         "ad_72@scope_342": "secondary constraint is not established as passing",
-        "ad_71@scope_343": "selected: confirmed outcome, passing secondary constraint, and supported primary metric"
+        "ad_71@scope_343": "selected for $150: confirmed cost_per_outcome ranking value 9.337"
       },
       "candidate_delivery_ids": {
         "ad_71@scope_343": [
@@ -261,6 +263,30 @@
         "ad_72@scope_342": [
           "delivery_834"
         ]
+      },
+      "candidate_metrics": {
+        "ad_71@scope_343": {
+          "primary_value": "9.337",
+          "primary_status": "confirmed",
+          "allocation_value": "9.337",
+          "allocation_value_status": "confirmed",
+          "full_block_amount_usd": null,
+          "full_block_source_id": null,
+          "full_block_issue": null,
+          "projected_outcomes": null,
+          "projected_net_value": null
+        },
+        "ad_72@scope_342": {
+          "primary_value": "6.224666666666666666666666667",
+          "primary_status": "confirmed",
+          "allocation_value": "6.224666666666666666666666667",
+          "allocation_value_status": "confirmed",
+          "full_block_amount_usd": null,
+          "full_block_source_id": null,
+          "full_block_issue": null,
+          "projected_outcomes": null,
+          "projected_net_value": null
+        }
       },
       "media_analysis": {},
       "llm_usage": {

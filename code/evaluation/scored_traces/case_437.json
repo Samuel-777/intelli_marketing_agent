@@ -29,7 +29,7 @@
         "scope": {
           "scope_id": "scope_237"
         },
-        "allocation_usd": "160.00"
+        "allocation_usd": "160"
       }
     ],
     "decision_metrics": [
@@ -231,10 +231,10 @@
         "scope": {
           "scope_id": "scope_237"
         },
-        "allocation_usd": "160.00"
+        "allocation_usd": "160"
       }
     ],
-    "unallocated_budget_usd": "0.00",
+    "unallocated_budget_usd": "0",
     "decision_metrics_json": [
       {
         "ad_variant_id": "ad_127",
@@ -426,19 +426,21 @@
         "detail": "Latest featured_bar_substitution_rate record for ad_183 in scope_237; counts=None/None, status=pending."
       }
     ],
-    "rationale": "Funded ad_127 in scope_237 for $160.00. Candidate review: secondary evidence is pending; selected: confirmed outcome, passing secondary constraint, and supported primary metric. The plan optimizes cost_per_outcome for retained_order_with_featured_creme_bar, applies the featured_bar_substitution_rate <= 10% constraint, allocates $160.00, and leaves $0.00 unallocated.",
+    "rationale": "Funded ad_127 in scope_237 for $160. Candidate review: secondary evidence is pending; selected for $160: confirmed cost_per_outcome ranking value 5.829285714285714285714285714. The plan optimizes cost_per_outcome for retained_order_with_featured_creme_bar, applies the featured_bar_substitution_rate <= 10% constraint, allocates $160, and leaves $0 unallocated.",
     "_trace": {
       "interpretation": {
         "minimum_confirmed_outcomes": null,
         "requires_full_block": false,
         "max_placements": null,
         "project_block_outcomes": false,
+        "full_block_amount_usd": null,
+        "full_block_evidence": null,
         "unit_value_by_ad": {},
         "interpretation_evidence": {}
       },
       "candidate_reasons": {
         "ad_183@scope_237": "secondary evidence is pending",
-        "ad_127@scope_237": "selected: confirmed outcome, passing secondary constraint, and supported primary metric"
+        "ad_127@scope_237": "selected for $160: confirmed cost_per_outcome ranking value 5.829285714285714285714285714"
       },
       "candidate_delivery_ids": {
         "ad_127@scope_237": [
@@ -447,6 +449,30 @@
         "ad_183@scope_237": [
           "delivery_691"
         ]
+      },
+      "candidate_metrics": {
+        "ad_127@scope_237": {
+          "primary_value": "5.829285714285714285714285714",
+          "primary_status": "confirmed",
+          "allocation_value": "5.829285714285714285714285714",
+          "allocation_value_status": "confirmed",
+          "full_block_amount_usd": null,
+          "full_block_source_id": null,
+          "full_block_issue": null,
+          "projected_outcomes": null,
+          "projected_net_value": null
+        },
+        "ad_183@scope_237": {
+          "primary_value": "3.548260869565217391304347826",
+          "primary_status": "confirmed",
+          "allocation_value": "3.548260869565217391304347826",
+          "allocation_value_status": "confirmed",
+          "full_block_amount_usd": null,
+          "full_block_source_id": null,
+          "full_block_issue": null,
+          "projected_outcomes": null,
+          "projected_net_value": null
+        }
       },
       "media_analysis": {},
       "llm_usage": {

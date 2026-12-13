@@ -29,7 +29,7 @@
         "scope": {
           "scope_id": "scope_999"
         },
-        "allocation_usd": "135.00"
+        "allocation_usd": "135"
       }
     ],
     "decision_metrics": [
@@ -218,10 +218,10 @@
         "scope": {
           "scope_id": "scope_999"
         },
-        "allocation_usd": "135.00"
+        "allocation_usd": "135"
       }
     ],
-    "unallocated_budget_usd": "0.00",
+    "unallocated_budget_usd": "0",
     "decision_metrics_json": [
       {
         "ad_variant_id": "ad_21",
@@ -400,18 +400,23 @@
         "detail": "Latest rejected_eligible_area_claim_rate record for ad_23 in scope_999; counts=16/456, status=confirmed."
       }
     ],
-    "rationale": "Funded ad_23 in scope_999 for $135.00. Candidate review: selected: confirmed outcome, passing secondary constraint, and supported primary metric. The plan optimizes cost_per_outcome for confirmed_eligible_gift_claim, applies the rejected_eligible_area_claim_rate <= 8% constraint, allocates $135.00, and leaves $0.00 unallocated.",
+    "rationale": "Funded ad_23 in scope_999 for $135. Candidate review: selected for $135: confirmed cost_per_outcome ranking value 3.177619047619047619047619048; eligible but not selected because the request budget is exhausted. The plan optimizes cost_per_outcome for confirmed_eligible_gift_claim, applies the rejected_eligible_area_claim_rate <= 8% constraint, allocates $135, and leaves $0 unallocated.",
     "_trace": {
       "interpretation": {
         "minimum_confirmed_outcomes": null,
         "requires_full_block": false,
         "max_placements": null,
         "project_block_outcomes": false,
+        "full_block_amount_usd": null,
+        "full_block_evidence": null,
         "unit_value_by_ad": {},
         "interpretation_evidence": {}
       },
       "candidate_reasons": {
-        "ad_23@scope_999": "selected: confirmed outcome, passing secondary constraint, and supported primary metric"
+        "ad_23@scope_999": "selected for $135: confirmed cost_per_outcome ranking value 3.177619047619047619047619048",
+        "ad_21@scope_998": "eligible but not selected because the request budget is exhausted",
+        "ad_23@scope_998": "eligible but not selected because the request budget is exhausted",
+        "ad_21@scope_999": "eligible but not selected because the request budget is exhausted"
       },
       "candidate_delivery_ids": {
         "ad_21@scope_998": [
@@ -426,6 +431,52 @@
         "ad_23@scope_999": [
           "delivery_1835"
         ]
+      },
+      "candidate_metrics": {
+        "ad_21@scope_998": {
+          "primary_value": "3.925294117647058823529411765",
+          "primary_status": "confirmed",
+          "allocation_value": "3.925294117647058823529411765",
+          "allocation_value_status": "confirmed",
+          "full_block_amount_usd": null,
+          "full_block_source_id": null,
+          "full_block_issue": null,
+          "projected_outcomes": null,
+          "projected_net_value": null
+        },
+        "ad_21@scope_999": {
+          "primary_value": "8.34125",
+          "primary_status": "confirmed",
+          "allocation_value": "8.34125",
+          "allocation_value_status": "confirmed",
+          "full_block_amount_usd": null,
+          "full_block_source_id": null,
+          "full_block_issue": null,
+          "projected_outcomes": null,
+          "projected_net_value": null
+        },
+        "ad_23@scope_998": {
+          "primary_value": "7.414444444444444444444444444",
+          "primary_status": "confirmed",
+          "allocation_value": "7.414444444444444444444444444",
+          "allocation_value_status": "confirmed",
+          "full_block_amount_usd": null,
+          "full_block_source_id": null,
+          "full_block_issue": null,
+          "projected_outcomes": null,
+          "projected_net_value": null
+        },
+        "ad_23@scope_999": {
+          "primary_value": "3.177619047619047619047619048",
+          "primary_status": "confirmed",
+          "allocation_value": "3.177619047619047619047619048",
+          "allocation_value_status": "confirmed",
+          "full_block_amount_usd": null,
+          "full_block_source_id": null,
+          "full_block_issue": null,
+          "projected_outcomes": null,
+          "projected_net_value": null
+        }
       },
       "media_analysis": {},
       "llm_usage": {

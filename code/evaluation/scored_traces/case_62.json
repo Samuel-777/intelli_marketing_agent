@@ -29,7 +29,7 @@
         "scope": {
           "scope_id": "scope_675"
         },
-        "allocation_usd": "62.00"
+        "allocation_usd": "62.0"
       }
     ],
     "decision_metrics": [
@@ -146,10 +146,10 @@
         "scope": {
           "scope_id": "scope_675"
         },
-        "allocation_usd": "62.00"
+        "allocation_usd": "62.0"
       }
     ],
-    "unallocated_budget_usd": "63.00",
+    "unallocated_budget_usd": "63.0",
     "decision_metrics_json": [
       {
         "ad_variant_id": "ad_135",
@@ -256,19 +256,21 @@
         "detail": "Latest first_exercise_test_failure_rate record for ad_136 in scope_675; counts=60/580, status=confirmed."
       }
     ],
-    "rationale": "Funded ad_136 in scope_675 for $62.00. Candidate review: no remaining budget under the applicable scope/ad caps; selected: confirmed outcome, passing secondary constraint, and supported primary metric. The plan optimizes cost_per_outcome for first_submitted_review_of_passing_agent_change, applies the first_exercise_test_failure_rate <= 12% constraint, allocates $62.00, and leaves $63.00 unallocated.",
+    "rationale": "Funded ad_136 in scope_675 for $62.0. Candidate review: eligible but unable to receive funding because the applicable scope or ad cap is exhausted; selected for $62.0: confirmed cost_per_outcome ranking value 5.594375. The plan optimizes cost_per_outcome for first_submitted_review_of_passing_agent_change, applies the first_exercise_test_failure_rate <= 12% constraint, allocates $62.0, and leaves $63.0 unallocated.",
     "_trace": {
       "interpretation": {
         "minimum_confirmed_outcomes": null,
         "requires_full_block": false,
         "max_placements": null,
         "project_block_outcomes": false,
+        "full_block_amount_usd": null,
+        "full_block_evidence": null,
         "unit_value_by_ad": {},
         "interpretation_evidence": {}
       },
       "candidate_reasons": {
-        "ad_135@scope_674": "no remaining budget under the applicable scope/ad caps",
-        "ad_136@scope_675": "selected: confirmed outcome, passing secondary constraint, and supported primary metric"
+        "ad_135@scope_674": "eligible but unable to receive funding because the applicable scope or ad cap is exhausted",
+        "ad_136@scope_675": "selected for $62.0: confirmed cost_per_outcome ranking value 5.594375"
       },
       "candidate_delivery_ids": {
         "ad_135@scope_674": [
@@ -277,6 +279,30 @@
         "ad_136@scope_675": [
           "delivery_1346"
         ]
+      },
+      "candidate_metrics": {
+        "ad_135@scope_674": {
+          "primary_value": "4.068636363636363636363636364",
+          "primary_status": "confirmed",
+          "allocation_value": "4.068636363636363636363636364",
+          "allocation_value_status": "confirmed",
+          "full_block_amount_usd": null,
+          "full_block_source_id": null,
+          "full_block_issue": null,
+          "projected_outcomes": null,
+          "projected_net_value": null
+        },
+        "ad_136@scope_675": {
+          "primary_value": "5.594375",
+          "primary_status": "confirmed",
+          "allocation_value": "5.594375",
+          "allocation_value_status": "confirmed",
+          "full_block_amount_usd": null,
+          "full_block_source_id": null,
+          "full_block_issue": null,
+          "projected_outcomes": null,
+          "projected_net_value": null
+        }
       },
       "media_analysis": {},
       "llm_usage": {

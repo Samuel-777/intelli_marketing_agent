@@ -29,7 +29,7 @@
         "scope": {
           "scope_id": "scope_1371"
         },
-        "allocation_usd": "145.00"
+        "allocation_usd": "145"
       }
     ],
     "decision_metrics": [
@@ -261,10 +261,10 @@
         "scope": {
           "scope_id": "scope_1371"
         },
-        "allocation_usd": "145.00"
+        "allocation_usd": "145"
       }
     ],
-    "unallocated_budget_usd": "0.00",
+    "unallocated_budget_usd": "0",
     "decision_metrics_json": [
       {
         "ad_variant_id": "ad_196",
@@ -495,18 +495,21 @@
         "detail": "Video segment 00:08–00:10 has 66 CTA clicks; supports a controlled opening-position test, not a claim about scene meaning."
       }
     ],
-    "rationale": "Funded ad_197 in scope_1371 for $145.00. Candidate review: selected: confirmed outcome, passing secondary constraint, and supported primary metric. The plan optimizes cost_per_outcome for four_distinct_lines_active_and_ports_complete, applies the number_transfer_failure_rate <= 10% constraint, allocates $145.00, and leaves $0.00 unallocated.",
+    "rationale": "Funded ad_197 in scope_1371 for $145. Candidate review: selected for $145: confirmed cost_per_outcome ranking value 23.06769230769230769230769231; eligible but not selected because the request budget is exhausted. The plan optimizes cost_per_outcome for four_distinct_lines_active_and_ports_complete, applies the number_transfer_failure_rate <= 10% constraint, allocates $145, and leaves $0 unallocated.",
     "_trace": {
       "interpretation": {
         "minimum_confirmed_outcomes": null,
         "requires_full_block": false,
         "max_placements": null,
         "project_block_outcomes": false,
+        "full_block_amount_usd": null,
+        "full_block_evidence": null,
         "unit_value_by_ad": {},
         "interpretation_evidence": {}
       },
       "candidate_reasons": {
-        "ad_197@scope_1371": "selected: confirmed outcome, passing secondary constraint, and supported primary metric"
+        "ad_197@scope_1371": "selected for $145: confirmed cost_per_outcome ranking value 23.06769230769230769230769231",
+        "ad_196@scope_1371": "eligible but not selected because the request budget is exhausted"
       },
       "candidate_delivery_ids": {
         "ad_196@scope_1371": [
@@ -515,6 +518,30 @@
         "ad_197@scope_1371": [
           "delivery_2361"
         ]
+      },
+      "candidate_metrics": {
+        "ad_196@scope_1371": {
+          "primary_value": "31.56631578947368421052631579",
+          "primary_status": "confirmed",
+          "allocation_value": "31.56631578947368421052631579",
+          "allocation_value_status": "confirmed",
+          "full_block_amount_usd": null,
+          "full_block_source_id": null,
+          "full_block_issue": null,
+          "projected_outcomes": null,
+          "projected_net_value": null
+        },
+        "ad_197@scope_1371": {
+          "primary_value": "23.06769230769230769230769231",
+          "primary_status": "confirmed",
+          "allocation_value": "23.06769230769230769230769231",
+          "allocation_value_status": "confirmed",
+          "full_block_amount_usd": null,
+          "full_block_source_id": null,
+          "full_block_issue": null,
+          "projected_outcomes": null,
+          "projected_net_value": null
+        }
       },
       "media_analysis": {
         "ad_197": {

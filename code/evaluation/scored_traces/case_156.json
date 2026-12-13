@@ -29,14 +29,14 @@
         "scope": {
           "scope_id": "scope_725"
         },
-        "allocation_usd": "62.00"
+        "allocation_usd": "62.0"
       },
       {
         "ad_variant_id": "ad_11",
         "scope": {
           "scope_id": "scope_726"
         },
-        "allocation_usd": "35.00"
+        "allocation_usd": "35.0"
       }
     ],
     "decision_metrics": [
@@ -51,7 +51,7 @@
           "delivery_1417"
         ],
         "primary": {
-          "name": "confirmed_outcomes",
+          "name": "max_confirmed_outcomes",
           "value": "187.00",
           "unit": "count",
           "status": "confirmed"
@@ -79,7 +79,7 @@
           "delivery_1418"
         ],
         "primary": {
-          "name": "confirmed_outcomes",
+          "name": "max_confirmed_outcomes",
           "value": "121.00",
           "unit": "count",
           "status": "confirmed"
@@ -107,7 +107,7 @@
           "delivery_1419"
         ],
         "primary": {
-          "name": "confirmed_outcomes",
+          "name": "max_confirmed_outcomes",
           "value": "88.00",
           "unit": "count",
           "status": "confirmed"
@@ -193,17 +193,17 @@
         "scope": {
           "scope_id": "scope_725"
         },
-        "allocation_usd": "62.00"
+        "allocation_usd": "62.0"
       },
       {
         "ad_variant_id": "ad_11",
         "scope": {
           "scope_id": "scope_726"
         },
-        "allocation_usd": "35.00"
+        "allocation_usd": "35.0"
       }
     ],
-    "unallocated_budget_usd": "28.00",
+    "unallocated_budget_usd": "28.0",
     "decision_metrics_json": [
       {
         "ad_variant_id": "ad_09",
@@ -216,7 +216,7 @@
           "delivery_1417"
         ],
         "primary": {
-          "name": "confirmed_outcomes",
+          "name": "max_confirmed_outcomes",
           "value": "187.00",
           "unit": "count",
           "status": "confirmed"
@@ -244,7 +244,7 @@
           "delivery_1418"
         ],
         "primary": {
-          "name": "confirmed_outcomes",
+          "name": "max_confirmed_outcomes",
           "value": "121.00",
           "unit": "count",
           "status": "confirmed"
@@ -272,7 +272,7 @@
           "delivery_1419"
         ],
         "primary": {
-          "name": "confirmed_outcomes",
+          "name": "max_confirmed_outcomes",
           "value": "88.00",
           "unit": "count",
           "status": "confirmed"
@@ -350,20 +350,22 @@
         "detail": "Latest late_gift_fulfillment_rate record for ad_11 in scope_726; counts=22/638, status=confirmed."
       }
     ],
-    "rationale": "Funded ad_09 in scope_725 for $62.00, ad_11 in scope_726 for $35.00. Candidate review: selected: confirmed outcome, passing secondary constraint, and supported primary metric; no remaining budget under the applicable scope/ad caps. The plan optimizes max_confirmed_outcomes for net_fulfilled_featured_apple_unit, applies the late_gift_fulfillment_rate <= 6% constraint, allocates $97.00, and leaves $28.00 unallocated.",
+    "rationale": "Funded ad_09 in scope_725 for $62.0, ad_11 in scope_726 for $35.0. Candidate review: selected for $62.0: confirmed max_confirmed_outcomes ranking value 187; eligible but unable to receive funding because the applicable scope or ad cap is exhausted; selected for $35.0: confirmed max_confirmed_outcomes ranking value 88. The plan optimizes max_confirmed_outcomes for net_fulfilled_featured_apple_unit, applies the late_gift_fulfillment_rate <= 6% constraint, allocates $97.0, and leaves $28.0 unallocated.",
     "_trace": {
       "interpretation": {
         "minimum_confirmed_outcomes": null,
         "requires_full_block": false,
         "max_placements": null,
         "project_block_outcomes": false,
+        "full_block_amount_usd": null,
+        "full_block_evidence": null,
         "unit_value_by_ad": {},
         "interpretation_evidence": {}
       },
       "candidate_reasons": {
-        "ad_09@scope_725": "selected: confirmed outcome, passing secondary constraint, and supported primary metric",
-        "ad_11@scope_725": "no remaining budget under the applicable scope/ad caps",
-        "ad_11@scope_726": "selected: confirmed outcome, passing secondary constraint, and supported primary metric"
+        "ad_09@scope_725": "selected for $62.0: confirmed max_confirmed_outcomes ranking value 187",
+        "ad_11@scope_725": "eligible but unable to receive funding because the applicable scope or ad cap is exhausted",
+        "ad_11@scope_726": "selected for $35.0: confirmed max_confirmed_outcomes ranking value 88"
       },
       "candidate_delivery_ids": {
         "ad_09@scope_725": [
@@ -375,6 +377,41 @@
         "ad_11@scope_726": [
           "delivery_1419"
         ]
+      },
+      "candidate_metrics": {
+        "ad_09@scope_725": {
+          "primary_value": "187",
+          "primary_status": "confirmed",
+          "allocation_value": "187",
+          "allocation_value_status": "confirmed",
+          "full_block_amount_usd": null,
+          "full_block_source_id": null,
+          "full_block_issue": null,
+          "projected_outcomes": null,
+          "projected_net_value": null
+        },
+        "ad_11@scope_725": {
+          "primary_value": "121",
+          "primary_status": "confirmed",
+          "allocation_value": "121",
+          "allocation_value_status": "confirmed",
+          "full_block_amount_usd": null,
+          "full_block_source_id": null,
+          "full_block_issue": null,
+          "projected_outcomes": null,
+          "projected_net_value": null
+        },
+        "ad_11@scope_726": {
+          "primary_value": "88",
+          "primary_status": "confirmed",
+          "allocation_value": "88",
+          "allocation_value_status": "confirmed",
+          "full_block_amount_usd": null,
+          "full_block_source_id": null,
+          "full_block_issue": null,
+          "projected_outcomes": null,
+          "projected_net_value": null
+        }
       },
       "media_analysis": {},
       "llm_usage": {

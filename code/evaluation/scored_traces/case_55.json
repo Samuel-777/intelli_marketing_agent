@@ -29,7 +29,7 @@
         "scope": {
           "scope_id": "scope_338"
         },
-        "allocation_usd": "60.00"
+        "allocation_usd": "60.0"
       }
     ],
     "decision_metrics": [
@@ -163,10 +163,10 @@
         "scope": {
           "scope_id": "scope_338"
         },
-        "allocation_usd": "60.00"
+        "allocation_usd": "60.0"
       }
     ],
-    "unallocated_budget_usd": "60.00",
+    "unallocated_budget_usd": "60.0",
     "decision_metrics_json": [
       {
         "ad_variant_id": "ad_46",
@@ -299,19 +299,21 @@
         "detail": "Latest failed_guide_delivery_rate record for ad_47 in scope_338; counts=30/565, status=confirmed."
       }
     ],
-    "rationale": "Funded ad_47 in scope_338 for $60.00. Candidate review: primary metric is unavailable; selected: confirmed outcome, passing secondary constraint, and supported primary metric. The plan optimizes cost_per_outcome for unique_confirmed_ai_factory_guide_download, applies the failed_guide_delivery_rate <= 8% constraint, allocates $60.00, and leaves $60.00 unallocated.",
+    "rationale": "Funded ad_47 in scope_338 for $60.0. Candidate review: no confirmed qualifying outcomes; selected for $60.0: confirmed cost_per_outcome ranking value 5.2825. The plan optimizes cost_per_outcome for unique_confirmed_ai_factory_guide_download, applies the failed_guide_delivery_rate <= 8% constraint, allocates $60.0, and leaves $60.0 unallocated.",
     "_trace": {
       "interpretation": {
         "minimum_confirmed_outcomes": null,
         "requires_full_block": false,
         "max_placements": null,
         "project_block_outcomes": false,
+        "full_block_amount_usd": null,
+        "full_block_evidence": null,
         "unit_value_by_ad": {},
         "interpretation_evidence": {}
       },
       "candidate_reasons": {
-        "ad_46@scope_338": "primary metric is unavailable",
-        "ad_47@scope_338": "selected: confirmed outcome, passing secondary constraint, and supported primary metric"
+        "ad_46@scope_338": "no confirmed qualifying outcomes",
+        "ad_47@scope_338": "selected for $60.0: confirmed cost_per_outcome ranking value 5.2825"
       },
       "candidate_delivery_ids": {
         "ad_46@scope_338": [
@@ -320,6 +322,30 @@
         "ad_47@scope_338": [
           "delivery_829"
         ]
+      },
+      "candidate_metrics": {
+        "ad_46@scope_338": {
+          "primary_value": null,
+          "primary_status": "unavailable",
+          "allocation_value": null,
+          "allocation_value_status": "unavailable",
+          "full_block_amount_usd": null,
+          "full_block_source_id": null,
+          "full_block_issue": null,
+          "projected_outcomes": null,
+          "projected_net_value": null
+        },
+        "ad_47@scope_338": {
+          "primary_value": "5.2825",
+          "primary_status": "confirmed",
+          "allocation_value": "5.2825",
+          "allocation_value_status": "confirmed",
+          "full_block_amount_usd": null,
+          "full_block_source_id": null,
+          "full_block_issue": null,
+          "projected_outcomes": null,
+          "projected_net_value": null
+        }
       },
       "media_analysis": {
         "ad_47": {

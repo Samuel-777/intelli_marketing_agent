@@ -29,7 +29,7 @@
         "scope": {
           "scope_id": "scope_1441"
         },
-        "allocation_usd": "125.00"
+        "allocation_usd": "125"
       }
     ],
     "decision_metrics": [
@@ -44,9 +44,9 @@
           "delivery_2449"
         ],
         "primary": {
-          "name": "net_value_per_historical_ad_dollar",
-          "value": "2.42",
-          "unit": "USD per USD",
+          "name": "net_value",
+          "value": "3058.44",
+          "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
@@ -72,9 +72,9 @@
           "delivery_2450"
         ],
         "primary": {
-          "name": "net_value_per_historical_ad_dollar",
-          "value": "2.80",
-          "unit": "USD per USD",
+          "name": "net_value",
+          "value": "3538.44",
+          "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
@@ -103,7 +103,7 @@
     },
     {
       "source_id": "case_532",
-      "detail": "Request objective=net_value; budget=125; cutoff=2026-12-16; secondary constraint=late_gift_fulfillment_rate <= 6. Interpreted signed unit value for ad_09 from request text: The signed contribution terms published and effective on 2026-12-15 are $18 per qualifying unit for ad_09 and $25 for ad_11. Interpreted signed unit value for ad_11 from request text: The signed contribution terms published and effective on 2026-12-15 are $18 per qualifying unit for ad_09 and $25 for ad_11."
+      "detail": "Request objective=net_value; budget=125; cutoff=2026-12-16; secondary constraint=late_gift_fulfillment_rate <= 6. Interpreted signed unit value for ad_09 from request text: The signed contribution terms published and effective on 2026-12-15 are $18 per qualifying unit for ad_09 and $25 for ad_11. Interpreted signed unit value for ad_11 from request text: The signed contribution terms published and effective on 2026-12-15 are $18 per qualifying unit for ad_09 and $25 for ad_11. Interpreted full-block amount $125 from request text: $125 block."
     },
     {
       "source_id": "delivery_2449",
@@ -138,10 +138,10 @@
         "scope": {
           "scope_id": "scope_1441"
         },
-        "allocation_usd": "125.00"
+        "allocation_usd": "125"
       }
     ],
-    "unallocated_budget_usd": "0.00",
+    "unallocated_budget_usd": "0",
     "decision_metrics_json": [
       {
         "ad_variant_id": "ad_09",
@@ -154,9 +154,9 @@
           "delivery_2449"
         ],
         "primary": {
-          "name": "net_value_per_historical_ad_dollar",
-          "value": "2.42",
-          "unit": "USD per USD",
+          "name": "net_value",
+          "value": "3058.44",
+          "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
@@ -182,9 +182,9 @@
           "delivery_2450"
         ],
         "primary": {
-          "name": "net_value_per_historical_ad_dollar",
-          "value": "2.80",
-          "unit": "USD per USD",
+          "name": "net_value",
+          "value": "3538.44",
+          "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
@@ -213,7 +213,7 @@
       },
       {
         "source_id": "case_532",
-        "detail": "Request objective=net_value; budget=125; cutoff=2026-12-16; secondary constraint=late_gift_fulfillment_rate <= 6. Interpreted signed unit value for ad_09 from request text: The signed contribution terms published and effective on 2026-12-15 are $18 per qualifying unit for ad_09 and $25 for ad_11. Interpreted signed unit value for ad_11 from request text: The signed contribution terms published and effective on 2026-12-15 are $18 per qualifying unit for ad_09 and $25 for ad_11."
+        "detail": "Request objective=net_value; budget=125; cutoff=2026-12-16; secondary constraint=late_gift_fulfillment_rate <= 6. Interpreted signed unit value for ad_09 from request text: The signed contribution terms published and effective on 2026-12-15 are $18 per qualifying unit for ad_09 and $25 for ad_11. Interpreted signed unit value for ad_11 from request text: The signed contribution terms published and effective on 2026-12-15 are $18 per qualifying unit for ad_09 and $25 for ad_11. Interpreted full-block amount $125 from request text: $125 block."
       },
       {
         "source_id": "delivery_2449",
@@ -240,13 +240,15 @@
         "detail": "Latest late_gift_fulfillment_rate record for ad_11 in scope_1441; counts=24/624, status=confirmed."
       }
     ],
-    "rationale": "Funded ad_11 in scope_1441 for $125.00. Candidate review: selected: confirmed outcome, passing secondary constraint, and supported primary metric. The plan optimizes net_value for net_fulfilled_featured_apple_unit, applies the late_gift_fulfillment_rate <= 6% constraint, allocates $125.00, and leaves $0.00 unallocated.",
+    "rationale": "Funded ad_11 in scope_1441 for $125. Candidate review: selected for $125: confirmed net_value ranking value 3538.44; eligible but not selected because the request budget is exhausted. The plan optimizes net_value for net_fulfilled_featured_apple_unit, applies the late_gift_fulfillment_rate <= 6% constraint, allocates $125, and leaves $0 unallocated.",
     "_trace": {
       "interpretation": {
         "minimum_confirmed_outcomes": null,
-        "requires_full_block": false,
+        "requires_full_block": true,
         "max_placements": null,
         "project_block_outcomes": false,
+        "full_block_amount_usd": "125",
+        "full_block_evidence": "$125 block",
         "unit_value_by_ad": {
           "ad_09": "18",
           "ad_11": "25"
@@ -257,7 +259,8 @@
         }
       },
       "candidate_reasons": {
-        "ad_11@scope_1441": "selected: confirmed outcome, passing secondary constraint, and supported primary metric"
+        "ad_11@scope_1441": "selected for $125: confirmed net_value ranking value 3538.44",
+        "ad_09@scope_1441": "eligible but not selected because the request budget is exhausted"
       },
       "candidate_delivery_ids": {
         "ad_09@scope_1441": [
@@ -266,6 +269,30 @@
         "ad_11@scope_1441": [
           "delivery_2450"
         ]
+      },
+      "candidate_metrics": {
+        "ad_09@scope_1441": {
+          "primary_value": "3058.44",
+          "primary_status": "confirmed",
+          "allocation_value": "3058.44",
+          "allocation_value_status": "confirmed",
+          "full_block_amount_usd": "125",
+          "full_block_source_id": "case_532",
+          "full_block_issue": null,
+          "projected_outcomes": null,
+          "projected_net_value": null
+        },
+        "ad_11@scope_1441": {
+          "primary_value": "3538.44",
+          "primary_status": "confirmed",
+          "allocation_value": "3538.44",
+          "allocation_value_status": "confirmed",
+          "full_block_amount_usd": "125",
+          "full_block_source_id": "case_532",
+          "full_block_issue": null,
+          "projected_outcomes": null,
+          "projected_net_value": null
+        }
       },
       "media_analysis": {},
       "llm_usage": {

@@ -29,7 +29,7 @@
         "scope": {
           "scope_id": "scope_1106"
         },
-        "allocation_usd": "160.00"
+        "allocation_usd": "160"
       }
     ],
     "decision_metrics": [
@@ -261,10 +261,10 @@
         "scope": {
           "scope_id": "scope_1106"
         },
-        "allocation_usd": "160.00"
+        "allocation_usd": "160"
       }
     ],
-    "unallocated_budget_usd": "0.00",
+    "unallocated_budget_usd": "0",
     "decision_metrics_json": [
       {
         "ad_variant_id": "ad_208",
@@ -495,18 +495,21 @@
         "detail": "Video segment 00:01–00:02 has 79 CTA clicks; supports a controlled opening-position test, not a claim about scene meaning."
       }
     ],
-    "rationale": "Funded ad_208 in scope_1106 for $160.00. Candidate review: selected: confirmed outcome, passing secondary constraint, and supported primary metric. The plan optimizes cost_per_outcome for retained_order_with_featured_creme_bar, applies the featured_bar_substitution_rate <= 10% constraint, allocates $160.00, and leaves $0.00 unallocated.",
+    "rationale": "Funded ad_208 in scope_1106 for $160. Candidate review: selected for $160: confirmed cost_per_outcome ranking value 7.836039603960396039603960396; eligible but not selected because the request budget is exhausted. The plan optimizes cost_per_outcome for retained_order_with_featured_creme_bar, applies the featured_bar_substitution_rate <= 10% constraint, allocates $160, and leaves $0 unallocated.",
     "_trace": {
       "interpretation": {
         "minimum_confirmed_outcomes": null,
         "requires_full_block": false,
         "max_placements": null,
         "project_block_outcomes": false,
+        "full_block_amount_usd": null,
+        "full_block_evidence": null,
         "unit_value_by_ad": {},
         "interpretation_evidence": {}
       },
       "candidate_reasons": {
-        "ad_208@scope_1106": "selected: confirmed outcome, passing secondary constraint, and supported primary metric"
+        "ad_208@scope_1106": "selected for $160: confirmed cost_per_outcome ranking value 7.836039603960396039603960396",
+        "ad_209@scope_1106": "eligible but not selected because the request budget is exhausted"
       },
       "candidate_delivery_ids": {
         "ad_208@scope_1106": [
@@ -515,6 +518,30 @@
         "ad_209@scope_1106": [
           "delivery_1996"
         ]
+      },
+      "candidate_metrics": {
+        "ad_208@scope_1106": {
+          "primary_value": "7.836039603960396039603960396",
+          "primary_status": "confirmed",
+          "allocation_value": "7.836039603960396039603960396",
+          "allocation_value_status": "confirmed",
+          "full_block_amount_usd": null,
+          "full_block_source_id": null,
+          "full_block_issue": null,
+          "projected_outcomes": null,
+          "projected_net_value": null
+        },
+        "ad_209@scope_1106": {
+          "primary_value": "10.55253333333333333333333333",
+          "primary_status": "confirmed",
+          "allocation_value": "10.55253333333333333333333333",
+          "allocation_value_status": "confirmed",
+          "full_block_amount_usd": null,
+          "full_block_source_id": null,
+          "full_block_issue": null,
+          "projected_outcomes": null,
+          "projected_net_value": null
+        }
       },
       "media_analysis": {
         "ad_208": {

@@ -29,7 +29,7 @@
         "scope": {
           "scope_id": "scope_534"
         },
-        "allocation_usd": "72.00"
+        "allocation_usd": "72.0"
       }
     ],
     "decision_metrics": [
@@ -163,10 +163,10 @@
         "scope": {
           "scope_id": "scope_534"
         },
-        "allocation_usd": "72.00"
+        "allocation_usd": "72.0"
       }
     ],
-    "unallocated_budget_usd": "73.00",
+    "unallocated_budget_usd": "73.0",
     "decision_metrics_json": [
       {
         "ad_variant_id": "ad_113",
@@ -299,19 +299,21 @@
         "detail": "Latest post_publish_verification_failure_rate record for ad_114 in scope_534; counts=24/321, status=confirmed."
       }
     ],
-    "rationale": "Funded ad_114 in scope_534 for $72.00. Candidate review: qualifying outcomes are pending; selected: confirmed outcome, passing secondary constraint, and supported primary metric. The plan optimizes cost_per_outcome for verified_first_published_working_project, applies the post_publish_verification_failure_rate <= 10% constraint, allocates $72.00, and leaves $73.00 unallocated.",
+    "rationale": "Funded ad_114 in scope_534 for $72.0. Candidate review: qualifying outcome evidence is pending; selected for $72.0: confirmed cost_per_outcome ranking value 8.37. The plan optimizes cost_per_outcome for verified_first_published_working_project, applies the post_publish_verification_failure_rate <= 10% constraint, allocates $72.0, and leaves $73.0 unallocated.",
     "_trace": {
       "interpretation": {
         "minimum_confirmed_outcomes": null,
         "requires_full_block": false,
         "max_placements": null,
         "project_block_outcomes": false,
+        "full_block_amount_usd": null,
+        "full_block_evidence": null,
         "unit_value_by_ad": {},
         "interpretation_evidence": {}
       },
       "candidate_reasons": {
-        "ad_113@scope_534": "qualifying outcomes are pending",
-        "ad_114@scope_534": "selected: confirmed outcome, passing secondary constraint, and supported primary metric"
+        "ad_113@scope_534": "qualifying outcome evidence is pending",
+        "ad_114@scope_534": "selected for $72.0: confirmed cost_per_outcome ranking value 8.37"
       },
       "candidate_delivery_ids": {
         "ad_113@scope_534": [
@@ -320,6 +322,30 @@
         "ad_114@scope_534": [
           "delivery_1128"
         ]
+      },
+      "candidate_metrics": {
+        "ad_113@scope_534": {
+          "primary_value": null,
+          "primary_status": "pending",
+          "allocation_value": null,
+          "allocation_value_status": "pending",
+          "full_block_amount_usd": null,
+          "full_block_source_id": null,
+          "full_block_issue": null,
+          "projected_outcomes": null,
+          "projected_net_value": null
+        },
+        "ad_114@scope_534": {
+          "primary_value": "8.37",
+          "primary_status": "confirmed",
+          "allocation_value": "8.37",
+          "allocation_value_status": "confirmed",
+          "full_block_amount_usd": null,
+          "full_block_source_id": null,
+          "full_block_issue": null,
+          "projected_outcomes": null,
+          "projected_net_value": null
+        }
       },
       "media_analysis": {
         "ad_114": {

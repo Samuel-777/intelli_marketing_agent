@@ -29,7 +29,7 @@
         "scope": {
           "scope_id": "scope_185"
         },
-        "allocation_usd": "145.00"
+        "allocation_usd": "145"
       }
     ],
     "decision_metrics": [
@@ -231,10 +231,10 @@
         "scope": {
           "scope_id": "scope_185"
         },
-        "allocation_usd": "145.00"
+        "allocation_usd": "145"
       }
     ],
-    "unallocated_budget_usd": "0.00",
+    "unallocated_budget_usd": "0",
     "decision_metrics_json": [
       {
         "ad_variant_id": "ad_166",
@@ -426,18 +426,21 @@
         "detail": "Latest stock_related_cancellation_rate record for ad_166 in scope_185; counts=42/636, status=confirmed."
       }
     ],
-    "rationale": "Funded ad_166 in scope_185 for $145.00. Candidate review: selected: confirmed outcome, passing secondary constraint, and supported primary metric. The plan optimizes cost_per_outcome for fulfilled_featured_multipack_order, applies the stock_related_cancellation_rate <= 8% constraint, allocates $145.00, and leaves $0.00 unallocated.",
+    "rationale": "Funded ad_166 in scope_185 for $145. Candidate review: selected for $145: confirmed cost_per_outcome ranking value 4.238695652173913043478260870; eligible but not selected because the request budget is exhausted. The plan optimizes cost_per_outcome for fulfilled_featured_multipack_order, applies the stock_related_cancellation_rate <= 8% constraint, allocates $145, and leaves $0 unallocated.",
     "_trace": {
       "interpretation": {
         "minimum_confirmed_outcomes": null,
         "requires_full_block": false,
         "max_placements": null,
         "project_block_outcomes": false,
+        "full_block_amount_usd": null,
+        "full_block_evidence": null,
         "unit_value_by_ad": {},
         "interpretation_evidence": {}
       },
       "candidate_reasons": {
-        "ad_166@scope_185": "selected: confirmed outcome, passing secondary constraint, and supported primary metric"
+        "ad_166@scope_185": "selected for $145: confirmed cost_per_outcome ranking value 4.238695652173913043478260870",
+        "ad_67@scope_185": "eligible but not selected because the request budget is exhausted"
       },
       "candidate_delivery_ids": {
         "ad_166@scope_185": [
@@ -446,6 +449,30 @@
         "ad_67@scope_185": [
           "delivery_611"
         ]
+      },
+      "candidate_metrics": {
+        "ad_166@scope_185": {
+          "primary_value": "4.238695652173913043478260870",
+          "primary_status": "confirmed",
+          "allocation_value": "4.238695652173913043478260870",
+          "allocation_value_status": "confirmed",
+          "full_block_amount_usd": null,
+          "full_block_source_id": null,
+          "full_block_issue": null,
+          "projected_outcomes": null,
+          "projected_net_value": null
+        },
+        "ad_67@scope_185": {
+          "primary_value": "6.963571428571428571428571429",
+          "primary_status": "confirmed",
+          "allocation_value": "6.963571428571428571428571429",
+          "allocation_value_status": "confirmed",
+          "full_block_amount_usd": null,
+          "full_block_source_id": null,
+          "full_block_issue": null,
+          "projected_outcomes": null,
+          "projected_net_value": null
+        }
       },
       "media_analysis": {},
       "llm_usage": {

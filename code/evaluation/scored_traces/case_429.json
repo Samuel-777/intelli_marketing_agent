@@ -231,6 +231,8 @@
         "requires_full_block": false,
         "max_placements": null,
         "project_block_outcomes": false,
+        "full_block_amount_usd": null,
+        "full_block_evidence": null,
         "unit_value_by_ad": {},
         "interpretation_evidence": {}
       },
@@ -245,6 +247,30 @@
         "ad_108@scope_548": [
           "delivery_1149"
         ]
+      },
+      "candidate_metrics": {
+        "ad_107@scope_548": {
+          "primary_value": "4.172608695652173913043478261",
+          "primary_status": "confirmed",
+          "allocation_value": "4.172608695652173913043478261",
+          "allocation_value_status": "confirmed",
+          "full_block_amount_usd": null,
+          "full_block_source_id": null,
+          "full_block_issue": null,
+          "projected_outcomes": null,
+          "projected_net_value": null
+        },
+        "ad_108@scope_548": {
+          "primary_value": "5.645294117647058823529411765",
+          "primary_status": "confirmed",
+          "allocation_value": "5.645294117647058823529411765",
+          "allocation_value_status": "confirmed",
+          "full_block_amount_usd": null,
+          "full_block_source_id": null,
+          "full_block_issue": null,
+          "projected_outcomes": null,
+          "projected_net_value": null
+        }
       },
       "media_analysis": {},
       "llm_usage": {

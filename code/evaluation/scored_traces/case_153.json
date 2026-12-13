@@ -29,14 +29,14 @@
         "scope": {
           "scope_id": "scope_309"
         },
-        "allocation_usd": "80.00"
+        "allocation_usd": "80.0"
       },
       {
         "ad_variant_id": "ad_55",
         "scope": {
           "scope_id": "scope_310"
         },
-        "allocation_usd": "73.00"
+        "allocation_usd": "73.0"
       }
     ],
     "decision_metrics": [
@@ -189,17 +189,17 @@
         "scope": {
           "scope_id": "scope_309"
         },
-        "allocation_usd": "80.00"
+        "allocation_usd": "80.0"
       },
       {
         "ad_variant_id": "ad_55",
         "scope": {
           "scope_id": "scope_310"
         },
-        "allocation_usd": "73.00"
+        "allocation_usd": "73.0"
       }
     ],
-    "unallocated_budget_usd": "43.00",
+    "unallocated_budget_usd": "43.0",
     "decision_metrics_json": [
       {
         "ad_variant_id": "ad_54",
@@ -342,20 +342,22 @@
         "detail": "Latest qualified_demo_no_show_rate record for ad_55 in scope_309; counts=14/60, status=confirmed."
       }
     ],
-    "rationale": "Funded ad_54 in scope_309 for $80.00, ad_55 in scope_310 for $73.00. Candidate review: secondary constraint is not established as passing; selected: confirmed outcome, passing secondary constraint, and supported primary metric. The plan optimizes cost_per_outcome for attended_qualified_token_spend_demo, applies the qualified_demo_no_show_rate <= 20% constraint, allocates $153.00, and leaves $43.00 unallocated.",
+    "rationale": "Funded ad_54 in scope_309 for $80.0, ad_55 in scope_310 for $73.0. Candidate review: secondary constraint is not established as passing; selected for $80.0: confirmed cost_per_outcome ranking value 4.08; selected for $73.0: confirmed cost_per_outcome ranking value 5.1. The plan optimizes cost_per_outcome for attended_qualified_token_spend_demo, applies the qualified_demo_no_show_rate <= 20% constraint, allocates $153.0, and leaves $43.0 unallocated.",
     "_trace": {
       "interpretation": {
         "minimum_confirmed_outcomes": null,
         "requires_full_block": false,
         "max_placements": null,
         "project_block_outcomes": false,
+        "full_block_amount_usd": null,
+        "full_block_evidence": null,
         "unit_value_by_ad": {},
         "interpretation_evidence": {}
       },
       "candidate_reasons": {
         "ad_55@scope_309": "secondary constraint is not established as passing",
-        "ad_54@scope_309": "selected: confirmed outcome, passing secondary constraint, and supported primary metric",
-        "ad_55@scope_310": "selected: confirmed outcome, passing secondary constraint, and supported primary metric"
+        "ad_54@scope_309": "selected for $80.0: confirmed cost_per_outcome ranking value 4.08",
+        "ad_55@scope_310": "selected for $73.0: confirmed cost_per_outcome ranking value 5.1"
       },
       "candidate_delivery_ids": {
         "ad_54@scope_309": [
@@ -367,6 +369,41 @@
         "ad_55@scope_310": [
           "delivery_784"
         ]
+      },
+      "candidate_metrics": {
+        "ad_54@scope_309": {
+          "primary_value": "4.08",
+          "primary_status": "confirmed",
+          "allocation_value": "4.08",
+          "allocation_value_status": "confirmed",
+          "full_block_amount_usd": null,
+          "full_block_source_id": null,
+          "full_block_issue": null,
+          "projected_outcomes": null,
+          "projected_net_value": null
+        },
+        "ad_55@scope_309": {
+          "primary_value": "3.1875",
+          "primary_status": "confirmed",
+          "allocation_value": "3.1875",
+          "allocation_value_status": "confirmed",
+          "full_block_amount_usd": null,
+          "full_block_source_id": null,
+          "full_block_issue": null,
+          "projected_outcomes": null,
+          "projected_net_value": null
+        },
+        "ad_55@scope_310": {
+          "primary_value": "5.1",
+          "primary_status": "confirmed",
+          "allocation_value": "5.1",
+          "allocation_value_status": "confirmed",
+          "full_block_amount_usd": null,
+          "full_block_source_id": null,
+          "full_block_issue": null,
+          "projected_outcomes": null,
+          "projected_net_value": null
+        }
       },
       "media_analysis": {},
       "llm_usage": {

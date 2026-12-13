@@ -29,7 +29,7 @@
         "scope": {
           "scope_id": "scope_133"
         },
-        "allocation_usd": "125.00"
+        "allocation_usd": "125"
       }
     ],
     "decision_metrics": [
@@ -44,7 +44,7 @@
           "delivery_532"
         ],
         "primary": {
-          "name": "confirmed_outcomes",
+          "name": "max_confirmed_outcomes",
           "value": "91.00",
           "unit": "count",
           "status": "confirmed"
@@ -72,7 +72,7 @@
           "delivery_533"
         ],
         "primary": {
-          "name": "confirmed_outcomes",
+          "name": "max_confirmed_outcomes",
           "value": "154.00",
           "unit": "count",
           "status": "confirmed"
@@ -231,10 +231,10 @@
         "scope": {
           "scope_id": "scope_133"
         },
-        "allocation_usd": "125.00"
+        "allocation_usd": "125"
       }
     ],
-    "unallocated_budget_usd": "0.00",
+    "unallocated_budget_usd": "0",
     "decision_metrics_json": [
       {
         "ad_variant_id": "ad_09",
@@ -247,7 +247,7 @@
           "delivery_532"
         ],
         "primary": {
-          "name": "confirmed_outcomes",
+          "name": "max_confirmed_outcomes",
           "value": "91.00",
           "unit": "count",
           "status": "confirmed"
@@ -275,7 +275,7 @@
           "delivery_533"
         ],
         "primary": {
-          "name": "confirmed_outcomes",
+          "name": "max_confirmed_outcomes",
           "value": "154.00",
           "unit": "count",
           "status": "confirmed"
@@ -426,19 +426,21 @@
         "detail": "Latest late_gift_fulfillment_rate record for ad_145 in scope_133; counts=None/None, status=pending."
       }
     ],
-    "rationale": "Funded ad_09 in scope_133 for $125.00. Candidate review: secondary evidence is pending; selected: confirmed outcome, passing secondary constraint, and supported primary metric. The plan optimizes max_confirmed_outcomes for net_fulfilled_featured_apple_unit, applies the late_gift_fulfillment_rate <= 6% constraint, allocates $125.00, and leaves $0.00 unallocated.",
+    "rationale": "Funded ad_09 in scope_133 for $125. Candidate review: secondary evidence is pending; selected for $125: confirmed max_confirmed_outcomes ranking value 91. The plan optimizes max_confirmed_outcomes for net_fulfilled_featured_apple_unit, applies the late_gift_fulfillment_rate <= 6% constraint, allocates $125, and leaves $0 unallocated.",
     "_trace": {
       "interpretation": {
         "minimum_confirmed_outcomes": null,
         "requires_full_block": false,
         "max_placements": null,
         "project_block_outcomes": false,
+        "full_block_amount_usd": null,
+        "full_block_evidence": null,
         "unit_value_by_ad": {},
         "interpretation_evidence": {}
       },
       "candidate_reasons": {
         "ad_145@scope_133": "secondary evidence is pending",
-        "ad_09@scope_133": "selected: confirmed outcome, passing secondary constraint, and supported primary metric"
+        "ad_09@scope_133": "selected for $125: confirmed max_confirmed_outcomes ranking value 91"
       },
       "candidate_delivery_ids": {
         "ad_09@scope_133": [
@@ -447,6 +449,30 @@
         "ad_145@scope_133": [
           "delivery_533"
         ]
+      },
+      "candidate_metrics": {
+        "ad_09@scope_133": {
+          "primary_value": "91",
+          "primary_status": "confirmed",
+          "allocation_value": "91",
+          "allocation_value_status": "confirmed",
+          "full_block_amount_usd": null,
+          "full_block_source_id": null,
+          "full_block_issue": null,
+          "projected_outcomes": null,
+          "projected_net_value": null
+        },
+        "ad_145@scope_133": {
+          "primary_value": "154",
+          "primary_status": "confirmed",
+          "allocation_value": "154",
+          "allocation_value_status": "confirmed",
+          "full_block_amount_usd": null,
+          "full_block_source_id": null,
+          "full_block_issue": null,
+          "projected_outcomes": null,
+          "projected_net_value": null
+        }
       },
       "media_analysis": {},
       "llm_usage": {

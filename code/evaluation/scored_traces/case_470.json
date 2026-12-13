@@ -36,10 +36,10 @@
           "delivery_1173"
         ],
         "primary": {
-          "name": "projected_net_value",
-          "value": "-35.25",
+          "name": "net_value",
+          "value": "-232.47",
           "unit": "USD",
-          "status": "projected"
+          "status": "confirmed"
         },
         "secondary": {
           "name": "paid_pickup_cancellation_rate",
@@ -52,8 +52,13 @@
           "numerator": 54,
           "denominator": 873
         },
-        "projected_outcomes": 19,
-        "projection_block_usd": "135.0"
+        "projection": {
+          "status": "projected",
+          "block_amount_usd": "135.00",
+          "source_id": "ad-limit_740",
+          "projected_outcomes": 19,
+          "projected_net_value_usd": "-35.25"
+        }
       },
       {
         "ad_variant_id": "ad_102",
@@ -66,10 +71,10 @@
           "delivery_1172"
         ],
         "primary": {
-          "name": "projected_net_value",
-          "value": "-44.00",
+          "name": "net_value",
+          "value": "-286.47",
           "unit": "USD",
-          "status": "projected"
+          "status": "confirmed"
         },
         "secondary": {
           "name": "paid_pickup_cancellation_rate",
@@ -82,8 +87,13 @@
           "numerator": 35,
           "denominator": 595
         },
-        "projected_outcomes": 14,
-        "projection_block_usd": "135.0"
+        "projection": {
+          "status": "projected",
+          "block_amount_usd": "135.00",
+          "source_id": "ad-limit_742",
+          "projected_outcomes": 14,
+          "projected_net_value_usd": "-44.00"
+        }
       }
     ],
     "comparisons": []
@@ -150,10 +160,10 @@
           "delivery_1173"
         ],
         "primary": {
-          "name": "projected_net_value",
-          "value": "-35.25",
+          "name": "net_value",
+          "value": "-232.47",
           "unit": "USD",
-          "status": "projected"
+          "status": "confirmed"
         },
         "secondary": {
           "name": "paid_pickup_cancellation_rate",
@@ -166,8 +176,13 @@
           "numerator": 54,
           "denominator": 873
         },
-        "projected_outcomes": 19,
-        "projection_block_usd": "135.0"
+        "projection": {
+          "status": "projected",
+          "block_amount_usd": "135.00",
+          "source_id": "ad-limit_740",
+          "projected_outcomes": 19,
+          "projected_net_value_usd": "-35.25"
+        }
       },
       {
         "ad_variant_id": "ad_102",
@@ -180,10 +195,10 @@
           "delivery_1172"
         ],
         "primary": {
-          "name": "projected_net_value",
-          "value": "-44.00",
+          "name": "net_value",
+          "value": "-286.47",
           "unit": "USD",
-          "status": "projected"
+          "status": "confirmed"
         },
         "secondary": {
           "name": "paid_pickup_cancellation_rate",
@@ -196,8 +211,13 @@
           "numerator": 35,
           "denominator": 595
         },
-        "projected_outcomes": 14,
-        "projection_block_usd": "135.0"
+        "projection": {
+          "status": "projected",
+          "block_amount_usd": "135.00",
+          "source_id": "ad-limit_742",
+          "projected_outcomes": 14,
+          "projected_net_value_usd": "-44.00"
+        }
       }
     ],
     "creative_recommendations_json": [],
@@ -248,21 +268,23 @@
         "detail": "Latest paid_pickup_cancellation_rate record for ad_101 in scope_564; counts=54/873, status=confirmed."
       }
     ],
-    "rationale": "No placement met the evidence and constraint requirements for funding. Candidate review: net value per historical ad dollar is not positive. The plan optimizes net_value for fulfilled_paid_featured_tiramisu_drink_order, applies the paid_pickup_cancellation_rate <= 8% constraint, allocates $0, and leaves $135 unallocated.",
+    "rationale": "No placement met the evidence and constraint requirements for funding. Candidate review: net value is not positive. The plan optimizes net_value for fulfilled_paid_featured_tiramisu_drink_order, applies the paid_pickup_cancellation_rate <= 8% constraint, allocates $0, and leaves $135 unallocated.",
     "_trace": {
       "interpretation": {
         "minimum_confirmed_outcomes": null,
         "requires_full_block": true,
         "max_placements": 1,
         "project_block_outcomes": true,
+        "full_block_amount_usd": null,
+        "full_block_evidence": null,
         "unit_value_by_ad": {
           "__incentive__": "0.60"
         },
         "interpretation_evidence": {}
       },
       "candidate_reasons": {
-        "ad_101@scope_564": "net value per historical ad dollar is not positive",
-        "ad_102@scope_564": "net value per historical ad dollar is not positive"
+        "ad_101@scope_564": "net value is not positive",
+        "ad_102@scope_564": "net value is not positive"
       },
       "candidate_delivery_ids": {
         "ad_101@scope_564": [
@@ -271,6 +293,30 @@
         "ad_102@scope_564": [
           "delivery_1172"
         ]
+      },
+      "candidate_metrics": {
+        "ad_101@scope_564": {
+          "primary_value": "-232.47",
+          "primary_status": "confirmed",
+          "allocation_value": "-35.25",
+          "allocation_value_status": "projected",
+          "full_block_amount_usd": "135",
+          "full_block_source_id": "ad-limit_740",
+          "full_block_issue": null,
+          "projected_outcomes": 19,
+          "projected_net_value": "-35.25"
+        },
+        "ad_102@scope_564": {
+          "primary_value": "-286.47",
+          "primary_status": "confirmed",
+          "allocation_value": "-44.00",
+          "allocation_value_status": "projected",
+          "full_block_amount_usd": "135",
+          "full_block_source_id": "ad-limit_742",
+          "full_block_issue": null,
+          "projected_outcomes": 14,
+          "projected_net_value": "-44.00"
+        }
       },
       "media_analysis": {},
       "llm_usage": {

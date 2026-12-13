@@ -29,7 +29,7 @@
         "scope": {
           "scope_id": "scope_1229"
         },
-        "allocation_usd": "120.00"
+        "allocation_usd": "120"
       }
     ],
     "decision_metrics": [
@@ -257,10 +257,10 @@
         "scope": {
           "scope_id": "scope_1229"
         },
-        "allocation_usd": "120.00"
+        "allocation_usd": "120"
       }
     ],
-    "unallocated_budget_usd": "0.00",
+    "unallocated_budget_usd": "0",
     "decision_metrics_json": [
       {
         "ad_variant_id": "ad_212",
@@ -487,18 +487,21 @@
         "detail": "Latest kit_eligibility_rejection_rate record for ad_212 in scope_1229; counts=35/357, status=confirmed."
       }
     ],
-    "rationale": "Funded ad_213 in scope_1229 for $120.00. Candidate review: selected: confirmed outcome, passing secondary constraint, and supported primary metric. The plan optimizes cost_per_outcome for confirmed_eligible_kit_request, applies the kit_eligibility_rejection_rate <= 12% constraint, allocates $120.00, and leaves $0.00 unallocated.",
+    "rationale": "Funded ad_213 in scope_1229 for $120. Candidate review: selected for $120: confirmed cost_per_outcome ranking value 14.07; eligible but not selected because the request budget is exhausted. The plan optimizes cost_per_outcome for confirmed_eligible_kit_request, applies the kit_eligibility_rejection_rate <= 12% constraint, allocates $120, and leaves $0 unallocated.",
     "_trace": {
       "interpretation": {
         "minimum_confirmed_outcomes": null,
         "requires_full_block": false,
         "max_placements": null,
         "project_block_outcomes": false,
+        "full_block_amount_usd": null,
+        "full_block_evidence": null,
         "unit_value_by_ad": {},
         "interpretation_evidence": {}
       },
       "candidate_reasons": {
-        "ad_213@scope_1229": "selected: confirmed outcome, passing secondary constraint, and supported primary metric"
+        "ad_213@scope_1229": "selected for $120: confirmed cost_per_outcome ranking value 14.07",
+        "ad_212@scope_1229": "eligible but not selected because the request budget is exhausted"
       },
       "candidate_delivery_ids": {
         "ad_212@scope_1229": [
@@ -507,6 +510,30 @@
         "ad_213@scope_1229": [
           "delivery_2166"
         ]
+      },
+      "candidate_metrics": {
+        "ad_212@scope_1229": {
+          "primary_value": "19.15083333333333333333333333",
+          "primary_status": "confirmed",
+          "allocation_value": "19.15083333333333333333333333",
+          "allocation_value_status": "confirmed",
+          "full_block_amount_usd": null,
+          "full_block_source_id": null,
+          "full_block_issue": null,
+          "projected_outcomes": null,
+          "projected_net_value": null
+        },
+        "ad_213@scope_1229": {
+          "primary_value": "14.07",
+          "primary_status": "confirmed",
+          "allocation_value": "14.07",
+          "allocation_value_status": "confirmed",
+          "full_block_amount_usd": null,
+          "full_block_source_id": null,
+          "full_block_issue": null,
+          "projected_outcomes": null,
+          "projected_net_value": null
+        }
       },
       "media_analysis": {
         "ad_213": {

@@ -29,7 +29,7 @@
         "scope": {
           "scope_id": "scope_352"
         },
-        "allocation_usd": "160.00"
+        "allocation_usd": "160"
       }
     ],
     "decision_metrics": [
@@ -142,10 +142,10 @@
         "scope": {
           "scope_id": "scope_352"
         },
-        "allocation_usd": "160.00"
+        "allocation_usd": "160"
       }
     ],
-    "unallocated_budget_usd": "0.00",
+    "unallocated_budget_usd": "0",
     "decision_metrics_json": [
       {
         "ad_variant_id": "ad_127",
@@ -248,18 +248,21 @@
         "detail": "Latest featured_bar_substitution_rate record for ad_128 in scope_352; counts=6/74, status=confirmed."
       }
     ],
-    "rationale": "Funded ad_127 in scope_352 for $160.00. Candidate review: selected: confirmed outcome, passing secondary constraint, and supported primary metric. The plan optimizes cost_per_outcome for retained_order_with_featured_creme_bar, applies the featured_bar_substitution_rate <= 10% constraint, allocates $160.00, and leaves $0.00 unallocated.",
+    "rationale": "Funded ad_127 in scope_352 for $160. Candidate review: selected for $160: confirmed cost_per_outcome ranking value 3.525454545454545454545454545; eligible but not selected because the request budget is exhausted. The plan optimizes cost_per_outcome for retained_order_with_featured_creme_bar, applies the featured_bar_substitution_rate <= 10% constraint, allocates $160, and leaves $0 unallocated.",
     "_trace": {
       "interpretation": {
         "minimum_confirmed_outcomes": 11,
         "requires_full_block": false,
         "max_placements": null,
         "project_block_outcomes": false,
+        "full_block_amount_usd": null,
+        "full_block_evidence": null,
         "unit_value_by_ad": {},
         "interpretation_evidence": {}
       },
       "candidate_reasons": {
-        "ad_127@scope_352": "selected: confirmed outcome, passing secondary constraint, and supported primary metric"
+        "ad_127@scope_352": "selected for $160: confirmed cost_per_outcome ranking value 3.525454545454545454545454545",
+        "ad_128@scope_352": "eligible but not selected because the request budget is exhausted"
       },
       "candidate_delivery_ids": {
         "ad_127@scope_352": [
@@ -268,6 +271,30 @@
         "ad_128@scope_352": [
           "delivery_849"
         ]
+      },
+      "candidate_metrics": {
+        "ad_127@scope_352": {
+          "primary_value": "3.525454545454545454545454545",
+          "primary_status": "confirmed",
+          "allocation_value": "3.525454545454545454545454545",
+          "allocation_value_status": "confirmed",
+          "full_block_amount_usd": null,
+          "full_block_source_id": null,
+          "full_block_issue": null,
+          "projected_outcomes": null,
+          "projected_net_value": null
+        },
+        "ad_128@scope_352": {
+          "primary_value": "5.966153846153846153846153846",
+          "primary_status": "confirmed",
+          "allocation_value": "5.966153846153846153846153846",
+          "allocation_value_status": "confirmed",
+          "full_block_amount_usd": null,
+          "full_block_source_id": null,
+          "full_block_issue": null,
+          "projected_outcomes": null,
+          "projected_net_value": null
+        }
       },
       "media_analysis": {},
       "llm_usage": {

@@ -29,7 +29,7 @@
         "scope": {
           "scope_id": "scope_219"
         },
-        "allocation_usd": "140.00"
+        "allocation_usd": "140"
       }
     ],
     "decision_metrics": [
@@ -231,10 +231,10 @@
         "scope": {
           "scope_id": "scope_219"
         },
-        "allocation_usd": "140.00"
+        "allocation_usd": "140"
       }
     ],
-    "unallocated_budget_usd": "0.00",
+    "unallocated_budget_usd": "0",
     "decision_metrics_json": [
       {
         "ad_variant_id": "ad_107",
@@ -426,18 +426,21 @@
         "detail": "Latest live_mode_misrouting_rate record for ad_177 in scope_219; counts=6/510, status=confirmed."
       }
     ],
-    "rationale": "Funded ad_177 in scope_219 for $140.00. Candidate review: selected: confirmed outcome, passing secondary constraint, and supported primary metric. The plan optimizes cost_per_outcome for first_completed_assigned_test_mode_checkout, applies the live_mode_misrouting_rate <= 2% constraint, allocates $140.00, and leaves $0.00 unallocated.",
+    "rationale": "Funded ad_177 in scope_219 for $140. Candidate review: selected for $140: confirmed cost_per_outcome ranking value 4.105357142857142857142857143; eligible but not selected because the request budget is exhausted. The plan optimizes cost_per_outcome for first_completed_assigned_test_mode_checkout, applies the live_mode_misrouting_rate <= 2% constraint, allocates $140, and leaves $0 unallocated.",
     "_trace": {
       "interpretation": {
         "minimum_confirmed_outcomes": null,
         "requires_full_block": false,
         "max_placements": null,
         "project_block_outcomes": false,
+        "full_block_amount_usd": null,
+        "full_block_evidence": null,
         "unit_value_by_ad": {},
         "interpretation_evidence": {}
       },
       "candidate_reasons": {
-        "ad_177@scope_219": "selected: confirmed outcome, passing secondary constraint, and supported primary metric"
+        "ad_177@scope_219": "selected for $140: confirmed cost_per_outcome ranking value 4.105357142857142857142857143",
+        "ad_107@scope_219": "eligible but not selected because the request budget is exhausted"
       },
       "candidate_delivery_ids": {
         "ad_107@scope_219": [
@@ -446,6 +449,30 @@
         "ad_177@scope_219": [
           "delivery_664"
         ]
+      },
+      "candidate_metrics": {
+        "ad_107@scope_219": {
+          "primary_value": "8.210714285714285714285714286",
+          "primary_status": "confirmed",
+          "allocation_value": "8.210714285714285714285714286",
+          "allocation_value_status": "confirmed",
+          "full_block_amount_usd": null,
+          "full_block_source_id": null,
+          "full_block_issue": null,
+          "projected_outcomes": null,
+          "projected_net_value": null
+        },
+        "ad_177@scope_219": {
+          "primary_value": "4.105357142857142857142857143",
+          "primary_status": "confirmed",
+          "allocation_value": "4.105357142857142857142857143",
+          "allocation_value_status": "confirmed",
+          "full_block_amount_usd": null,
+          "full_block_source_id": null,
+          "full_block_issue": null,
+          "projected_outcomes": null,
+          "projected_net_value": null
+        }
       },
       "media_analysis": {},
       "llm_usage": {

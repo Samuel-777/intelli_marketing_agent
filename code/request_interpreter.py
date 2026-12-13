@@ -17,6 +17,18 @@ SUPPORTED_OBJECTIVES = {
 SUPPORTED_OPERATORS = {"<=", ">=", "<", ">"}
 _MONEY = re.compile(r"(?P<symbol>\$)\s*(?P<amount>\d+(?:,\d{3})*(?:\.\d+)?)")
 _AD_ID = re.compile(r"\b(?P<ad_id>ad_[A-Za-z0-9_-]+)\b", re.IGNORECASE)
+_BLOCK_AMOUNT_PATTERNS = (
+    re.compile(
+        r"(?P<amount>\$\s*\d+(?:,\d{3})*(?:\.\d+)?)\s*"
+        r"(?:(?:media|ad|booking)\s+)?(?:block|booking|reservation)\b",
+        re.IGNORECASE,
+    ),
+    re.compile(
+        r"\b(?:block|booking|reservation)\b.{0,40}?\b(?:at|for)\s*"
+        r"(?P<amount>\$\s*\d+(?:,\d{3})*(?:\.\d+)?)",
+        re.IGNORECASE,
+    ),
+)
 
 
 def _decimal(value: object, field: str, *, optional: bool = False) -> Optional[Decimal]:
@@ -102,12 +114,35 @@ class RequestInterpreter:
             flags=re.IGNORECASE,
         )
         minimum = int(minimum_match.group("count")) if minimum_match else None
+        block_matches = [
+            match
+            for pattern in _BLOCK_AMOUNT_PATTERNS
+            for match in pattern.finditer(question)
+        ]
+        block_amounts = {
+            Decimal(match.group("amount").replace("$", "").replace(",", "").strip())
+            for match in block_matches
+        }
+        full_block_amount = (
+            next(iter(block_amounts)) if len(block_amounts) == 1 else None
+        )
+        full_block_evidence = next(
+            (
+                match.group(0).strip()
+                for match in block_matches
+                if full_block_amount is not None
+                and Decimal(
+                    match.group("amount").replace("$", "").replace(",", "").strip()
+                ) == full_block_amount
+            ),
+            None,
+        )
         block_required = bool(re.search(
             r"\b(?:no\s+partial(?:\s+blocks?)?|complete\s+blocks?|"
             r"full[- ]budget\s+alternatives?)\b",
             question,
             flags=re.IGNORECASE,
-        ))
+        )) or full_block_amount is not None
         max_one = bool(re.search(
             r"\b(?:at\s+most\s+one|use\s+at\s+most\s+one|one\s+of\s+the\s+"
             r"(?:full[- ]budget\s+)?alternatives)\b",
@@ -199,6 +234,8 @@ class RequestInterpreter:
             requires_full_block=block_required,
             max_placements=max_placements,
             project_block_outcomes=project_block_outcomes,
+            full_block_amount_usd=full_block_amount,
+            full_block_evidence=full_block_evidence,
             requests_followup_test=requests_followup_test,
             unit_value_by_ad=unit_values,
             interpretation_evidence=unit_evidence,

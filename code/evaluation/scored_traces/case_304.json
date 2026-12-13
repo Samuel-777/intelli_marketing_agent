@@ -29,7 +29,7 @@
         "scope": {
           "scope_id": "scope_1227"
         },
-        "allocation_usd": "155.00"
+        "allocation_usd": "155"
       }
     ],
     "decision_metrics": [
@@ -44,9 +44,9 @@
           "delivery_2163"
         ],
         "primary": {
-          "name": "net_value_per_historical_ad_dollar",
-          "value": "7.93",
-          "unit": "USD per USD",
+          "name": "net_value",
+          "value": "3132.78",
+          "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
@@ -72,9 +72,9 @@
           "delivery_2164"
         ],
         "primary": {
-          "name": "net_value_per_historical_ad_dollar",
-          "value": "7.93",
-          "unit": "USD per USD",
+          "name": "net_value",
+          "value": "3132.78",
+          "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
@@ -138,10 +138,10 @@
         "scope": {
           "scope_id": "scope_1227"
         },
-        "allocation_usd": "155.00"
+        "allocation_usd": "155"
       }
     ],
-    "unallocated_budget_usd": "0.00",
+    "unallocated_budget_usd": "0",
     "decision_metrics_json": [
       {
         "ad_variant_id": "ad_123",
@@ -154,9 +154,9 @@
           "delivery_2163"
         ],
         "primary": {
-          "name": "net_value_per_historical_ad_dollar",
-          "value": "7.93",
-          "unit": "USD per USD",
+          "name": "net_value",
+          "value": "3132.78",
+          "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
@@ -182,9 +182,9 @@
           "delivery_2164"
         ],
         "primary": {
-          "name": "net_value_per_historical_ad_dollar",
-          "value": "7.93",
-          "unit": "USD per USD",
+          "name": "net_value",
+          "value": "3132.78",
+          "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
@@ -240,13 +240,15 @@
         "detail": "Latest coastal_collection_return_rate record for ad_124 in scope_1227; counts=15/310, status=confirmed."
       }
     ],
-    "rationale": "Funded ad_123 in scope_1227 for $155.00. Candidate review: selected: confirmed outcome, passing secondary constraint, and supported primary metric. The plan optimizes net_value for retained_eligible_coastal_collection_order, applies the coastal_collection_return_rate <= 8% constraint, allocates $155.00, and leaves $0.00 unallocated.",
+    "rationale": "Funded ad_123 in scope_1227 for $155. Candidate review: selected for $155: confirmed net_value ranking value 3132.78; eligible but not selected because the request budget is exhausted. The plan optimizes net_value for retained_eligible_coastal_collection_order, applies the coastal_collection_return_rate <= 8% constraint, allocates $155, and leaves $0 unallocated.",
     "_trace": {
       "interpretation": {
         "minimum_confirmed_outcomes": null,
         "requires_full_block": false,
         "max_placements": null,
         "project_block_outcomes": false,
+        "full_block_amount_usd": null,
+        "full_block_evidence": null,
         "unit_value_by_ad": {
           "*": "42.0"
         },
@@ -255,7 +257,8 @@
         }
       },
       "candidate_reasons": {
-        "ad_123@scope_1227": "selected: confirmed outcome, passing secondary constraint, and supported primary metric"
+        "ad_123@scope_1227": "selected for $155: confirmed net_value ranking value 3132.78",
+        "ad_124@scope_1227": "eligible but not selected because the request budget is exhausted"
       },
       "candidate_delivery_ids": {
         "ad_123@scope_1227": [
@@ -264,6 +267,30 @@
         "ad_124@scope_1227": [
           "delivery_2164"
         ]
+      },
+      "candidate_metrics": {
+        "ad_123@scope_1227": {
+          "primary_value": "3132.78",
+          "primary_status": "confirmed",
+          "allocation_value": "3132.78",
+          "allocation_value_status": "confirmed",
+          "full_block_amount_usd": null,
+          "full_block_source_id": null,
+          "full_block_issue": null,
+          "projected_outcomes": null,
+          "projected_net_value": null
+        },
+        "ad_124@scope_1227": {
+          "primary_value": "3132.78",
+          "primary_status": "confirmed",
+          "allocation_value": "3132.78",
+          "allocation_value_status": "confirmed",
+          "full_block_amount_usd": null,
+          "full_block_source_id": null,
+          "full_block_issue": null,
+          "projected_outcomes": null,
+          "projected_net_value": null
+        }
       },
       "media_analysis": {},
       "llm_usage": {

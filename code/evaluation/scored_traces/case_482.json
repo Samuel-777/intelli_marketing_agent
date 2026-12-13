@@ -29,7 +29,7 @@
         "scope": {
           "scope_id": "scope_574"
         },
-        "allocation_usd": "67.00"
+        "allocation_usd": "67.0"
       }
     ],
     "decision_metrics": [
@@ -163,10 +163,10 @@
         "scope": {
           "scope_id": "scope_574"
         },
-        "allocation_usd": "67.00"
+        "allocation_usd": "67.0"
       }
     ],
-    "unallocated_budget_usd": "68.00",
+    "unallocated_budget_usd": "68.0",
     "decision_metrics_json": [
       {
         "ad_variant_id": "ad_101",
@@ -299,19 +299,21 @@
         "detail": "Latest paid_pickup_cancellation_rate record for ad_101 in scope_574; counts=18/303, status=confirmed."
       }
     ],
-    "rationale": "Funded ad_101 in scope_574 for $67.00. Candidate review: primary metric is unavailable; selected: confirmed outcome, passing secondary constraint, and supported primary metric. The plan optimizes cost_per_outcome for fulfilled_paid_featured_tiramisu_drink_order, applies the paid_pickup_cancellation_rate <= 8% constraint, allocates $67.00, and leaves $68.00 unallocated.",
+    "rationale": "Funded ad_101 in scope_574 for $67.0. Candidate review: no confirmed qualifying outcomes; selected for $67.0: confirmed cost_per_outcome ranking value 11.25. The plan optimizes cost_per_outcome for fulfilled_paid_featured_tiramisu_drink_order, applies the paid_pickup_cancellation_rate <= 8% constraint, allocates $67.0, and leaves $68.0 unallocated.",
     "_trace": {
       "interpretation": {
         "minimum_confirmed_outcomes": null,
         "requires_full_block": false,
         "max_placements": null,
         "project_block_outcomes": false,
+        "full_block_amount_usd": null,
+        "full_block_evidence": null,
         "unit_value_by_ad": {},
         "interpretation_evidence": {}
       },
       "candidate_reasons": {
-        "ad_102@scope_574": "primary metric is unavailable",
-        "ad_101@scope_574": "selected: confirmed outcome, passing secondary constraint, and supported primary metric"
+        "ad_102@scope_574": "no confirmed qualifying outcomes",
+        "ad_101@scope_574": "selected for $67.0: confirmed cost_per_outcome ranking value 11.25"
       },
       "candidate_delivery_ids": {
         "ad_101@scope_574": [
@@ -320,6 +322,30 @@
         "ad_102@scope_574": [
           "delivery_1187"
         ]
+      },
+      "candidate_metrics": {
+        "ad_101@scope_574": {
+          "primary_value": "11.25",
+          "primary_status": "confirmed",
+          "allocation_value": "11.25",
+          "allocation_value_status": "confirmed",
+          "full_block_amount_usd": null,
+          "full_block_source_id": null,
+          "full_block_issue": null,
+          "projected_outcomes": null,
+          "projected_net_value": null
+        },
+        "ad_102@scope_574": {
+          "primary_value": null,
+          "primary_status": "unavailable",
+          "allocation_value": null,
+          "allocation_value_status": "unavailable",
+          "full_block_amount_usd": null,
+          "full_block_source_id": null,
+          "full_block_issue": null,
+          "projected_outcomes": null,
+          "projected_net_value": null
+        }
       },
       "media_analysis": {
         "ad_101": {

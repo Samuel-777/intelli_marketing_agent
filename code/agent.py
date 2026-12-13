@@ -66,7 +66,14 @@ class CampaignAgent:
         self, request: Mapping[str, Any], candidate: Candidate
     ) -> Tuple[int, Decimal]:
         """Expose the objective-aware ordering used by the budget optimizer."""
-        value = candidate.primary_value
+        value = candidate.allocation_value
+        if value is None and request["objective"] == "max_confirmed_outcomes":
+            value = (
+                Decimal(candidate.qualifying_outcomes)
+                if candidate.qualifying_outcomes is not None else None
+            )
+        if value is None:
+            value = candidate.primary_value
         if value is None:
             return (1, Decimal("0"))
         objective = str(request["objective"])
@@ -93,19 +100,10 @@ class CampaignAgent:
         if constraints.objective == "cost_per_outcome":
             primary_name, primary_unit = "cost_per_outcome", "USD"
         elif constraints.objective == "max_confirmed_outcomes":
-            primary_name = (
-                "projected_confirmed_outcomes"
-                if candidate.primary_status == "projected"
-                else "confirmed_outcomes"
-            )
+            primary_name = "max_confirmed_outcomes"
             primary_unit = "count"
         else:
-            primary_name = (
-                "projected_net_value"
-                if candidate.primary_status == "projected"
-                else "net_value_per_historical_ad_dollar"
-            )
-            primary_unit = "USD" if candidate.primary_status == "projected" else "USD per USD"
+            primary_name, primary_unit = "net_value", "USD"
 
         result = {
             "ad_variant_id": candidate.ad_variant_id,
@@ -131,9 +129,27 @@ class CampaignAgent:
                 "denominator": candidate.secondary_denominator,
             },
         }
-        if candidate.projected_outcomes is not None:
-            result["projected_outcomes"] = candidate.projected_outcomes
-            result["projection_block_usd"] = candidate.ad_cap
+        if candidate.observed_confirmed_outcomes is not None and (
+            candidate.outcome_status != "confirmed"
+        ):
+            result["observed_confirmed_outcomes"] = (
+                candidate.observed_confirmed_outcomes
+            )
+        if candidate.projection_status is not None:
+            projection = {
+                "status": candidate.projection_status,
+                "block_amount_usd": _rounded(candidate.full_block_amount_usd),
+                "source_id": candidate.full_block_source_id,
+            }
+            if candidate.projected_outcomes is not None:
+                projection["projected_outcomes"] = candidate.projected_outcomes
+            if candidate.projected_net_value is not None:
+                projection["projected_net_value_usd"] = _rounded(
+                    candidate.projected_net_value
+                )
+            if candidate.full_block_issue:
+                projection["reason"] = candidate.full_block_issue
+            result["projection"] = projection
         return result
 
     def _creative_recommendations(
@@ -275,6 +291,12 @@ class CampaignAgent:
             result[str(request["case_id"])] += (
                 f" Interpreted signed unit value for {ad_id} from request text: "
                 f"{quote}"
+            )
+        if constraints.full_block_amount_usd is not None:
+            result[str(request["case_id"])] += (
+                f" Interpreted full-block amount "
+                f"${constraints.full_block_amount_usd} from request text: "
+                f"{constraints.full_block_evidence or 'explicit block amount'}."
             )
         for candidate in candidates:
             ad_id, scope_id = candidate.ad_variant_id, candidate.scope_id
@@ -452,12 +474,28 @@ class CampaignAgent:
                     "requires_full_block": constraints.requires_full_block,
                     "max_placements": constraints.max_placements,
                     "project_block_outcomes": constraints.project_block_outcomes,
+                    "full_block_amount_usd": constraints.full_block_amount_usd,
+                    "full_block_evidence": constraints.full_block_evidence,
                     "unit_value_by_ad": constraints.unit_value_by_ad,
                     "interpretation_evidence": constraints.interpretation_evidence,
                 },
                 "candidate_reasons": candidate_reasons,
                 "candidate_delivery_ids": {
                     f"{candidate.ad_variant_id}@{candidate.scope_id}": candidate.delivery_ids
+                    for candidate in candidates
+                },
+                "candidate_metrics": {
+                    f"{candidate.ad_variant_id}@{candidate.scope_id}": {
+                        "primary_value": candidate.primary_value,
+                        "primary_status": candidate.primary_status,
+                        "allocation_value": candidate.allocation_value,
+                        "allocation_value_status": candidate.allocation_value_status,
+                        "full_block_amount_usd": candidate.full_block_amount_usd,
+                        "full_block_source_id": candidate.full_block_source_id,
+                        "full_block_issue": candidate.full_block_issue,
+                        "projected_outcomes": candidate.projected_outcomes,
+                        "projected_net_value": candidate.projected_net_value,
+                    }
                     for candidate in candidates
                 },
                 "media_analysis": media_trace,

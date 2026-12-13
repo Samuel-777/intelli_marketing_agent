@@ -29,7 +29,7 @@
         "scope": {
           "scope_id": "scope_613"
         },
-        "allocation_usd": "125.00"
+        "allocation_usd": "125"
       }
     ],
     "decision_metrics": [
@@ -138,10 +138,10 @@
         "scope": {
           "scope_id": "scope_613"
         },
-        "allocation_usd": "125.00"
+        "allocation_usd": "125"
       }
     ],
-    "unallocated_budget_usd": "0.00",
+    "unallocated_budget_usd": "0",
     "decision_metrics_json": [
       {
         "ad_variant_id": "ad_135",
@@ -240,19 +240,21 @@
         "detail": "Latest first_exercise_test_failure_rate record for ad_136 in scope_613; counts=26/260, status=confirmed."
       }
     ],
-    "rationale": "Funded ad_136 in scope_613 for $125.00. Candidate review: secondary constraint is not established as passing; selected: confirmed outcome, passing secondary constraint, and supported primary metric. The plan optimizes cost_per_outcome for first_submitted_review_of_passing_agent_change, applies the first_exercise_test_failure_rate <= 12% constraint, allocates $125.00, and leaves $0.00 unallocated.",
+    "rationale": "Funded ad_136 in scope_613 for $125. Candidate review: secondary constraint is not established as passing; selected for $125: confirmed cost_per_outcome ranking value 6.034117647058823529411764706. The plan optimizes cost_per_outcome for first_submitted_review_of_passing_agent_change, applies the first_exercise_test_failure_rate <= 12% constraint, allocates $125, and leaves $0 unallocated.",
     "_trace": {
       "interpretation": {
         "minimum_confirmed_outcomes": null,
         "requires_full_block": false,
         "max_placements": null,
         "project_block_outcomes": false,
+        "full_block_amount_usd": null,
+        "full_block_evidence": null,
         "unit_value_by_ad": {},
         "interpretation_evidence": {}
       },
       "candidate_reasons": {
         "ad_135@scope_613": "secondary constraint is not established as passing",
-        "ad_136@scope_613": "selected: confirmed outcome, passing secondary constraint, and supported primary metric"
+        "ad_136@scope_613": "selected for $125: confirmed cost_per_outcome ranking value 6.034117647058823529411764706"
       },
       "candidate_delivery_ids": {
         "ad_135@scope_613": [
@@ -261,6 +263,30 @@
         "ad_136@scope_613": [
           "delivery_1249"
         ]
+      },
+      "candidate_metrics": {
+        "ad_135@scope_613": {
+          "primary_value": "4.662727272727272727272727273",
+          "primary_status": "confirmed",
+          "allocation_value": "4.662727272727272727272727273",
+          "allocation_value_status": "confirmed",
+          "full_block_amount_usd": null,
+          "full_block_source_id": null,
+          "full_block_issue": null,
+          "projected_outcomes": null,
+          "projected_net_value": null
+        },
+        "ad_136@scope_613": {
+          "primary_value": "6.034117647058823529411764706",
+          "primary_status": "confirmed",
+          "allocation_value": "6.034117647058823529411764706",
+          "allocation_value_status": "confirmed",
+          "full_block_amount_usd": null,
+          "full_block_source_id": null,
+          "full_block_issue": null,
+          "projected_outcomes": null,
+          "projected_net_value": null
+        }
       },
       "media_analysis": {},
       "llm_usage": {
